@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <title>ObraCerta</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="hero">
+    <div class="hero-overlay">
+
+        </button>
+    </div>
+</header>
+
+<div class="container">
+
+    <div class="search-box">
+        <input id="search" type="text" placeholder="Pesquisar por especialização (ex: arquiteto, engenheiro, advogado, terraplanagem, construtora...)">
+    </div>
+
+    <div class="ai-section">
+        <button id="ai-btn" class="ai-btn">Perguntar à IA - Dicas para começar sua obra</button>
+    </div>
+
+    <div id="chat-modal" class="chat-modal">
+        <div class="chat-container">
+            <div class="chat-header">
+                <h3>Assistente IA - ObraCerta</h3>
+                <button id="close-chat">&times;</button>
+            </div>
+            <div id="chat-messages" class="chat-messages">
+                <div class="message ai">Olá! Sou a IA do ProHub Brasil, diga qual tipo de obra ou atividade você planeja fazer, e eu te dou dicas de qual profissional contratar primeiro. Por exemplo: "Quero construir uma casa" ou "Preciso de reforma elétrica".</div>
+            </div>
+            <div class="chat-input">
+                <input id="chat-input" type="text" placeholder="Digite sua pergunta...">
+                <button id="send-btn">Enviar</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="catalog" class="catalog"></div>
+
+</div>
+
+<footer class="footer">
+    <div class="footer-content">
+        <strong>Futura Soluções Empresariais</strong>
+        <span>© 2026 · Todos os direitos reservados</span>
+        <span class="cnpj">CNPJ: 12.345.678/0001-90 (fictício)</span>
+    </div>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
