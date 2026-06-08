@@ -1,0 +1,753 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" type="image/jpeg" href="assets/logonova.jpeg">
+  <title>Anúncios de Imóveis - REGULIX</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    body, html {
+      height: 100%;
+      margin: 0;
+      padding: 0;
+      font-family: 'Poppins', Arial, sans-serif;
+    }
+    body {
+      background: #06182c;
+      color: #fff;
+    }
+    .imoveis-bg {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+    }
+    .imoveis-bg .hero-background {
+      position: absolute;
+      inset: 0;
+      background: url("assets/background.png") center / cover no-repeat;
+      filter: brightness(0.75) blur(1px);
+      z-index: 1;
+    }
+    .imoveis-bg .hero-overlay {
+      position: absolute;
+      inset: 0;
+      background: rgba(9, 23, 40, 0.65);
+      z-index: 2;
+    }
+    .main-container {
+      position: relative;
+      z-index: 3;
+      max-width: 430px;
+      margin: 0 auto;
+      padding: 28px 16px 120px;
+    }
+    .header-bar {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 20px;
+    }
+    .saudacao {
+      font-size: 1.85rem;
+      font-weight: 700;
+      margin: 0 0 8px;
+      color: #fff;
+      line-height: 1.05;
+    }
+    .pergunta {
+      margin: 0;
+      color: #cbd8e8;
+      font-size: 0.95rem;
+      line-height: 1.6;
+      max-width: 290px;
+    }
+    .btn-circle {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      border: 1px solid rgba(255,255,255,0.15);
+      background: rgba(30,203,107,0.18);
+      color: #fff;
+      font-size: 1.7rem;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      box-shadow: 0 14px 28px rgba(0,0,0,0.16);
+      transition: transform 0.2s ease, background 0.2s ease;
+    }
+    .btn-circle:hover {
+      transform: translateY(-2px);
+      background: rgba(30,203,107,0.28);
+    }
+    /* payment button removed from header */
+    /* Modal styles */
+    .modal-backdrop { position: fixed; inset: 0; background: rgba(0,0,0,0.78); z-index: 30; display:none; }
+    body.modal-open { height: 100%; overflow: hidden; }
+    .modal-panel { position: fixed; left: 50%; top: 50%; transform: translate(-50%,-50%); z-index:31; width: 94%; max-width: 760px; background: linear-gradient(180deg, rgba(6,24,36,0.98), rgba(9,30,44,0.98)); border-radius: 14px; border:1px solid rgba(255,255,255,0.06); box-shadow: 0 36px 80px rgba(0,0,0,0.7); padding: 0; display:none; max-height: 88vh; display:flex; flex-direction:column; overflow:hidden; }
+    .modal-panel .modal-header { display:flex; align-items:center; justify-content:space-between; gap:12px; padding:16px 18px; border-bottom:1px solid rgba(255,255,255,0.04); }
+    .modal-body { padding: 14px 18px; overflow-y:auto; -webkit-overflow-scrolling: touch; flex:1; max-height: calc(88vh - 120px); }
+    .modal-footer { display:flex; gap:12px; justify-content:flex-end; align-items:center; padding:12px 18px; border-top:1px solid rgba(255,255,255,0.04); background: linear-gradient(180deg, rgba(0,0,0,0), rgba(0,0,0,0.02)); }
+    .modal-close { background:none;border:none;color:#fff;font-size:22px;padding:6px 8px;cursor:pointer }
+    .modal-close { background:none;border:none;color:#fff;font-size:22px;padding:6px 8px;cursor:pointer }
+    .card {
+      border-radius: 18px;
+      background: rgba(255,255,255,0.12);
+      border: 1px solid rgba(30,203,107,0.16);
+      box-shadow: 0 18px 40px rgba(0,0,0,0.18);
+      backdrop-filter: blur(12px);
+      padding: 22px 20px;
+      margin-bottom: 18px;
+    }
+    .card-title {
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: #fff;
+      margin-bottom: 14px;
+    }
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+    .form-row.full { grid-template-columns: 1fr; }
+    .form-group { display:flex; flex-direction:column; gap:8px; margin-bottom:14px; }
+    .form-group label { font-weight:600; color:#d6e4f0; font-size:.95rem; }
+    .form-group input,
+    .form-group textarea,
+    .form-group select {
+      width:100%;
+      border-radius: 14px;
+      border:1px solid rgba(255,255,255,0.14);
+      background: rgba(255,255,255,0.08);
+      color:#fff;
+      padding:12px 14px;
+      font-size:1rem;
+      box-sizing:border-box;
+    }
+    /* Gray selects for 'Tipo de anúncio' and 'Tipo de imóvel' */
+    #listing-type, #listing-category {
+      background: #6b6b6b !important;
+      color: #ffffff !important;
+      border: 1px solid rgba(0,0,0,0.12) !important;
+      -webkit-appearance: none; -moz-appearance: none; appearance: none;
+      background-image: linear-gradient(45deg, transparent 50%, rgba(255,255,255,0.06) 50%), linear-gradient(135deg, rgba(255,255,255,0.06) 50%, transparent 50%), linear-gradient(to right, rgba(0,0,0,0.06), rgba(0,0,0,0.06));
+      background-position: calc(100% - 20px) calc(1em + 2px), calc(100% - 15px) calc(1em + 2px), 100% 0;
+      background-size: 6px 6px, 6px 6px, 1px 1.6em;
+      background-repeat: no-repeat;
+    }
+    .form-group textarea { min-height:120px; resize:vertical; }
+    .form-group input::placeholder,
+    .form-group textarea::placeholder { color:rgba(255,255,255,0.55); }
+    .address-fieldset { border:1px solid rgba(255,255,255,0.12); border-radius:16px; padding:16px 18px 14px; margin-bottom:16px; }
+    .address-fieldset { border:1px solid rgba(255,255,255,0.12); border-radius:16px; padding:18px 18px 14px; margin-bottom:16px; background: rgba(255,255,255,0.02); }
+    .address-fieldset legend { background: #ffffff; color:#072233; padding:6px 12px; font-weight:700; border-radius:8px; font-size:0.95rem; }
+    .address-fieldset .form-group input,
+    .address-fieldset .form-group select { background: #ffffff; color: #072233; border:1px solid rgba(0,0,0,0.08); }
+    .tag-row { display:flex; flex-wrap:wrap; gap:10px; margin-bottom:20px; }
+    .tag { display:inline-flex; align-items:center; justify-content:center; padding:10px 14px; border-radius:999px; border:1px solid rgba(255,255,255,0.16); background:rgba(255,255,255,0.06); cursor:pointer; color:#fff; font-weight:600; transition:0.2s; }
+    .tag.active, .tag:hover { background: rgba(30,203,107,0.18); border-color: rgba(30,203,107,0.28); transform: translateY(-1px); }
+    .property-list { display:grid; gap:16px; }
+    .property-card { border-radius:18px; overflow:hidden; background: rgba(255,255,255,0.08); border:1px solid rgba(255,255,255,0.12); box-shadow:0 18px 40px rgba(0,0,0,0.18); }
+    .property-card .head { padding:18px 18px 14px; display:flex; justify-content:space-between; gap:12px; }
+    .property-card .head .title { font-size:1.1rem; font-weight:700; color:#fff; line-height:1.2; }
+    .property-card .head .tag-status { text-transform:uppercase; font-size:.78rem; font-weight:700; letter-spacing:.08em; padding:8px 12px; border-radius:999px; background:rgba(30,203,107,0.18); color:#d8ffe9; }
+    .property-card .body { padding:0 18px 18px; display:grid; gap:10px; }
+    .property-card .meta { display:flex; flex-wrap:wrap; gap:10px; color:#cfd8e3; font-size:.92rem; }
+    .property-card .description { color:#e8eef6; line-height:1.55; }
+    .property-card .address { color:#b8c5d4; font-size:.92rem; }
+    .property-card .footer { padding:14px 18px 18px; display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap; }
+    .property-card .footer .price { font-size:1.05rem; font-weight:700; color:#fff; }
+    .property-card .footer .contact { color:#d8e3ef; }
+    .empty-state { padding:28px 18px; border-radius:18px; background: rgba(255,255,255,0.06); text-align:center; color:#cfd8e3; }
+    .bottom-nav {
+      position: fixed;
+      left: 0; right: 0; bottom: 0;
+      background: #18304a;
+      display: flex;
+      justify-content: space-around;
+      align-items: center;
+      height: 56px;
+      border-top: 1px solid #1e3a5d;
+      z-index: 10;
+    }
+    .bottom-nav .nav-item {
+      color: #fff;
+      text-align: center;
+      font-size: 0.97em;
+      flex: 1;
+      padding: 6px 0;
+      transition: color 0.2s;
+      font-weight: 700;
+    }
+    .bottom-nav .nav-item.active {
+      color: #1ecb6b;
+      font-weight: 700;
+    }
+    .bottom-nav .nav-item svg {
+      filter: none;
+      transition: filter 0.2s, color 0.2s;
+    }
+    .bottom-nav .nav-item.active svg {
+      filter: drop-shadow(0 0 2px #1ecb6b) brightness(1.5);
+    }
+    .bottom-nav .nav-item.active svg circle,
+    .bottom-nav .nav-item.active svg rect,
+    .bottom-nav .nav-item.active svg path {
+      stroke: #1ecb6b !important;
+      fill: #1ecb6b !important;
+    }
+    .bottom-nav .nav-item:not(.active) svg circle,
+    .bottom-nav .nav-item:not(.active) svg rect,
+    .bottom-nav .nav-item:not(.active) svg path {
+      stroke: #fff !important;
+      fill: none !important;
+    }
+    @media (max-width: 640px) {
+      .main-container { padding: 24px 14px 100px; }
+      .header-bar { flex-direction: column; align-items: stretch; }
+      .pergunta { max-width: 100%; }
+      .form-row { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="imoveis-bg">
+    <div class="hero-background"></div>
+    <div class="hero-overlay"></div>
+  </div>
+  <div class="main-container">
+    <div class="header-bar">
+      <div>
+        <div class="saudacao">Anúncios de Imóveis</div>
+      </div>
+        <button class="btn-circle" onclick="openListingModal()" title="Incluir anúncio">+</button>
+    </div>
+      <div class="card">
+        <div class="card-title">Anúncios ativos</div>
+        <div class="tag-row" id="filter-row">
+          <span class="tag active" data-filter="all">Todos</span>
+          <span class="tag" data-filter="Compra">Compra</span>
+          <span class="tag" data-filter="Venda">Venda</span>
+          <span class="tag" data-filter="Aluguel">Aluguel</span>
+        </div>
+        <div id="property-list" class="property-list"></div>
+      </div>
+
+    <!-- Modal: Novo anúncio -->
+    <div id="modal-backdrop" class="modal-backdrop" onclick="closeListingModal()"></div>
+    <div id="listing-modal" class="modal-panel" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <div class="modal-header">
+        <div style="display:flex;flex-direction:column;">
+          <div class="saudacao" id="modal-title">Novo anúncio</div>
+          <div class="pergunta">Preencha os dados do imóvel e envie até 6 fotos.</div>
+        </div>
+        <button class="modal-close" onclick="closeListingModal()" aria-label="Fechar">×</button>
+      </div>
+      <div class="modal-body">
+        <form id="property-form" enctype="multipart/form-data">
+          <div class="form-row">
+            <div class="form-group">
+              <label for="listing-title">Título do anúncio</label>
+              <input id="listing-title" name="title" type="text" placeholder="Ex.: Casa com suíte e quintal" required>
+            </div>
+            <div class="form-group">
+              <label for="listing-type">Tipo de anúncio</label>
+              <select id="listing-type" name="type" required>
+                <option value="">Selecione</option>
+                <option value="Compra">Compra</option>
+                <option value="Venda">Venda</option>
+                <option value="Aluguel">Aluguel</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="listing-category">Tipo de imóvel</label>
+              <select id="listing-category" name="category" required>
+                <option value="">Selecione</option>
+                <option value="Apartamento">Apartamento</option>
+                <option value="Casa">Casa</option>
+                <option value="Comercial">Comercial</option>
+                <option value="Terreno">Terreno</option>
+                <option value="Outros">Outros</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="listing-price">Preço (R$)</label>
+              <input id="listing-price" name="price" type="number" min="0" step="0.01" placeholder="Ex.: 450000" required>
+            </div>
+          </div>
+          <div class="form-row full">
+            <div class="form-group">
+              <label for="listing-description">Descrição</label>
+              <textarea id="listing-description" name="description" placeholder="Descreva o imóvel, diferenciais, localização e condições."></textarea>
+            </div>
+          </div>
+          <fieldset class="address-fieldset">
+            <legend>Endereço</legend>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="listing-cep">CEP</label>
+                <input id="listing-cep" name="cep" type="text" placeholder="00000-000">
+              </div>
+              <div class="form-group">
+                <label for="listing-street">Rua</label>
+                <input id="listing-street" name="street" type="text" placeholder="Rua Exemplo">
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="listing-number">Número</label>
+                <input id="listing-number" name="number" type="text" placeholder="123">
+              </div>
+              <div class="form-group">
+                <label for="listing-neighborhood">Bairro</label>
+                <input id="listing-neighborhood" name="neighborhood" type="text" placeholder="Bairro">
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="listing-city">Cidade</label>
+                <input id="listing-city" name="city" type="text" placeholder="Cidade">
+              </div>
+              <div class="form-group">
+                <label for="listing-state">Estado</label>
+                <input id="listing-state" name="state" type="text" placeholder="UF">
+              </div>
+            </div>
+          </fieldset>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="listing-area">Área m²</label>
+              <input id="listing-area" name="area" type="number" placeholder="Ex.: 120">
+            </div>
+            <div class="form-group">
+              <label for="listing-rooms">Quartos</label>
+              <input id="listing-rooms" name="rooms" type="number" min="0" placeholder="Ex.: 3">
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="listing-bathrooms">Banheiros</label>
+              <input id="listing-bathrooms" name="bathrooms" type="number" min="0" placeholder="Ex.: 2">
+            </div>
+            <div class="form-group" style="display:grid; gap:10px;">
+              <label>Fotos do imóvel</label>
+              <div style="display:grid; gap:8px;">
+                <input id="listing-photos-1" class="listing-photo-input" name="photos" type="file" accept="image/*">
+                <input id="listing-photos-2" class="listing-photo-input" name="photos" type="file" accept="image/*">
+                <input id="listing-photos-3" class="listing-photo-input" name="photos" type="file" accept="image/*">
+                <input id="listing-photos-4" class="listing-photo-input" name="photos" type="file" accept="image/*">
+                <input id="listing-photos-5" class="listing-photo-input" name="photos" type="file" accept="image/*">
+                <input id="listing-photos-6" class="listing-photo-input" name="photos" type="file" accept="image/*">
+              </div>
+              <small style="color:#cfd8e3; font-size:.92rem;">Use até 6 campos para carregar fotos do imóvel.</small>
+            </div>
+          </div>
+          <div class="form-row" style="grid-template-columns: 1fr auto; align-items:end;">
+            <div class="form-group" style="margin-bottom:0;">
+              <label for="listing-contact">Contato</label>
+              <input id="listing-contact" name="contact" type="text" placeholder="Telefone ou e-mail" required>
+            </div>
+            <div style="display:flex; align-items:flex-end;">
+              <button type="submit" class="btn btn-primary" form="property-form" style="height:42px; margin-left:12px;">Salvar anúncio</button>
+            </div>
+          </div>
+          <div style="height:8px"></div>
+        </form>
+      </div>
+    </div>
+    <!-- Modal: Configurar conta de pagamento -->
+    <div id="payment-backdrop" class="modal-backdrop" style="display:none;" onclick="closePaymentModal()"></div>
+    <div id="payment-modal" class="modal-panel" role="dialog" aria-modal="true" aria-labelledby="payment-modal-title" style="display:none;">
+      <div class="modal-header">
+        <div style="display:flex;flex-direction:column;">
+          <div class="saudacao" id="payment-modal-title">Configurar conta de pagamento</div>
+          <div class="pergunta">Informe seus dados para receber pagamentos (apenas para demonstração).</div>
+        </div>
+        <button class="modal-close" onclick="closePaymentModal()" aria-label="Fechar">×</button>
+      </div>
+      <div class="modal-body">
+        <form id="payment-form">
+          <div class="form-row full">
+            <div class="form-group">
+              <label for="pay-name">Nome do titular</label>
+              <input id="pay-name" name="name" type="text" placeholder="Nome completo" required>
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="pay-doc">CPF / CNPJ</label>
+              <input id="pay-doc" name="doc" type="text" placeholder="CPF ou CNPJ" required>
+            </div>
+            <div class="form-group">
+              <label for="pay-bank">Banco</label>
+              <input id="pay-bank" name="bank" type="text" placeholder="Ex.: 001 - Banco" >
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="pay-ag">Agência</label>
+              <input id="pay-ag" name="agency" type="text" placeholder="0000">
+            </div>
+            <div class="form-group">
+              <label for="pay-cc">Conta</label>
+              <input id="pay-cc" name="account" type="text" placeholder="000000-0">
+            </div>
+          </div>
+          <div class="form-row full">
+            <div class="form-group">
+              <label for="pay-pix">PIX (chave)</label>
+              <input id="pay-pix" name="pix" type="text" placeholder="E-mail, CPF/CNPJ ou chave aleatória">
+            </div>
+          </div>
+        </form>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" onclick="closePaymentModal()">Cancelar</button>
+        <button type="submit" class="btn btn-primary" form="payment-form">Salvar</button>
+      </div>
+    </div>
+  </div>
+    <nav class="bottom-nav">
+    <div id="nav-solicitacoes" class="nav-item" onclick="window.location.href='solicitacoes.html'" style="cursor:pointer;">
+      <svg viewBox="0 0 28 28" width="28" height="28" fill="none">
+        <rect x="4" y="6" width="20" height="16" rx="2" stroke="#fff" stroke-width="2"/>
+        <rect x="8" y="10" width="12" height="2" rx="1" fill="#fff"/>
+      </svg>
+      <div>Solicitações</div>
+    </div>
+    <div id="nav-secondary" class="nav-item" onclick="window.location.href='servicos.html'" style="cursor:pointer;">
+      <svg viewBox="0 0 28 28" width="28" height="28" fill="none">
+        <circle cx="14" cy="14" r="12" fill="none" stroke="#fff" stroke-width="2"/>
+        <path d="M10 14h8M14 10v8" stroke="#fff" stroke-width="2" stroke-linecap="round"/>
+      </svg>
+      <div>Serviços</div>
+    </div>
+    <div id="nav-imoveis" class="nav-item active" onclick="window.location.href='imoveis.html'" style="cursor:pointer;">
+      <svg viewBox="0 0 28 28" width="28" height="28" fill="none">
+        <path d="M5 20V10l9-6 9 6v10" stroke="#fff" stroke-width="2" stroke-linejoin="round"/>
+        <path d="M9 20V14h10v6" stroke="#fff" stroke-width="2" stroke-linejoin="round"/>
+        <path d="M12 24h4" stroke="#fff" stroke-width="2" stroke-linecap="round"/>
+      </svg>
+      <div>Imóveis</div>
+    </div>
+    <div id="nav-account" class="nav-item" onclick="window.location.href='conta.html'" style="cursor:pointer;">
+      <svg viewBox="0 0 28 28" width="28" height="28" fill="none">
+        <circle cx="14" cy="11" r="5" stroke="#fff" stroke-width="2"/>
+        <rect x="7" y="18" width="14" height="4" rx="2" stroke="#fff" stroke-width="2"/>
+      </svg>
+      <div>Conta</div>
+    </div>
+    </nav>
+
+  <script>
+    const form = document.getElementById('property-form');
+    const listEl = document.getElementById('property-list');
+    const filterRow = document.getElementById('filter-row');
+    let ads = [];
+    let currentFilter = 'all';
+    const storedUser = (() => { try { return JSON.parse(localStorage.getItem('user') || 'null'); } catch (e) { return null; } })();
+    const currentUserId = localStorage.getItem('regulix_user_id') || (storedUser && (storedUser.id || storedUser.user_id || storedUser.uid || storedUser._id) ? String(storedUser.id || storedUser.user_id || storedUser.uid || storedUser._id) : null);
+
+    function applyRoleNavigation(user) {
+      try {
+        const isProfessional = String((user && user.role) || '').toLowerCase().includes('prof');
+        if (!isProfessional) return;
+        const navSecondary = document.getElementById('nav-secondary');
+        if (!navSecondary) return;
+        navSecondary.setAttribute('onclick', "window.location.href='dashboard.html'");
+        navSecondary.innerHTML = `
+          <svg viewBox="0 0 28 28" width="28" height="28" fill="none">
+            <rect x="5" y="6" width="4" height="16" rx="1" stroke="#fff" stroke-width="2"/>
+            <rect x="12" y="11" width="4" height="11" rx="1" stroke="#fff" stroke-width="2"/>
+            <rect x="19" y="9" width="4" height="13" rx="1" stroke="#fff" stroke-width="2"/>
+          </svg>
+          <div>Dashboard</div>
+        `;
+      } catch(e) { /* ignore */ }
+    }
+
+    applyRoleNavigation(storedUser);
+
+    function formatPrice(value) {
+      if (!value) return 'Valor sob consulta';
+      return Number(value).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+    }
+
+    function buildAddress(ad) {
+      const parts = [];
+      if (ad.street) parts.push(ad.street);
+      if (ad.number) parts.push(ad.number);
+      if (ad.neighborhood) parts.push(ad.neighborhood);
+      if (ad.city) parts.push(ad.city);
+      if (ad.state) parts.push(ad.state);
+      return parts.filter(Boolean).join(' • ');
+    }
+
+    function parsePhotosField(photos) {
+      if (!photos) return [];
+      if (Array.isArray(photos)) return photos.filter(Boolean);
+      if (typeof photos === 'string') {
+        try {
+          const parsed = JSON.parse(photos);
+          if (Array.isArray(parsed)) return parsed.filter(Boolean);
+        } catch (_err) {
+          return photos ? [photos] : [];
+        }
+      }
+      return [];
+    }
+
+    function renderAds() {
+      const visible = ads.filter(ad => currentFilter === 'all' || ad.type === currentFilter);
+      if (!visible.length) {
+        listEl.innerHTML = '<div class="empty-state">Nenhum anúncio encontrado. Preencha o formulário para cadastrar um imóvel.</div>';
+        return;
+      }
+      listEl.innerHTML = visible.map(ad => {
+        const address = buildAddress(ad);
+        const photoList = parsePhotosField(ad.photos);
+        const imagePreview = photoList.length ? `<div style="width:100%;height:220px;background:url('${photoList[0]}') center/cover no-repeat;border-bottom:1px solid rgba(255,255,255,0.08);"></div>` : '';
+        return `<div class="property-card">
+          ${imagePreview}
+          <div class="head">
+            <div class="title">${ad.title || '<span style="color:rgba(255,255,255,0.65)">Título não informado</span>'}</div>
+            <div class="tag-status">${ad.type || 'Indefinido'}</div>
+          </div>
+          <div class="body">
+            <div class="meta">${ad.category || 'Imóvel'} • ${ad.area ? ad.area + ' m²' : 'Área não informada'} • ${ad.rooms ? ad.rooms + ' quartos' : 'Sem quartos'}</div>
+            <div class="description">${ad.description || '<span style="color:rgba(255,255,255,0.72)">Sem descrição</span>'}</div>
+            ${address ? `<div class="address">${address}</div>` : ''}
+          </div>
+          <div class="footer">
+            <div class="price">${formatPrice(ad.price)}</div>
+            <div class="contact">Contato: ${ad.contact}</div>
+          </div>
+        </div>`;
+      }).join('');
+    }
+
+    async function loadListings() {
+      try {
+        const response = await fetch('/property-listings', { headers: { 'Accept': 'application/json' } });
+        const result = await response.json();
+        if (!result.success) throw new Error(result.error || 'Falha ao carregar anúncios');
+        ads = result.listings || [];
+        renderAds();
+      } catch (err) {
+        console.error('Erro ao carregar anúncios:', err);
+        listEl.innerHTML = '<div class="empty-state">Não foi possível carregar anúncios no momento.</div>';
+      }
+    }
+
+    async function createListing(formData) {
+      try {
+        const response = await fetch('/property-listings', {
+          method: 'POST',
+          headers: { 'X-User-Id': currentUserId },
+          body: formData
+        });
+        const result = await response.json();
+        if (!result.success) throw new Error(result.error || 'Erro ao salvar anúncio');
+        return result.listing;
+      } catch (err) {
+        throw err;
+      }
+    }
+
+    form.addEventListener('submit', async e => {
+      e.preventDefault();
+      if (!currentUserId) {
+        alert('Usuário não autenticado. Faça login antes de publicar um anúncio.');
+        return;
+      }
+      const photoInputs = Array.from(document.querySelectorAll('.listing-photo-input'));
+      const files = photoInputs.flatMap(input => Array.from(input.files || [])).slice(0, 6);
+      const formData = new FormData();
+      formData.append('title', document.getElementById('listing-title').value.trim());
+      formData.append('type', document.getElementById('listing-type').value);
+      formData.append('category', document.getElementById('listing-category').value);
+      formData.append('price', document.getElementById('listing-price').value.trim());
+      formData.append('description', document.getElementById('listing-description').value.trim());
+      formData.append('cep', document.getElementById('listing-cep').value.trim());
+      formData.append('street', document.getElementById('listing-street').value.trim());
+      formData.append('number', document.getElementById('listing-number').value.trim());
+      formData.append('neighborhood', document.getElementById('listing-neighborhood').value.trim());
+      formData.append('city', document.getElementById('listing-city').value.trim());
+      formData.append('state', document.getElementById('listing-state').value.trim());
+      formData.append('area', document.getElementById('listing-area').value.trim());
+      formData.append('rooms', document.getElementById('listing-rooms').value.trim());
+      formData.append('bathrooms', document.getElementById('listing-bathrooms').value.trim());
+      formData.append('contact', document.getElementById('listing-contact').value.trim());
+      files.forEach(file => formData.append('photos', file));
+
+      try {
+        const listing = await createListing(formData);
+          ads.unshift(listing);
+          renderAds();
+          form.reset();
+          document.getElementById('listing-type').focus();
+          closeListingModal();
+          alert('Anúncio criado com sucesso.');
+      } catch (err) {
+        console.error(err);
+        alert('Falha ao salvar o anúncio: ' + (err.message || 'erro desconhecido'));
+      }
+    });
+
+    filterRow.addEventListener('click', e => {
+      const tag = e.target.closest('.tag');
+      if (!tag) return;
+      filterRow.querySelectorAll('.tag').forEach(item => item.classList.remove('active'));
+      tag.classList.add('active');
+      currentFilter = tag.dataset.filter;
+      renderAds();
+    });
+
+    function openListingModal(){
+      const back = document.getElementById('modal-backdrop');
+      const modal = document.getElementById('listing-modal');
+      if (back) back.style.display = 'block';
+      if (modal) { modal.style.display = 'block'; modal.focus(); }
+      document.body.classList.add('modal-open');
+    }
+    function closeListingModal(){
+      const back = document.getElementById('modal-backdrop');
+      const modal = document.getElementById('listing-modal');
+      if (back) back.style.display = 'none';
+      if (modal) modal.style.display = 'none';
+      document.body.classList.remove('modal-open');
+    }
+
+    // Close modal on ESC
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') closeListingModal();
+    });
+
+    // Payment modal handlers
+    function openPaymentModal(){
+      const back = document.getElementById('payment-backdrop');
+      const modal = document.getElementById('payment-modal');
+      if (back) back.style.display = 'block';
+      if (modal) { modal.style.display = 'block'; modal.focus(); }
+      document.body.classList.add('modal-open');
+    }
+    function closePaymentModal(){
+      const back = document.getElementById('payment-backdrop');
+      const modal = document.getElementById('payment-modal');
+      if (back) back.style.display = 'none';
+      if (modal) modal.style.display = 'none';
+      document.body.classList.remove('modal-open');
+    }
+
+    // Save payment account locally (prototype)
+    const paymentForm = document.getElementById('payment-form');
+    if (paymentForm) {
+      paymentForm.addEventListener('submit', async (e)=>{
+        e.preventDefault();
+        const data = {
+          name: document.getElementById('pay-name').value.trim(),
+          doc: document.getElementById('pay-doc').value.trim(),
+          bank: document.getElementById('pay-bank').value.trim(),
+          agency: document.getElementById('pay-ag').value.trim(),
+          account: document.getElementById('pay-cc').value.trim(),
+          pix: document.getElementById('pay-pix').value.trim(),
+        };
+        try {
+          localStorage.setItem('regulix_payment_account', JSON.stringify(data));
+          closePaymentModal();
+          alert('Dados de pagamento salvos localmente.');
+        } catch (err) {
+          console.error('Erro ao salvar dados de pagamento:', err);
+          alert('Falha ao salvar dados de pagamento.');
+        }
+      });
+      // populate if exists
+      try {
+        const existing = JSON.parse(localStorage.getItem('regulix_payment_account')||'null');
+        if (existing) {
+          document.getElementById('pay-name').value = existing.name || '';
+          document.getElementById('pay-doc').value = existing.doc || '';
+          document.getElementById('pay-bank').value = existing.bank || '';
+          document.getElementById('pay-ag').value = existing.agency || '';
+          document.getElementById('pay-cc').value = existing.account || '';
+          document.getElementById('pay-pix').value = existing.pix || '';
+        }
+      } catch(e){}
+    }
+
+    // CEP autofill (ViaCEP) - preenche endereço ao inserir CEP válido
+    (function(){
+      const cepEl = document.getElementById('listing-cep');
+      if (!cepEl) return;
+      async function fetchCep(cep){
+        try {
+          const clean = (cep||'').replace(/\D/g,'');
+          if (clean.length !== 8) return null;
+          const res = await fetch(`https://viacep.com.br/ws/${clean}/json/`);
+          if (!res.ok) return null;
+          const data = await res.json();
+          if (data.erro) return null;
+          return data;
+        } catch(e){ return null; }
+      }
+      let cepTimeout = null;
+      cepEl.addEventListener('input', (e)=>{
+        const v = e.target.value.replace(/\D/g,'');
+        // quando tiver 8 dígitos, faz busca após 400ms
+        if (cepTimeout) clearTimeout(cepTimeout);
+        if (v.length >= 8) {
+          cepTimeout = setTimeout(async ()=>{
+            const data = await fetchCep(v);
+            if (data) {
+              const street = document.getElementById('listing-street');
+              const neighborhood = document.getElementById('listing-neighborhood');
+              const city = document.getElementById('listing-city');
+              const state = document.getElementById('listing-state');
+              if (street && !street.value) street.value = data.logradouro || '';
+              if (neighborhood && !neighborhood.value) neighborhood.value = data.bairro || '';
+              if (city && !city.value) city.value = data.localidade || '';
+              if (state && !state.value) state.value = data.uf || '';
+            }
+          }, 400);
+        }
+      });
+      // também busca no blur se o valor tiver 8 dígitos
+      cepEl.addEventListener('blur', async (e)=>{
+        const v = e.target.value.replace(/\D/g,'');
+        if (v.length === 8) {
+          const data = await fetchCep(v);
+          if (data) {
+            const street = document.getElementById('listing-street');
+            const neighborhood = document.getElementById('listing-neighborhood');
+            const city = document.getElementById('listing-city');
+            const state = document.getElementById('listing-state');
+            if (street && !street.value) street.value = data.logradouro || '';
+            if (neighborhood && !neighborhood.value) neighborhood.value = data.bairro || '';
+            if (city && !city.value) city.value = data.localidade || '';
+            if (state && !state.value) state.value = data.uf || '';
+          }
+        }
+      });
+    })();
+
+    loadListings();
+
+    // Ensure modal is closed on page load (only open via '+')
+    document.addEventListener('DOMContentLoaded', ()=>{
+      closeListingModal();
+      try {
+        const params = new URLSearchParams(window.location.search);
+        if (params.get('open') === 'payment') {
+          openPaymentModal();
+        }
+      } catch(e){}
+    });
+  </script>
+</body>
+</html>

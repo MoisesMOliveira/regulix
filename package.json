@@ -10,10 +10,16 @@
   "keywords": [],
   "author": "",
   "license": "ISC",
-  "description": "",
   "dependencies": {
+    "@supabase/supabase-js": "^2.103.0",
+    "bcryptjs": "^2.4.3",
     "cors": "^2.8.6",
+    "dotenv": "^17.4.2",
     "express": "^5.2.1",
-    "openai": "^6.33.0"
-  }
+    "multer": "^2.1.1",
+    "nodemailer": "^8.0.5",
+    "openai": "^6.33.0",
+    "stripe": "^22.1.0"
+  },
+  "description": ""
 }

@@ -1,0 +1,131 @@
+Removed from BH-CAN - RAR 555
+STATUS_ADAS_DISPLAY.DisplaySts_Veh
+STATUS_ADAS_DISPLAY.Lane_DisplaySts_Left
+STATUS_ADAS_DISPLAY.Lane_DisplaySts_Right
+
+Removed from C-CAN2 - RAR 555
+HAPTIC2.HandsOffSts
+EPS_TORQUE_OVERLAY.DSTTorqueOverlayFault
+EPS_TORQUE_OVERLAY.DSTTorqueOverlayIntActivated
+EPS_TORQUE_OVERLAY.LKA_LAT_CTRL_ResponseSts
+EPS_TORQUE_OVERLAY.EPSHandsOnRecognition
+STATUS_ADAS_DISPLAY.DisplaySts_Veh
+STATUS_ADAS_DISPLAY.Lane_DisplaySts_Left
+STATUS_ADAS_DISPLAY.Lane_DisplaySts_Right
+BCM_COMMAND.TurnIndicatorSts - RAR 149
+
+PROXI
+Added CAN node 57 (DASM) - RAR 552/330
+
+1.11.3.3	HALF Algorithm Requirement - General
+Added the requirement: HALF shall define the HALF "Ignition Working Conditions" from HALF_OperationalModeSts.Info as usual.
+Added a Working conditions: Ignition_Pre_Start and Ignition_Cranking - RAR 203
+Adjusted some requirements according INCOSE rules
+Substituted all use of BCM_COMMAND.TurnIndicatorSts for BCM_COMMAND.TurnIndicationSts - RAR 149
+
+1.11.3.3.3	LDW Operative Conditions
+Added the requirement conditions:
+	["BCM_COMMAND.TurnIndicationSts" is equal to "LEFT" AND "Oncoming_Left.Info" is equal to "TRUE" value] OR
+	["BCM_COMMAND.TurnIndicationSts" is equal to "RIGHT" AND "Oncoming_Right.Info" is equal to "TRUE value] OR
+
+1.11.3.3.9	LDW Keeping Activation Condition
+Removed duplicated requirement - RAR 152
+
+1.11.3.3.11	ALM Configuration Condition
+Added requirement RAR 552/330
+
+1.11.3.3.12	System Off - for non-NAFTA regions
+Added trasitions from System Warning Active System Off - RAR  529/629
+
+1.11.3.3.12	System Off - for NAFTA regions
+Formated requirements equal to non-NAFTA requirementes format - RAR 156
+
+Added requirement:
+IF the following conditions are true:
+	•"BODY2.LDWRequestSts" is equal to "Pressed" value for a time greater than "T_warning_button" parameter.
+THEN HALF shall:
+	• remain in the current Functional State.
+
+1.3.3.12.3	Signals definition
+Correted HAPTIC1.HMICode_lane from NoCODE to No_CODE
+
+1.11.3.3.13	System Failure
+Removed condition: ""Market_Area" parameter is equal to "NAFTA" value" to transit from System Warning Active to System Failure - RAR  529/629
+
+
+1.11.3.3.13	System Blockage
+Removed condition: ""Market_Area" parameter is equal to "NAFTA" value" to transit from System Warning Active to System Blockage - RAR  529/629
+
+1.11.3.3.13	System Blinded
+Removed condition: ""Market_Area" parameter is equal to "NAFTA" value" to transit from System Warning Active to System Blinded - RAR  529/629
+
+1.11.3.3.16	System Not Armed
+Correted HAPTIC1.HMICode_lane from NoCODE to No_CODE
+
+Added trasitions from System Warning Active to System Not Armed - RAR  529/629
+
+1.11.3.3.17	System Armed
+Added requirement: "set HAPTIC1.HMICode_Lane equal to "LKA_User_Enabled" for "t_Popup_LKA_Enabled" period, after this time set to "No_CODE"." - RAR 551
+Added trasitions from System Warning Active to System Armed - RAR  529/629
+
+1.11.3.3.18	System Keeping Active
+Added trasitions from System Warning Active to System Keeping Active - RAR  529/629
+Changed from non-NAFTA requirements to setting HAPTIC1.DisplaySts - RAR 552
+Removed from non-NAFTA requirements to setting HAPTIC1.DisplaySts =  ELK_HF_Left_NHTSA_on_Left, ELK_HF_Right_NHTSA_on_Right, Overtaking_HF_Left_NHTSA, Overtaking_HF_Right_NHTSA
+Added condition "the check of "ALM Configuration Condition" is equal to "Passed"" for ELK settings - RAR 552/330
+Added condition •	HandsOffSts_LKA.Info is different from "Final_State" value] from Not Armed to System Keeping Active - RAR 162
+
+1.11.3.3.19	System Warning Active
+Added condition "the check of "LDW Keeping Activation Condition" is "Not_Passed"." - RAR 568/338
+Added 1.11.3.3.19.1.1	Signals definition section for Non-NAFTA - RAR  529/629
+
+1.11.3.3.20	System Keeping Warning Active
+Changed LeftLine.Info and RightLine.Info conditions to go to System Keeping Warning Active
+Added condition "the check of "ALM Configuration Condition" is equal to "Passed"" for ELK settings - RAR 552/330
+
+1.11.3.3.22	LKA/LC Mode Transition management
+Added requirement: "AND LDW_Status.Info internal signal is different from ("Off" OR "Fault" OR "Blockage" OR "Blinded") value AND LC_Status.Info is different from ("Off" OR "LaneCentering_Fault" OR "Sensor_Blockage" OR "Sensor_Blinded") Torque"
+Added information about FIGURE 1 and FIGURE 2 - RAR 554/162
+Removed internal Flags HAS_LAT_CTRL_RequestSts.info and LKA_LAT_CTRL_RequestSts.info - RAR 162
+Added HALF_STEER_CONTROL_MTO.TrqOverlayIntActivation_HALF_MTO - RAR 162
+
+1.11.3.3.23	ALM System
+Modified logic to request EPS vibration
+
+1.11.3.3.24	Vehicle Color, Position Marker and Lane Marker Management
+Added for HAPTIC1.DisplaySts the states "LDW_Left", "LDW_Left_RoadEdge"
+
+1.11.3.3.25	STAY IN LANE LOGIC
+Corrected HAPTIC1.DisplaySts to LDW_Status.Info and its states values - RAR 556
+Added HAPTIC1. HALF_Chime_RepRate - RAR 
+
+1.11.3.3.26	HAPTIC1.HMICode_Lane State Priorization Table - RAR 541
+Added logic table priotization for the signal HAPTIC1.HMICode_Lane
+
+1.11.3.4	EPS Algorithm Requirement
+Added requirement: EPS shall define the EPS "Ignition Working Conditions" from EPS_OperationalModeSts.Info as usual.
+
+1.11.3.4.2	HALF TOI Vehicle Operative Condition
+Corrected signal HALF_STEER_CONTROL_MTO
+Added EPS_CRC_MCFailSts.Info states: "HALF_STEER_CONTROL_MTO_CRC_Fail" and "HALF_STEER_CONTROL_MTO_MC_Fail"
+
+1.11.3.4.8	HALF TOI Status Active
+Added vehicle speed condition to set dedicated vibration according user intensity selection
+
+1.11.3.4.12.3	Minimum Operating Speed
+Removed NOTE: For speed treshold see "FTS_ADA".
+
+1.13	Diagnosis and Recovery
+Removed ID 94.1 - RAR 558
+Corrected ID 8.0 - Removed internal variable "HALF_Status_Mode" condition - RAR 618
+ID 73.0 - Corrected state HALF_STEER_CONTROL_MC_Fail to HALF_STEER_CONTROL_MTO_MC_Fail and HALF_STEER_CONTROL_CRC_Fail to HALF_STEER_CONTROL_MTO_CRC_Fail
+
+1.14	Configuration Parameters
+ID 96.0 - Changed values froms 1.0 to 0.9 and range from [1.0;5.0] to [0.5;5.0] and the Resolution from 1 s to 0.1 s - RAR 158
+ID 97.0 - Changed values froms 700 to 1000 and range from [700;900] to [500;15000] - RAR 158
+
+1.16	Plant / Emission mode funcionality
+Updated section acoording RAR - 557
+
+1.17	Acronyms and Glossary
+Added TAC2: 2 Targets Alignment Calibration information

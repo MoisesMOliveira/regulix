@@ -1,0 +1,1937 @@
+<!-- Página de solicitações (exemplo inicial) -->
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="icon" type="image/jpeg" href="assets/logonova.jpeg">
+    <title>Solicitações - REGULIX</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        body, html {
+            height: 100%;
+            margin: 0;
+            padding: 0;
+            font-family: 'Poppins', Arial, sans-serif;
+        }
+        .solicitacoes-bg {
+            position: fixed;
+            inset: 0;
+            z-index: 0;
+        }
+        .solicitacoes-bg .hero-background {
+            position: absolute;
+            inset: 0;
+            background: url("assets/background.png") center / cover no-repeat;
+            z-index: 1;
+            filter: brightness(0.9) blur(1px);
+        }
+        .solicitacoes-bg .hero-overlay {
+            position: absolute;
+            inset: 0;
+            background: rgba(30, 60, 80, 0.38);
+            z-index: 2;
+        }
+        .main-container {
+            position: relative;
+            z-index: 3;
+            max-width: 430px;
+            margin: 0 auto;
+            padding: 32px 0 80px 0;
+        }
+        .saudacao {
+            font-size: 1.25em;
+            font-weight: 700;
+            color: #fff;
+            margin-bottom: 2px;
+            letter-spacing: 0.01em;
+        }
+        .pergunta {
+            font-size: 1.08em;
+            margin-bottom: 18px;
+            color: #a1f5eca9;
+            font-weight: 400;
+        }
+        .card {
+            border-radius: 18px;
+            box-shadow: 0 2px 16px #0002;
+            margin-bottom: 18px;
+            backdrop-filter: blur(8px);
+            background: rgba(255,255,255,0.18);
+            border: 1.5px solid rgba(30, 203, 107, 0.13);
+            transition: background 0.2s, box-shadow 0.2s;
+            padding: 16px 18px 10px 18px;
+        }
+        .card.card-green {
+            background: rgba(30, 203, 107, 0.28);
+            border: .5px solid rgba(30, 203, 107, 0.28);
+            box-shadow: 0 2px 16px #1ecb6b33;
+            margin-bottom: 18px;
+            width: 100%;
+            min-width: 0;
+            padding: 18px 18px 18px 18px;
+            box-sizing: border-box;
+            display: flex;
+            flex-direction: column;
+            align-items: stretch;
+        }
+        .card.card-blue {
+            background: rgba(58, 95, 168, 0.28);
+            border: 2.5px solid rgba(64, 101, 174, 0.28);
+            box-shadow: 0 2px 16px #3a5fa833;
+            margin-bottom: 18px;
+            width: 100%;
+            min-width: 0;
+            padding: 18px 18px 18px 18px;
+            box-sizing: border-box;
+            display: flex;
+            flex-direction: column;
+            align-items: stretch;
+        }
+        .card.card-blue .card-title {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            font-size: 1.13em;
+            font-weight: 700;
+            color: #fff;
+            letter-spacing: 0.01em;
+            padding: 0;
+            margin-bottom: 0;
+        }
+        .card.card-blue .card-title span {
+            font-size: 1.13em;
+            font-weight: 700;
+            color: #fff;
+        }
+        .card.card-blue .card-title .blue-line {
+            width: 100%;
+            height: 2px;
+            background: linear-gradient(90deg, #3a5fa8cc 60%, transparent 100%);
+            margin: 7px 0 10px 0;
+            border-radius: 2px;
+        }
+        .card .card-icons {
+            display: flex;
+            gap: 24px;
+            margin-bottom: 2px;
+            justify-content: center;
+        }
+        .card .card-icons {
+            justify-content: space-between;
+            gap: 0;
+            padding-left: 0;
+            width: 100%;
+            box-sizing: border-box;
+        }
+        .card.card-green .card-icons {
+            justify-content: space-between;
+            gap: 0;
+            padding-left: 0;
+            width: 100%;
+            box-sizing: border-box;
+        }
+        .card.card-green .icon-label {
+            flex: 1;
+            min-width: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        .card .card-icons .icon-label {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            font-size: 0.97em;
+            color: #fff;
+            font-weight: 400;
+            letter-spacing: 0.01em;
+        }
+        .card .card-icons .icon-label span:last-child {
+            margin-top: 2px;
+        }
+        .card .card-icons svg {
+            width: 32px;
+            height: 32px;
+            margin-bottom: 2px;
+            display: block;
+        }
+        .destaques {
+            margin-top: 18px;
+        }
+        .destaque-card {
+            background: linear-gradient(90deg, #2c4262 70%, #1a2536 100%);
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            margin-bottom: 16px;
+            padding: 16px 20px;
+            box-shadow: 0 8px 32px #1ecb6b22, 0 2px 12px #0003;
+            border: none;
+            backdrop-filter: blur(12px);
+            transition: background 0.2s, box-shadow 0.2s;
+        }
+        .destaque-card:hover {
+            background: linear-gradient(90deg, #375a8c 70%, #1a2536 100%);
+            box-shadow: 0 12px 40px #1ecb6b33;
+        }
+        .destaque-card span,
+        .destaque-card svg,
+        .destaque-card div span {
+            font-weight: 700 !important;
+        }
+        .destaque-title {
+            font-size: 1.07em;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: #fff;
+        }
+        .destaque-arrow {
+            font-size: 1.3em;
+            color: #1ecb6b;
+            font-weight: 700;
+        }
+        .bottom-nav {
+            position: fixed;
+            left: 0; right: 0; bottom: 0;
+            background: #18304a;
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            height: 56px;
+            border-top: 1px solid #1e3a5d;
+            z-index: 10;
+        }
+        .bottom-nav .nav-item {
+            color: #fff;
+            text-align: center;
+            font-size: 0.97em;
+            flex: 1;
+            padding: 6px 0;
+            transition: color 0.2s;
+            font-weight: 700;
+        }
+        .bottom-nav .nav-item.active {
+            color: #1ecb6b;
+            font-weight: 700;
+        }
+        .bottom-nav .nav-item svg {
+            filter: none;
+            transition: filter 0.2s, color 0.2s;
+        }
+        .bottom-nav .nav-item.active svg {
+            filter: drop-shadow(0 0 2px #1ecb6b) brightness(1.5);
+        }
+        .bottom-nav .nav-item.active svg circle,
+        .bottom-nav .nav-item.active svg rect,
+        .bottom-nav .nav-item.active svg path {
+            stroke: #1ecb6b !important;
+            fill: #1ecb6b !important;
+        }
+        .bottom-nav .nav-item:not(.active) svg circle,
+        .bottom-nav .nav-item:not(.active) svg rect,
+        .bottom-nav .nav-item:not(.active) svg path {
+            stroke: #fff !important;
+            fill: none !important;
+        }
+        #nav-solicitacoes { order: 1; }
+        #nav-secondary { order: 2; }
+        #nav-imoveis { order: 3; }
+        #nav-account { order: 4; }
+        /* Modal / Lightbox styles */
+        .modal { position: fixed; inset: 0; display: none; align-items: center; justify-content: center; background: rgba(3,9,14,0.45); z-index: 50; }
+        .modal.show { display: flex; }
+        .modal-content { display:flex; flex-direction:column; background: linear-gradient(180deg,#0b5e50 0%, #07423a 100%); color: #e9fff6; border-radius: 14px; width: 84%; max-width: 420px; min-height: 60vh; max-height: 86vh; padding: 18px; box-shadow: 0 28px 60px rgba(6,36,28,0.45), 0 6px 18px rgba(0,0,0,0.45); position: relative; border: 1px solid rgba(30,203,107,0.12); overflow:hidden; }
+        .modal-close { position: absolute; right: 12px; top: 10px; background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.05); font-size: 20px; cursor: pointer; color: #e7fff1; padding:6px 8px; border-radius:10px; }
+        .modal-close:hover { background: rgba(255,255,255,0.08); color:#fff }
+        .modal-header { display:flex; align-items:flex-start; gap:12px; margin-bottom:8px }
+        .modal-title { font-size:1.05em; font-weight:800; margin:0; color:#f3fff8 }
+        .modal-sub { color:rgba(243,255,248,0.95); font-size:0.92em; margin-top:4px; opacity:0.95 }
+        .modal-body { flex:1; overflow-y:auto; padding-right:6px; padding-bottom: calc(var(--client-footer-height,48px) + 70px); }
+        .modal-body label { display:block; font-weight:600; color:rgba(243,255,248,0.95); margin-bottom:6px }
+        textarea#modal-note, input#modal-value, select#modal-action { border:1px solid rgba(255,255,255,0.06); border-radius:8px; padding:8px 10px; background:rgba(255,255,255,0.04); box-shadow:none; outline:none; color:#e6fff2; box-sizing:border-box }
+        textarea#modal-note { width:100%; min-height:220px; max-height: calc(60vh - 260px); resize:vertical }
+        select#modal-action {
+            /* gradient background + SVG arrow (inline) */
+            background-image: linear-gradient(180deg, rgba(0,0,0,0.12), rgba(0,0,0,0.06)), url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><path d='M7 10l5 5 5-5' stroke='%23e6fff2' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' fill='none'/></svg>");
+            background-repeat: no-repeat, no-repeat;
+            background-position: right 12px center, right 12px center;
+            background-size: auto 16px, 16px;
+            color:#e6fff2;
+            -webkit-appearance: none;
+            -moz-appearance: none;
+            appearance: none;
+            padding-right: 40px;
+        }
+        select#modal-action option { background: #053a32; color: #e6fff2; }
+        /* improve contrast for dropdown on some browsers */
+        select#modal-action::-ms-expand { display: none; }
+        textarea#modal-note::placeholder { color: rgba(230,255,242,0.6) }
+        textarea#modal-note:focus, input#modal-value:focus, select#modal-action:focus { box-shadow:0 8px 26px rgba(30,203,107,0.06); border-color:rgba(30,203,107,0.18) }
+        .btn { border: none; border-radius:10px; padding:8px 12px; cursor:pointer; font-weight:700 }
+        .btn-secondary { background: rgba(255,255,255,0.03); color:#cfeee0; border:1px solid rgba(255,255,255,0.03) }
+        .btn-secondary.match-responder {
+            min-width: 72px;
+            height: 36px;
+            padding: 8px 12px;
+            border-radius: 10px;
+            font-weight: 800;
+            font-size: 0.95em;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(180deg,#3a3d41,#2b2d30);
+            border: 1px solid rgba(0,0,0,0.5);
+            color: #ffffff;
+            box-shadow: none;
+        }
+        .btn-secondary.match-responder:hover {
+            filter: brightness(0.88);
+            transform: translateY(-1px);
+        }
+        .btn-secondary.match-responder:focus {
+            outline: 3px solid rgba(255,255,255,0.06);
+            outline-offset: 2px;
+        }
+        /* ensure consistent spacing between buttons inside cards */
+        .card .btn + .btn { margin-left: 8px; }
+        .card-status-row { display:block; margin-bottom:6px; }
+        .card-action-row { display:flex; gap:8px; justify-content:flex-end; align-items:center; }
+        .btn-primary { background: linear-gradient(90deg,#1ecb6b,#12a86b); color:#ffffff; box-shadow: 0 10px 30px rgba(30,203,107,0.12); }
+        .btn-primary:hover { filter:brightness(0.95) }
+        .responder-btn { background: linear-gradient(90deg,#2fffa0,#14d06a); color:#ffffff; border: none; padding:8px 12px; min-width:72px; height:36px; border-radius:10px; font-weight:800; font-size:0.95em; box-shadow: 0 10px 30px rgba(46,255,160,0.18); cursor:pointer; transition: transform .12s ease, box-shadow .12s ease, filter .12s ease; }
+        .responder-btn:hover { transform: translateY(-2px); box-shadow: 0 16px 44px rgba(46,255,160,0.22); filter: brightness(1.03); }
+        .responder-btn:active { transform: translateY(0); }
+        .responder-btn:focus { outline: 3px solid rgba(46,255,160,0.18); outline-offset:2px }
+        .responder-btn:disabled { opacity:0.55; cursor:not-allowed; filter:grayscale(0.2); box-shadow:none; transform:none; }
+
+        /* Modal exclusivo de resposta do profissional (estilo contratar profissional) */
+        #professional-modal .responder-modal-card {
+            background:#072233;
+            color:#fff;
+            border-radius:12px;
+            width:92%;
+            max-width:520px;
+            max-height:86vh;
+            display:flex;
+            flex-direction:column;
+            padding:18px;
+            box-sizing:border-box;
+            border:1px solid rgba(255,255,255,0.06);
+            box-shadow: 0 18px 40px rgba(0,0,0,0.35);
+            position:relative;
+        }
+        #professional-modal .responder-close {
+            position:absolute;
+            right:12px;
+            top:8px;
+            width:42px;
+            height:42px;
+            background: rgba(255,255,255,0.08);
+            border:none;
+            border-radius:50%;
+            color:#fff;
+            font-size:28px;
+            cursor:pointer;
+            line-height:1;
+            display:flex;
+            align-items:center;
+            justify-content:center;
+            transition: background-color .15s ease, transform .15s ease;
+        }
+        #professional-modal .responder-close:hover {
+            background: rgba(255,255,255,0.16);
+            transform: scale(1.05);
+        }
+        #professional-modal .responder-title { margin:0 0 6px 0; color:#fff; font-size:1.1em; }
+        #professional-modal .responder-sub { color:#cfeee0; font-size:0.95em; margin-bottom:12px; }
+        #professional-modal .responder-scroll { overflow-y:auto; padding-right:6px; }
+        #professional-modal .responder-block { margin-bottom:10px; }
+        #professional-modal .responder-block strong { color:#e7fff1; }
+        #professional-modal .responder-muted { color:#9ed5c0; }
+        #professional-modal .responder-label { display:block; font-size:0.95em; color:#cfeee0; margin-bottom:6px; font-weight:600; }
+        #professional-modal .responder-input,
+        #professional-modal .responder-select,
+        #professional-modal .responder-textarea {
+            width:100%;
+            padding:10px;
+            border-radius:8px;
+            border:1px solid rgba(255,255,255,0.08);
+            background:rgba(255,255,255,0.03);
+            color:#fff;
+            box-sizing:border-box;
+            outline:none;
+        }
+        #professional-modal .responder-select option {
+            background:#053a32;
+            color:#e6fff2;
+        }
+        #professional-modal .responder-textarea { min-height:100px; resize:vertical; }
+        #professional-modal .responder-row { display:flex; gap:8px; }
+        #professional-modal .responder-actions {
+            margin-top:12px;
+            display:flex;
+            gap:8px;
+            justify-content:flex-end;
+        }
+        #professional-modal .responder-cancel-btn {
+            background:transparent;
+            border:1px solid #6fbf9f;
+            color:#fff;
+            padding:8px 12px;
+            border-radius:8px;
+            cursor:pointer;
+            font-weight:700;
+        }
+        #professional-modal .responder-submit-btn {
+            background:#1ecb6b;
+            border:none;
+            color:#072233;
+            padding:8px 12px;
+            border-radius:8px;
+            cursor:pointer;
+            font-weight:800;
+        }
+        #professional-modal .responder-submit-btn:hover { filter:brightness(0.95); }
+
+        /* Modal de detalhes do cliente (estilo contratar profissional) */
+        #details-modal .details-modal-card {
+            background:#072233;
+            color:#fff;
+            border-radius:12px;
+            width:92%;
+            max-width:520px;
+            max-height:86vh;
+            display:flex;
+            flex-direction:column;
+            padding:18px;
+            box-sizing:border-box;
+            border:1px solid rgba(255,255,255,0.06);
+            box-shadow: 0 18px 40px rgba(0,0,0,0.35);
+            position:relative;
+            overflow:hidden;
+        }
+        #details-modal .details-close {
+            position:absolute;
+            right:12px;
+            top:8px;
+            background:none;
+            border:none;
+            color:#fff;
+            font-size:24px;
+            cursor:pointer;
+            line-height:1;
+        }
+        #details-modal .modal-header { margin-bottom:10px; }
+        #details-modal .modal-title { color:#fff; font-size:1.1em; }
+        #details-modal .modal-body { color:#e7fff1; }
+        #details-modal .modal-body {
+            flex: 0 1 auto;
+            padding-bottom: 6px;
+        }
+        #details-modal #details-modal-observations,
+        #details-modal #details-modal-details,
+        #details-modal #details-modal-location { color:#cfeee0; }
+        #details-modal #client-response-note,
+        #details-modal #client-upload-files {
+            width:100%;
+            padding:10px;
+            border-radius:8px;
+            border:1px solid rgba(255,255,255,0.08);
+            background:rgba(255,255,255,0.03);
+            color:#fff;
+            box-sizing:border-box;
+        }
+        #details-modal #client-response-note {
+            min-height: 120px;
+        }
+        @media (max-width:520px) {
+            #details-modal .details-modal-card { padding:14px; }
+        }
+        @media (max-width:520px) {
+            #professional-modal .responder-modal-card { padding:14px; }
+            #professional-modal .responder-row { flex-direction:column; }
+            #professional-modal .responder-actions { flex-direction:column; }
+            #professional-modal .responder-actions button { width:100%; }
+        }
+        .attachments-list { margin-top:8px; display:flex; gap:10px; flex-wrap:wrap; align-items:center; overflow:auto; max-height:120px; padding-bottom:6px }
+        .attachment-thumb { width:64px; height:64px; object-fit:cover; border-radius:10px; box-shadow:0 6px 18px rgba(2,16,24,0.08); cursor:pointer; transition:transform .14s ease, box-shadow .14s ease }
+        .attachment-thumb:hover { transform:translateY(-4px); box-shadow:0 14px 34px rgba(2,16,24,0.12) }
+        @keyframes modalIn { from { transform: translateY(8px) scale(.995); opacity:0 } to { transform:translateY(0) scale(1); opacity:1 } }
+        .modal.show .modal-content { animation: modalIn .18s ease-out both }
+        .modal-actions { margin-top:16px; display:flex; gap:12px; justify-content:center; padding:10px 12px; border-top: 1px solid rgba(0,0,0,0.06); background: linear-gradient(180deg, rgba(11,94,80,0), rgba(11,94,80,0.02)); position: sticky; bottom: 0; z-index:6; min-height:54px }
+        .modal-actions .btn { padding:6px 8px; font-size:13px; min-height:32px; border-radius:8px; display:inline-flex; align-items:center; justify-content:center; min-width:88px }
+        .modal-actions .btn + .btn { margin-left:6px }
+
+        /* Footer fixo do modal de detalhes (ações do cliente) */
+        .modal-footer.client-approval-footer {
+            display: none;
+            position: relative;
+            width: 100%;
+            padding: 4px 0 0 0;
+            margin-top: 4px;
+            border-top: 1px solid rgba(255,255,255,0.08);
+            background: transparent;
+            z-index: 12;
+            box-sizing: border-box;
+        }
+        .modal-footer.client-approval-footer .client-approval-actions {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            width: 100%;
+        }
+        .modal-footer.client-approval-footer .btn {
+            padding: 12px 16px;
+            font-size: 14px;
+            min-height: 44px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            white-space: nowrap;
+            text-align: center;
+            box-sizing: border-box;
+            width: 100%;
+            font-weight: 600;
+            border: none;
+            cursor: pointer;
+        }
+        .modal-footer.client-approval-footer .btn + .btn { margin-left: 0; }
+        /* Cores dos botões */
+        .modal-footer.client-approval-footer .btn.client-approve  { background: #1ecb6b; color: #072233; }
+        .modal-footer.client-approval-footer .btn.client-reject   { background: #e53935; color: #fff; }
+        .modal-footer.client-approval-footer .btn.client-cancel   { background: rgba(255,255,255,0.10); color: #fff; border: 1px solid rgba(255,255,255,0.15); }
+        .modal-footer.client-approval-footer .btn.client-request  { background: #f59e0b; color: #072233; }
+        .modal-footer.client-approval-footer .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+        .attachments-list { margin-top:8px; display:flex; gap:10px; flex-wrap:wrap; align-items:center }
+        .attachment-link { color:#1a73e8; text-decoration:none; font-size:0.95em; display:inline-flex; align-items:center; gap:8px }
+        .attachment-thumb { width:56px; height:56px; object-fit:cover; border-radius:8px; box-shadow:0 4px 12px rgba(0,0,0,0.12); cursor:pointer }
+        .lightbox { position: fixed; inset: 0; display:none; align-items:center; justify-content:center; background: rgba(0,0,0,0.85); z-index:100; }
+        .lightbox.show { display:flex }
+        .lightbox img { max-width:94%; max-height:90%; border-radius:8px; box-shadow:0 20px 40px rgba(0,0,0,0.6) }
+        .lightbox-close { position: absolute; top:20px; right:20px; background:#fff; border-radius:8px; padding:6px 10px; border:none; cursor:pointer }
+        .lightbox-nav { position:absolute; top:50%; transform:translateY(-50%); background: rgba(255,255,255,0.85); border:none; width:44px; height:44px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:22px; cursor:pointer }
+        .lightbox-prev { left:18px }
+        .lightbox-next { right:18px }
+        .lightbox-caption { position: absolute; bottom: 24px; left: 24px; right:24px; color:#fff; text-align:center; font-size:0.95em }
+        /* Scrollbar styling: WebKit + Firefox (modal and main content) */
+        :root {
+            --scrollbar-bg: rgba(0,0,0,0.12);
+            --scrollbar-thumb: rgba(30,203,107,0.28);
+            --scrollbar-thumb-2: rgba(16,160,95,0.18);
+            --scrollbar-thumb-hover: rgba(30,203,107,0.46);
+            --scrollbar-size: 10px;
+        }
+
+        /* Firefox */
+        * { scrollbar-width: thin; scrollbar-color: var(--scrollbar-thumb) var(--scrollbar-bg); }
+
+        /* WebKit browsers */
+        body::-webkit-scrollbar, .modal-body::-webkit-scrollbar, .attachments-list::-webkit-scrollbar, .lightbox::-webkit-scrollbar { width: var(--scrollbar-size); height: var(--scrollbar-size); }
+
+        body::-webkit-scrollbar-track, .modal-body::-webkit-scrollbar-track, .attachments-list::-webkit-scrollbar-track, .lightbox::-webkit-scrollbar-track {
+            background: transparent; border-radius: 999px; margin: 2px 0; }
+
+        body::-webkit-scrollbar-thumb, .modal-body::-webkit-scrollbar-thumb, .attachments-list::-webkit-scrollbar-thumb, .lightbox::-webkit-scrollbar-thumb {
+            background: linear-gradient(180deg, var(--scrollbar-thumb), var(--scrollbar-thumb-2));
+            border-radius: 999px;
+            box-shadow: inset 0 0 0 1px rgba(255,255,255,0.02), 0 6px 18px rgba(2,16,24,0.18);
+            border: 2px solid rgba(0,0,0,0.06);
+            background-clip: padding-box;
+            transition: transform .12s ease, box-shadow .14s ease, background .16s ease, opacity .12s ease;
+            opacity: 0.96;
+        }
+
+        body::-webkit-scrollbar-thumb:hover, .modal-body::-webkit-scrollbar-thumb:hover, .attachments-list::-webkit-scrollbar-thumb:hover, .lightbox::-webkit-scrollbar-thumb:hover {
+            background: linear-gradient(180deg, var(--scrollbar-thumb-hover), var(--scrollbar-thumb));
+            box-shadow: inset 0 0 0 1px rgba(255,255,255,0.04), 0 10px 30px rgba(2,16,24,0.28);
+            transform: scale(1.02);
+            opacity: 1;
+        }
+
+        /* Corner (when both scrollbars visible) */
+        body::-webkit-scrollbar-corner { background: transparent; }
+
+        /* Slightly hide scrollbar on small screens but keep usable */
+        @media (max-width:420px){ :root{ --scrollbar-size:8px } body::-webkit-scrollbar, .modal-body::-webkit-scrollbar { width: var(--scrollbar-size); height: var(--scrollbar-size); } }
+    </style>
+</head>
+<body>
+    <div class="solicitacoes-bg">
+        <div class="hero-background"></div>
+        <div class="hero-overlay"></div>
+    </div>
+    <div class="main-container">
+        <!-- Client view -->
+        <div id="client-view">
+            <div class="saudacao" id="saudacao">Olá, Usuário</div>
+            <div class="pergunta">Suas solicitações</div>
+            <div class="card" style="margin-top:12px;">
+                <div id="lista-solicitacoes"><div class="muted">Carregando solicitações...</div></div>
+            </div>
+                </div>
+                
+                
+                <!-- ...existing code... -->
+
+        <!-- Professional view (hidden by default; shown when user is profissional) -->
+        <div id="professional-view" style="display:none;">
+            <div class="saudacao">Painel do Profissional</div>
+            <div class="pergunta">Solicitações disponíveis</div>
+            <div class="card" style="margin-top:12px;">
+                <div id="lista-profissional"><div class="muted">Carregando solicitações...</div></div>
+            </div>
+        </div>
+
+                <!-- promotional cards removed; page now shows user-specific solicitation lists using card style -->
+    </div>
+    <nav class="bottom-nav">
+        <div id="nav-solicitacoes" class="nav-item active">
+            <svg viewBox="0 0 28 28" width="28" height="28" fill="none">
+                <rect x="4" y="6" width="20" height="16" rx="2" stroke="#1ecb6b" stroke-width="2"/>
+                <rect x="8" y="10" width="12" height="2" rx="1" fill="#1ecb6b"/>
+            </svg>
+            <div>Solicitações</div>
+        </div>
+        <div id="nav-secondary" class="nav-item" onclick="window.location.href='servicos.html'" style="cursor:pointer;">
+            <svg viewBox="0 0 28 28" width="28" height="28" fill="none">
+                <circle cx="14" cy="14" r="12" fill="none" stroke="#fff" stroke-width="2"/>
+                <path d="M10 14h8M14 10v8" stroke="#fff" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+            <div>Serviços</div>
+        </div>
+        <div id="nav-imoveis" class="nav-item" onclick="window.location.href='imoveis.html'" style="cursor:pointer;">
+            <svg viewBox="0 0 28 28" width="28" height="28" fill="none">
+                <path d="M5 20V10l9-6 9 6v10" stroke="#fff" stroke-width="2" stroke-linejoin="round"/>
+                <path d="M9 20V14h10v6" stroke="#fff" stroke-width="2" stroke-linejoin="round"/>
+                <path d="M12 24h4" stroke="#fff" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+            <div>Imóveis</div>
+        </div>
+        <div id="nav-account" class="nav-item" onclick="window.location.href='conta.html'" style="cursor:pointer;">
+            <svg viewBox="0 0 28 28" width="28" height="28" fill="none">
+                <circle cx="14" cy="11" r="5" stroke="#fff" stroke-width="2"/>
+                <rect x="7" y="18" width="14" height="4" rx="2" stroke="#fff" stroke-width="2"/>
+            </svg>
+            <div>Conta</div>
+        </div>
+    </nav>
+    <script>
+    // Helpers: formatar data DD/MM/AAAA e mapear status para label + cor
+    function pad(n){ return String(n).padStart(2,'0'); }
+    function formatDateDDMMYYYY(iso){ if(!iso) return ''; const d = new Date(iso); if (isNaN(d)) return ''; return `${pad(d.getDate())}/${pad(d.getMonth()+1)}/${d.getFullYear()}`; }
+    function getStatusInfo(s){
+        if(!s) return { label: '—', color: '#888' };
+        const raw = String(s);
+        const st = raw.toLowerCase();
+            // mapping English and Portuguese/common variants
+            if (st === 'aberta' || st === 'open' || st === 'opened') return { label: 'Aberta', color: '#ff8a00' };
+            if (st === 'cancelada' || st === 'cancelado' || st === 'cancelled' || st === 'canceled') return { label: 'Cancelada', color: '#888' };
+            if (st === 'em analise' || st === 'em análise' || st === 'em_analise' || st === 'em_análise' || st === 'in_analysis' || st === 'under_review') return { label: 'Em análise', color: '#f2c94c' };
+            if (st === 'em andamento' || st === 'em_andamento' || st === 'in_progress' || st === 'ongoing') return { label: 'Em andamento', color: '#2f80ed' };
+            if (st.includes('solicit') || st === 'pending') return { label: 'Solicitado', color: '#ff8a00' };
+            if ((st.includes('pend') && st.includes('aprov')) || st === 'pending_approval' || st === 'awaiting_approval') return { label: 'Pendente aprovação do cliente', color: '#b88600' };
+            if (st.includes('aprov') || st.includes('approved')) return { label: 'Aprovado pelo cliente', color: '#7ec8ff' };
+            if (st.includes('exec') || st.includes('em_execucao')) return { label: 'Em andamento', color: '#2f80ed' };
+            if (st.includes('concl') || st.includes('completed') || st.includes('done')) return { label: 'Concluído', color: '#2ecc71' };
+            // Rejeitado / Recusado -> mostrar com primeira letra maiúscula e entorno vermelho
+            if (st.includes('rejeit') || st.includes('recus') || st.includes('reject') || st.includes('rejected')) return { label: 'Recusado', color: '#e53935' };
+            // Requisição de mais informações -> "Aguardando informações" com entorno azul marinho
+            if (st === 'request_info' || (st.includes('request') && st.includes('info')) || st.includes('requisit') || (st.includes('aguardando') && st.includes('info'))) return { label: 'Aguardando informações', color: '#0b3d91' };
+            // fallback: capitalize first letter
+        return { label: raw.charAt(0).toUpperCase() + raw.slice(1), color: '#888' };
+    }
+
+    // normaliza anexos/photos de um contrato para [{url,name,isImage},...]
+    // Retorna arquivos da coluna `attachments` (e chaves similares). NÃO inclui `photos`.
+    function getFilesFromContract(contract){
+        try {
+            if (!contract) return [];
+            let raw = [];
+            if (Array.isArray(contract.attachments)) raw = contract.attachments.slice();
+            else if (typeof contract.attachments === 'string' && contract.attachments.trim()) {
+                try { const p = JSON.parse(contract.attachments); if (Array.isArray(p)) raw = p; else raw = contract.attachments.split(/[;,\n]+/).map(s=>s.trim()).filter(Boolean); } catch(e){ raw = contract.attachments.split(/[;,\n]+/).map(s=>s.trim()).filter(Boolean); }
+            }
+            // also support other names commonly used for file lists
+            if (!raw.length) {
+                if (Array.isArray(contract.files)) raw = contract.files.slice();
+                else if (typeof contract.files === 'string' && contract.files.trim()) {
+                    try { const p = JSON.parse(contract.files); if (Array.isArray(p)) raw = p; else raw = contract.files.split(/[;,\n]+/).map(s=>s.trim()).filter(Boolean); } catch(e){ raw = contract.files.split(/[;,\n]+/).map(s=>s.trim()).filter(Boolean); }
+                }
+            }
+            const items = (raw || []).map(a => {
+                if (!a) return null;
+                if (typeof a === 'string') {
+                    const url = a;
+                    const name = (a.split('/').pop() || a).split('?')[0];
+                    const isImage = /\.(png|jpe?g|gif|bmp|webp|svg)(\?.*)?$/i.test(url);
+                    return { url, name, isImage };
+                }
+                const url = a.url || a.path || a.link || a.src || a.filename || '';
+                const name = a.name || (url.split('/').pop() || '') || a.filename || '';
+                const isImage = a.type ? (/^image\//).test(a.type) : (/\.(png|jpe?g|gif|bmp|webp|svg)(\?.*)?$/i).test(url);
+                if (!url && a.data && typeof a.data === 'string') {
+                    const url2 = a.data;
+                    const name2 = a.name || 'anexo';
+                    const isImg2 = (/^data:image\//).test(url2);
+                    return { url: url2, name: name2, isImage: !!isImg2 };
+                }
+                return { url, name, isImage: !!isImage };
+            }).filter(Boolean);
+            return items;
+        } catch(e){ return []; }
+    }
+
+    // Retorna imagens da coluna `photos` / `photo_urls` / `images` — usadas para visualização
+    function getPhotosFromContract(contract){
+        try {
+            if (!contract) return [];
+            let raw = [];
+            if (Array.isArray(contract.photos)) raw = contract.photos.slice();
+            else if (typeof contract.photos === 'string' && contract.photos.trim()) {
+                try { const p = JSON.parse(contract.photos); if (Array.isArray(p)) raw = p; else raw = contract.photos.split(/[;,\n]+/).map(s=>s.trim()).filter(Boolean); } catch(e){ raw = contract.photos.split(/[;,\n]+/).map(s=>s.trim()).filter(Boolean); }
+            }
+            if (!raw.length) {
+                if (contract.photo) raw = raw.concat(contract.photo);
+                if (contract.photo_url) raw = raw.concat(contract.photo_url);
+                if (contract.photo_urls) {
+                    if (Array.isArray(contract.photo_urls)) raw = raw.concat(contract.photo_urls);
+                    else if (typeof contract.photo_urls === 'string' && contract.photo_urls.trim()) {
+                        try { const p = JSON.parse(contract.photo_urls); if (Array.isArray(p)) raw = raw.concat(p); else raw = raw.concat(contract.photo_urls.split(/[;,\n]+/).map(s=>s.trim()).filter(Boolean)); } catch(e){ raw = raw.concat(contract.photo_urls.split(/[;,\n]+/).map(s=>s.trim()).filter(Boolean)); }
+                    }
+                }
+                if (contract.images) {
+                    if (Array.isArray(contract.images)) raw = raw.concat(contract.images);
+                    else if (typeof contract.images === 'string' && contract.images.trim()) {
+                        try { const p = JSON.parse(contract.images); if (Array.isArray(p)) raw = raw.concat(p); else raw = raw.concat(contract.images.split(/[;,\n]+/).map(s=>s.trim()).filter(Boolean)); } catch(e){ raw = raw.concat(contract.images.split(/[;,\n]+/).map(s=>s.trim()).filter(Boolean)); }
+                    }
+                }
+            }
+            const items = (raw || []).map(a => {
+                if (!a) return null;
+                if (typeof a === 'string') {
+                    const url = a;
+                    const name = (a.split('/').pop() || a).split('?')[0];
+                    return { url, name, isImage: true };
+                }
+                const url = a.url || a.path || a.link || a.src || a.filename || '';
+                const name = a.name || (url.split('/').pop() || '') || a.filename || '';
+                if (!url && a.data && typeof a.data === 'string') {
+                    const url2 = a.data;
+                    const name2 = a.name || 'foto';
+                    return { url: url2, name: name2, isImage: (/^data:image\//).test(url2) };
+                }
+                return { url, name, isImage: true };
+            }).filter(Boolean);
+            return items;
+        } catch(e){ return []; }
+    }
+
+    // Retorna a foto principal do contrato a partir da coluna `photos` (ou `photo`), preferindo a primeira imagem válida
+    function getPrimaryPhoto(contract){
+        const photos = getPhotosFromContract(contract) || [];
+        if (!photos.length) return null;
+        const first = photos[0];
+        if (!first || !first.url) return null;
+        return { url: first.url, name: first.name || (first.url.split('/').pop()||first.url).split('?')[0], isImage: true };
+    }
+
+    // Extraí e normaliza observações de diferentes campos/formatos do contrato
+    function escapeHtml(s){ return String(s || '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;'); }
+    // Extrai especificamente campos de nota/observação curtos (prioriza `note` / `notes`)
+    function getNotesFromContract(contract){
+        if (!contract) return [];
+        const keys = ['note','notes','note_text','notes_json','observacao','observacoes','client_note','professional_note','message','msg'];
+        const collected = [];
+        function extractNoteFromObject(o){
+            if (!o || typeof o !== 'object') return null;
+            const prefer = ['note','notes','text','message','comment','description','obs','observation','note_text'];
+            for (const p of prefer) if (o[p] !== undefined && o[p] !== null && (typeof o[p] === 'string' || typeof o[p] === 'number')) return String(o[p]).trim();
+            // fallback: pick first string property that is not an id/date/status/currency
+            const skipRegex = /(^id$|uuid|created_at|createdAt|updated_at|updatedAt|date|ts|status|currency|brl|value|amount|type)/i;
+            for (const k in o){ if (!Object.prototype.hasOwnProperty.call(o,k)) continue; const v = o[k]; if (typeof v === 'string' && !skipRegex.test(k)) return v.trim(); }
+            return null;
+        }
+
+        for (const k of keys){
+            if (contract[k] === undefined || contract[k] === null) continue;
+            const v = contract[k];
+            if (Array.isArray(v)) {
+                for (const it of v){
+                    if (it === undefined || it === null) continue;
+                    if (typeof it === 'string' || typeof it === 'number') {
+                        const s = String(it).trim(); if (s) collected.push(s);
+                    } else if (typeof it === 'object') {
+                        const ex = extractNoteFromObject(it); if (ex) collected.push(ex);
+                    }
+                }
+            } else if (typeof v === 'string') {
+                const s = v.trim();
+                if (!s) continue;
+                try { const p = JSON.parse(s); if (Array.isArray(p)) { for (const it of p) { if (it || it === 0) collected.push(String(it).trim()); } if (collected.length) return collected.filter(Boolean); } } catch(e){}
+                const parts = s.split(/\r?\n+/).map(x=>x.trim()).filter(Boolean);
+                parts.forEach(p=>collected.push(p));
+            } else if (typeof v === 'object') {
+                const ex = extractNoteFromObject(v);
+                if (ex) collected.push(ex);
+            } else {
+                collected.push(String(v));
+            }
+            if (collected.length) return collected.filter(Boolean);
+        }
+        // se não encontrou nada nos campos prioritários, buscar recursivamente por chaves parecidas
+        if (collected.length === 0) {
+            const noteKeyRegex = /note|text|message|coment|obs|remark|note_text/i;
+            function deepSearch(obj, path){
+                if (!obj) return;
+                if (typeof obj === 'string') return;
+                if (Array.isArray(obj)) { obj.forEach(i=>deepSearch(i, path)); return; }
+                if (typeof obj === 'object'){
+                    for (const k in obj){
+                        if (!Object.prototype.hasOwnProperty.call(obj,k)) continue;
+                        try {
+                            const v = obj[k];
+                            if (noteKeyRegex.test(k)){
+                                if (typeof v === 'string' && v.trim()) collected.push(v.trim());
+                                else if (typeof v === 'number') collected.push(String(v));
+                                else if (Array.isArray(v)) v.forEach(x=>{ if (x || x === 0) collected.push(String(x).trim()); });
+                                else if (typeof v === 'object'){
+                                    const ex = extractNoteFromObject(v);
+                                    if (ex) collected.push(ex);
+                                }
+                            } else {
+                                deepSearch(v, path ? (path + '.' + k) : k);
+                            }
+                        } catch(e){ /* ignore */ }
+                    }
+                }
+            }
+            try { deepSearch(contract, ''); } catch(e){}
+        }
+        // debug: mostrar o que foi coletado
+        try { console.debug('getNotesFromContract -> collected', collected); } catch(e) {}
+        return collected.filter(Boolean);
+    }
+
+    // Busca diretamente a coluna `note` da tabela contract_observations pelo contract_id
+    // Retorna array de strings (campo `note`) ou [] se nada for encontrado
+    async function fetchNotesForContract(contractId){
+        try {
+            if (!contractId) return [];
+            // O endpoint agora é conhecido, então chamamos diretamente
+            const url = `/contract_observations?contract_id=${encodeURIComponent(contractId)}`;
+
+            const user = (()=>{ try { return JSON.parse(localStorage.getItem('user')||'null'); } catch(e){ return null; } })();
+            const headers = { 'Accept': 'application/json' };
+            if (user && user.id) headers['X-User-Id'] = String(user.id);
+            const token = (()=>{ try { return localStorage.getItem('token') || (user && user.token) || null; } catch(e){ return null; } })();
+            if (token) headers['Authorization'] = 'Bearer ' + token;
+
+            const response = await fetch(url, { headers });
+
+            if (!response.ok) {
+                console.error('Falha ao buscar observações:', response.status, response.statusText);
+                return [];
+            }
+
+            const parsed = await response.json();
+            
+            try { console.debug('fetchNotesForContract response:', parsed); } catch(e) {}
+            if (!parsed) return [];
+
+            let rows = [];
+            if (Array.isArray(parsed)) rows = parsed;
+            else if (Array.isArray(parsed.observations)) rows = parsed.observations;
+            else if (Array.isArray(parsed.data)) rows = parsed.data;
+
+            // ordenar por created_at/createdAt asc (mais antigo -> mais novo)
+            try {
+                rows.sort((a,b)=>{
+                    const ta = a && (a.created_at || a.createdAt) ? new Date(a.created_at || a.createdAt).getTime() : 0;
+                    const tb = b && (b.created_at || b.createdAt) ? new Date(b.created_at || b.createdAt).getTime() : 0;
+                    return (ta || 0) - (tb || 0);
+                });
+            } catch(e){ /* ignore */ }
+
+            // Mapear e formatar as linhas, buscando nomes de autores se necessário
+            const formattedNotes = await Promise.all((rows || []).map(async r => {
+                if (!r || (r.note === undefined || r.note === null)) return null;
+
+                const noteText = String(r.note).trim();
+                if (!noteText) return null;
+
+                let authorName = 'Autor desconhecido';
+                // A consulta no backend agora usa um alias 'author', então usamos r.author
+                if (r.author && r.author.name) {
+                    authorName = r.author.name;
+                } else if (r.author_id) {
+                    // Fallback para busca manual (deve ser menos necessário agora)
+                    const userCache = window._userCache || {};
+                    if (userCache[r.author_id] && userCache[r.author_id].name) {
+                        authorName = userCache[r.author_id].name;
+                    } else {
+                        try {
+                            const userResp = await fetch(`/me?id=${encodeURIComponent(r.author_id)}`);
+                            if (userResp.ok) {
+                                const userData = await userResp.json();
+                                if (userData && userData.user && userData.user.name) {
+                                    authorName = userData.user.name;
+                                    if (!window._userCache) window._userCache = {};
+                                    window._userCache[r.author_id] = userData.user;
+                                } else {
+                                    authorName = `ID ${r.author_id}`;
+                                }
+                            } else {
+                                authorName = `ID ${r.author_id}`;
+                            }
+                        } catch (e) {
+                            authorName = `ID ${r.author_id}`;
+                            console.warn(`Falha ao buscar nome para author_id ${r.author_id}`, e);
+                        }
+                    }
+                }
+                
+                const dateStr = r.created_at ? formatDateDDMMYYYY(r.created_at) : '';
+
+                return `<strong>${escapeHtml(authorName)} (${escapeHtml(dateStr)})</strong>: ${escapeHtml(noteText)}`;
+            }));
+
+            return formattedNotes.filter(Boolean);
+        } catch(e) { console.warn('fetchNotesForContract error', e); return []; }
+    }
+
+    function getObservationsFromContract(contract){
+        if (!contract) return [];
+        const candidates = [];
+        const keys = ['observations','observacao','observacoes','observation','notes','comments','remarks','obs','client_notes','professional_notes','notes_json'];
+        keys.forEach(k=>{ if (contract[k] !== undefined && contract[k] !== null) candidates.push(contract[k]); });
+        // also try nested common containers
+        if (contract.meta && typeof contract.meta === 'object') { if (contract.meta.observations) candidates.push(contract.meta.observations); }
+        if (contract.data && typeof contract.data === 'object') { if (contract.data.observations) candidates.push(contract.data.observations); }
+
+        function normalize(val){
+            if (Array.isArray(val)) return val.map(String).map(s=>s.trim()).filter(Boolean);
+            if (!val && val !== 0) return [];
+            if (typeof val === 'string'){
+                const s = val.trim();
+                if (!s) return [];
+                // try parse JSON array
+                try { const p = JSON.parse(s); if (Array.isArray(p)) return p.map(String).map(x=>x.trim()).filter(Boolean); } catch(e){}
+                // split by newlines as fallback
+                return s.split(/\r?\n+/).map(x=>x.trim()).filter(Boolean);
+            }
+            if (typeof val === 'object'){
+                if (val.text) return [String(val.text).trim()];
+                // collect string properties
+                const arr = [];
+                for (const k in val){ if (Object.prototype.hasOwnProperty.call(val,k) && typeof val[k] === 'string') arr.push(val[k].trim()); }
+                if (arr.length) return arr;
+                return [JSON.stringify(val)];
+            }
+            return [String(val)];
+        }
+
+        for (const v of candidates){
+            const norm = normalize(v);
+            if (norm && norm.length) return norm;
+        }
+
+        // fallback: deep-scan the object collecting likely observation strings
+        const collected = [];
+        const keyRegex = /observ|note|coment|remark|msg|message|obs/i;
+        function traverse(val, path, inNoteContext){
+            if (!val && val !== 0) return;
+            inNoteContext = !!inNoteContext;
+            if (typeof val === 'string'){
+                const s = val.trim(); if (s && inNoteContext) collected.push(s); return;
+            }
+            if (Array.isArray(val)){
+                for (const it of val) traverse(it, path, inNoteContext);
+                return;
+            }
+            if (typeof val === 'object'){
+                for (const k in val){
+                    if (!Object.prototype.hasOwnProperty.call(val,k)) continue;
+                    try {
+                        const v2 = val[k];
+                        const keyIsNote = keyRegex.test(k);
+                        if (keyIsNote && (typeof v2 === 'string' || Array.isArray(v2) || typeof v2 === 'number')) {
+                            const norm2 = normalize(v2);
+                            if (norm2 && norm2.length) { norm2.forEach(x=>collected.push(x)); continue; }
+                        }
+                        // propagate note-context when current key matches note-like pattern
+                        traverse(v2, path ? (path + '.' + k) : k, inNoteContext || keyIsNote);
+                    } catch(e) { /* ignore */ }
+                }
+            }
+        }
+        try { traverse(contract, ''); } catch(e) { /* ignore */ }
+            if (collected.length) {
+                // helper: heurística para detectar strings que são provavelmente observações
+                function isLikelyObservation(s){
+                    if (!s && s !== 0) return false;
+                    if (typeof s !== 'string') s = String(s);
+                    const t = s.trim();
+                    if (!t) return false;
+                    // reject very short tokens
+                    if (t.length < 8) return false;
+                    // reject UUID-like strings
+                    if (/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(t)) return false;
+                    // exclude base64/data blobs and file-like tokens
+                    if (/^data:[a-z]+\//i.test(t)) return false;
+                    if (/^[0-9\-\s\.\/]+$/.test(t)) return false; // mostly numbers
+                    if (/\.(jpg|jpeg|png|gif|bmp|webp|svg|pdf|docx?|xls|zip)(\?.*)?$/i.test(t)) return false;
+                    if (/^https?:\/\//i.test(t)) return false;
+                    // prefer strings with letters (including accented)
+                    if (!/[A-Za-z\u00C0-\u017F]/.test(t)) return false;
+                    // require either a space (multi-word) or be long enough to be meaningful
+                    if (!/\s/.test(t) && t.length < 40) return false;
+                    // reject common address/street tokens (likely part of address, not observation)
+                    if (/\b(rua|avenida|av\.|alameda|bairro|logradouro|nº|numero|número|km|quadra)\b/i.test(t)) return false;
+                    return true;
+                }
+
+                const unique = Array.from(new Set(collected.map(String).map(s=>s.trim()).filter(Boolean)));
+                const filtered = unique.filter(isLikelyObservation);
+                if (filtered.length) return filtered;
+                // soft filter: more permissive than isLikelyObservation but still removes obvious noise
+                function softFilter(s){
+                    if (!s && s !== 0) return false;
+                    if (typeof s !== 'string') s = String(s);
+                    const t = s.trim();
+                    if (!t) return false;
+                    if (t.length < 6) return false;
+                    if (/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(t)) return false;
+                    if (/^data:[a-z]+\//i.test(t)) return false;
+                    if (/\.(jpg|jpeg|png|gif|bmp|webp|svg|pdf|docx?|xls|zip)(\?.*)?$/i.test(t)) return false;
+                    if (/^https?:\/\//i.test(t)) return false;
+                    if (!/[A-Za-z\u00C0-\u017F]/.test(t)) return false;
+                    if (/^[0-9\-\s\.\/]+$/.test(t)) return false;
+                    return true;
+                }
+                const soft = unique.filter(softFilter);
+                if (soft.length) return soft;
+                // last resort: remove only obviously non-text tokens and return remaining unique items
+                const last = unique.filter(x => {
+                    if (!x) return false;
+                    if (/^data:[a-z]+\//i.test(x)) return false;
+                    if (/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(x)) return false;
+                    if (/\.(jpg|jpeg|png|gif|bmp|webp|svg|pdf|docx?|xls|zip)(\?.*)?$/i.test(x)) return false;
+                    if (/^https?:\/\//i.test(x)) return false;
+                    return true;
+                });
+                return last;
+            }
+            return [];
+    }
+
+    function applyRoleNavigation(user){
+        try {
+            const isProfessional = String((user && user.role) || '').toLowerCase().includes('prof');
+            if (!isProfessional) return;
+            const navSecondary = document.getElementById('nav-secondary');
+            if (!navSecondary) return;
+            navSecondary.setAttribute('onclick', "window.location.href='dashboard.html'");
+            navSecondary.innerHTML = `
+                <svg viewBox="0 0 28 28" width="28" height="28" fill="none">
+                    <rect x="5" y="6" width="4" height="16" rx="1" stroke="#fff" stroke-width="2"/>
+                    <rect x="12" y="11" width="4" height="11" rx="1" stroke="#fff" stroke-width="2"/>
+                    <rect x="19" y="9" width="4" height="13" rx="1" stroke="#fff" stroke-width="2"/>
+                </svg>
+                <div>Dashboard</div>
+            `;
+        } catch(e){ /* ignore */ }
+    }
+
+    // Saudação dinâmica e carregamento de solicitações por papel
+    (async function(){
+        const user = (()=>{ try { return JSON.parse(localStorage.getItem('user')||'null'); } catch(e){return null;} })();
+        if (user && user.name) document.getElementById('saudacao').textContent = `Olá, ${user.name}`;
+        applyRoleNavigation(user);
+
+        const clientView = document.getElementById('client-view');
+        const professionalView = document.getElementById('professional-view');
+        const listaClienteEl = document.getElementById('lista-solicitacoes');
+        const listaProfEl = document.getElementById('lista-profissional');
+
+        if (!user || !user.id) {
+            listaClienteEl.innerHTML = '<div class="muted">Você precisa estar logado para ver suas solicitações.</div>';
+            return;
+        }
+
+        const isProfessional = String(user.role||'').toLowerCase().includes('prof');
+        try {
+            const headers = { 'X-User-Id': String(user.id) };
+            if (isProfessional) {
+                // mostrar vista profissional (importada)
+                if (clientView) clientView.style.display = 'none';
+                if (professionalView) professionalView.style.display = 'block';
+                if (listaProfEl) listaProfEl.innerHTML = '<div class="muted">Carregando...</div>';
+                let j = null;
+                let resp = await fetch(`/service-requests/available?professional_id=${encodeURIComponent(user.id)}`, { headers });
+                let rawText = await resp.text();
+                try { j = rawText ? JSON.parse(rawText) : null; } catch(e) {
+                    console.error('Resposta inválida de /service-requests/available:', resp.status, rawText, e);
+                    if (listaProfEl) listaProfEl.innerHTML = '<div class="muted">Tentando carregar lista de solicitação alternativa...</div>';
+                    const fallbackResp = await fetch(`/service-requests/professional?professional_id=${encodeURIComponent(user.id)}`, { headers });
+                    const fallbackText = await fallbackResp.text();
+                    try { j = fallbackText ? JSON.parse(fallbackText) : null; } catch(fe) {
+                        console.error('Resposta inválida de /service-requests/professional (fallback):', fallbackResp.status, fallbackText, fe);
+                        if (listaProfEl) listaProfEl.innerHTML = `<div class="muted">Erro: resposta inválida do servidor</div>`;
+                        return;
+                    }
+                    if (!fallbackResp.ok) {
+                        if (listaProfEl) listaProfEl.innerHTML = `<div class="muted">Erro: ${j && j.error ? j.error : 'Não foi possível carregar'}</div>`;
+                        return;
+                    }
+                    resp = fallbackResp;
+                    rawText = fallbackText;
+                }
+                if (!resp.ok) {
+                    if (listaProfEl) listaProfEl.innerHTML = `<div class="muted">Erro: ${j && j.error ? j.error : 'Não foi possível carregar'}</div>`;
+                    return;
+                }
+                const items = Array.isArray(j.requests) ? j.requests : [];
+                if (!items.length) { if (listaProfEl) listaProfEl.innerHTML = '<div class="muted">Nenhuma solicitação encontrada.</div>'; return; }
+
+                // cache requests for modal lookup to avoid embedding large JSON in onclick
+                try { window._contractCache = window._contractCache || {}; items.forEach(c=>{ if(c && c.id) window._contractCache[c.id]=c; }); } catch(e){}
+                if (listaProfEl) listaProfEl.innerHTML = items.map(c => {
+                    const addrObj = (c.request_address && typeof c.request_address === 'object') ? c.request_address : ((c.address && typeof c.address === 'object') ? c.address : {});
+                    const addr = (addrObj && (addrObj.street || addrObj.rua || addrObj.logradouro)) ? (addrObj.street || addrObj.rua || addrObj.logradouro) : '';
+                    const dateStr = formatDateDDMMYYYY(c.created_at);
+                    const st = getStatusInfo(c.status);
+                    const statusBadge = `<span style="background:${st.color};color:#fff;padding:6px 10px;border-radius:12px;font-weight:700;font-size:0.9em">${st.label}</span>`;
+                    let city = addrObj.city || addrObj.cidade || addrObj.localidade || '';
+                    let state = addrObj.state || addrObj.uf || '';
+                    let cityState = '';
+                    if (city && state) {
+                        cityState = city + (state ? (' - ' + state) : '');
+                    } else if (city && (city.includes(' - ') || city.includes(','))) {
+                        const sep = city.includes(' - ') ? ' - ' : ',';
+                        const parts = city.split(sep).map(p=>p.trim());
+                        cityState = parts[0] + (parts[1] ? (' - ' + parts[1]) : '');
+                    } else if (city) {
+                        cityState = city;
+                    }
+                    const statusNorm = String(c.status || '').toLowerCase();
+                    const disableRespond = ['pendente_aprovacao_cliente','pending_approval_client','pending_approval','aguardando_aprovacao_cliente','cancelado','cancelada','cancelled','canceled'].includes(statusNorm);
+                    const responderButton = disableRespond
+                        ? `<button class="btn responder-btn" disabled aria-disabled="true" title="Aguardando ação do cliente">Responder</button>`
+                        : `<button onclick="openProfessionalModal('${c.id}')" class="btn responder-btn">Responder</button>`;
+                    const serviceName = c.service_name || '<span class="muted">(serviço não informado)</span>';
+                    const detailsText = c.description || c.service_name || '<span class="muted">(sem descrição)</span>';
+                    return `<div class="card" style="background:#fff;padding:12px;border-radius:8px;margin-bottom:10px;color:#06202b">
+                        <div style="display:flex;justify-content:space-between;align-items:center"><strong>${serviceName}</strong><span class="muted">${dateStr}</span></div>
+                        <div style="margin-top:8px">${detailsText}</div>
+                        <div style="margin-top:8px" class="muted">Local: ${addr}${addrObj.number ? (', nº ' + addrObj.number) : ''}</div>
+                        <div style="margin-top:6px" class="muted">${cityState ? cityState : ''}</div>
+                        <div style="margin-top:8px">
+                            <div class="card-status-row">${statusBadge}</div>
+                            <div class="card-action-row">
+                                ${responderButton}
+                            </div>
+                        </div>
+                    </div>`;
+                }).join('');
+            } else {
+                // vista cliente
+                if (professionalView) professionalView.style.display = 'none';
+                if (clientView) clientView.style.display = 'block';
+                if (listaClienteEl) listaClienteEl.innerHTML = '<div class="muted">Carregando...</div>';
+                const resp = await fetch(`/service-requests/client?client_id=${encodeURIComponent(user.id)}`, { headers });
+                const rawText = await resp.text();
+                let j = null;
+                try { j = rawText ? JSON.parse(rawText) : null; } catch(e) {
+                    console.error('Resposta inválida de /service-requests/client:', rawText, e);
+                    if (listaClienteEl) listaClienteEl.innerHTML = `<div class="muted">Erro: resposta inválida do servidor</div>`;
+                    return;
+                }
+                if (!resp.ok) {
+                    if (listaClienteEl) listaClienteEl.innerHTML = `<div class="muted">Erro: ${j && j.error ? j.error : 'Não foi possível carregar'}</div>`;
+                    return;
+                }
+                const items = Array.isArray(j.requests) ? j.requests : [];
+                if (!items.length) { if (listaClienteEl) listaClienteEl.innerHTML = '<div class="muted">Nenhuma solicitação encontrada.</div>'; return; }
+
+                // cache requests for attachment lookup in client view
+                try { window._contractCache = window._contractCache || {}; items.forEach(c=>{ if(c && c.id) window._contractCache[c.id]=c; }); } catch(e){}
+
+                // coletar ids dos contraparte para buscar nomes
+                const otherIds = Array.from(new Set(items.map(c => c.professional_id).filter(Boolean)));
+                const userMap = {};
+                await Promise.all(otherIds.map(async id => {
+                    try {
+                        const r = await fetch(`/me?id=${encodeURIComponent(id)}`);
+                        if (!r.ok) return;
+                        const d = await r.json();
+                        if (d && d.user) userMap[id] = d.user;
+                    } catch(e) { /* ignore */ }
+                }));
+
+                if (listaClienteEl) listaClienteEl.innerHTML = items.map((c, _idx) => {
+                    const other = userMap[c.professional_id] || {};
+                    const otherName = other.name || c.contact_name || (c.professional_id ? ('ID ' + c.professional_id) : '—');
+                    const addrObj = (c.request_address && typeof c.request_address === 'object') ? c.request_address : ((c.address && typeof c.address === 'object') ? c.address : {});
+                    const street = addrObj.street || addrObj.rua || addrObj.logradouro || '';
+                    const number = addrObj.number || addrObj.numero || '';
+                    const neighborhood = addrObj.neighborhood || addrObj.bairro || '';
+                    const city = addrObj.city || addrObj.cidade || addrObj.localidade || '';
+                    const state = addrObj.state || addrObj.uf || '';
+                    const zip = addrObj.cep || addrObj.zip || addrObj.postal_code || '';
+                    const addressParts = [];
+                    const streetLine = [street, number ? `nº ${number}` : ''].filter(Boolean).join(', ');
+                    if (streetLine) addressParts.push(streetLine);
+                    if (neighborhood) addressParts.push(neighborhood);
+                    const cityState = [city, state].filter(Boolean).join(' - ');
+                    if (cityState) addressParts.push(cityState);
+                    if (zip) addressParts.push(`CEP ${zip}`);
+                    const fullAddress = addressParts.join(' • ');
+                    const date = formatDateDDMMYYYY(c.created_at);
+                    const st = getStatusInfo(c.status);
+                    const statusBadge = `<span style="background:${st.color};color:#fff;padding:6px 10px;border-radius:12px;font-weight:700;font-size:0.9em">${st.label}</span>`;
+                    let attachmentsHtml = '';
+                    try {
+                        const primary = getPrimaryPhoto(c);
+                        const files = getFilesFromContract(c) || [];
+                        const photoList = getPhotosFromContract(c) || [];
+                        const imageItems = photoList.filter(a => a && a.url).filter(a => !(primary && primary.url && a.url === primary.url));
+                        const nonImageItems = files.filter(a => a && a.url);
+                        if (primary && primary.url) {
+                            const pname = primary.name || (primary.url.split('/').pop() || 'foto');
+                            attachmentsHtml += `<div style="margin-top:8px" class="attachments-list"><a href="#" onclick="openPhotoFromCache('${c.id}'); return false;" class="attachment-link" style="display:inline-flex;align-items:center;gap:8px">${pname}<span style="margin-left:6px;font-size:12px">(ver)</span></a></div>`;
+                        }
+                        if (imageItems.length) {
+                            attachmentsHtml += '<div style="margin-top:8px" class="attachments-list">' + imageItems.map((att) => {
+                                const safeName = att.name || (att.url && att.url.split('/').pop()) || 'foto';
+                                const idxInPhotos = photoList.findIndex(p => (p && p.url) ? p.url === att.url : false);
+                                const safeIdx = idxInPhotos >= 0 ? idxInPhotos : 0;
+                                return `<a href="#" onclick="openAttachmentFromCache('${c.id}', ${safeIdx}); return false;" class="attachment-link">${safeName}<span style="margin-left:6px;font-size:12px">(ver)</span></a>`;
+                            }).join('') + '</div>';
+                        }
+                        if (nonImageItems.length) {
+                            attachmentsHtml += '<div style="margin-top:8px" class="attachments-list">' + nonImageItems.map(att => {
+                                const safeName = att.name || (att.url && att.url.split('/').pop()) || 'anexo';
+                                return `<a href="${att.url}" target="_blank" class="attachment-link" style="display:inline-flex;align-items:center;gap:8px">${safeName}</a>`;
+                            }).join('') + '</div>';
+                        }
+                    } catch(e) { attachmentsHtml = ''; }
+
+                    const serviceName = c.service_name || '<span class="muted">(serviço não informado)</span>';
+                    const descriptionText = c.description ? `<div style="margin-top:8px">${c.description}</div>` : '';
+                    return `<div style="margin-bottom:10px; background:rgba(255,255,255,0.9); padding:12px; border-radius:10px; color:#06202b">
+                        <div style="display:flex;justify-content:space-between;align-items:center">
+                            <div style="flex:1"><strong>${serviceName}</strong></div>
+                            <div style="display:flex;align-items:center;gap:8px"><span class="muted">${date}</span></div>
+                        </div>
+                        ${descriptionText}
+                        <div style="margin-top:8px" class="muted">Endereço: ${fullAddress || '(endereço não informado)'}${c.contact_phone ? ' • Contato: ' + c.contact_phone : ''}</div>
+                        <div style="margin-top:8px;display:flex;align-items:center;justify-content:space-between">${statusBadge}<button onclick="openDetailsModal('${c.id}')" class="btn btn-secondary match-responder">Detalhes</button></div>
+                        ${attachmentsHtml}
+                    </div>`;
+                }).join('');
+            }
+        } catch (err) {
+            console.error('Erro ao carregar solicitações', err);
+            const message = err && err.message ? err.message : 'Verifique o console.';
+            if (listaClienteEl) listaClienteEl.innerHTML = `<div class="muted">Erro ao carregar solicitações: ${message}</div>`;
+            if (listaProfEl) listaProfEl.innerHTML = `<div class="muted">Erro ao carregar solicitações: ${message}</div>`;
+        }
+    })();
+    </script>
+        <!-- Modal para resposta do profissional -->
+        <div id="professional-modal" class="modal" aria-hidden="true">
+            <div class="responder-modal-card">
+                <button class="responder-close" id="close-professional-modal">&times;</button>
+                <h3 class="responder-title">Responder solicitação</h3>
+                <div class="responder-sub">Detalhes e anexos da solicitação</div>
+
+                <div class="responder-block"><strong>Serviço:</strong> <span id="responder-service" class="responder-muted"></span></div>
+
+                <div class="responder-scroll">
+                    <div class="responder-block"><strong>Descrição:</strong> <span id="responder-details" class="responder-muted"></span></div>
+                    <div class="responder-block"><strong>Local:</strong> <span id="responder-location" class="responder-muted"></span></div>
+                    <div class="responder-block"><strong>Histórico de observações:</strong> <div id="responder-observations" class="responder-muted"></div></div>
+                    <div id="responder-attachments" class="attachments-list responder-block" aria-live="polite"></div>
+
+                    <div class="responder-block">
+                        <label class="responder-label" for="responder-note">Observações (opcional):</label>
+                        <textarea id="responder-note" class="responder-textarea" rows="4" placeholder="Escreva uma observação opcional que será visível ao cliente após aceitar"></textarea>
+                    </div>
+
+                    <div id="responder-value-block" class="responder-block" style="display:none;">
+                        <label class="responder-label" for="responder-value">Valor do serviço (R$):</label>
+                        <input id="responder-value" type="number" class="responder-textarea" placeholder="0.00" step="0.01" min="0" style="padding:8px 10px;border:1px solid rgba(255,255,255,0.06);border-radius:8px;background:rgba(255,255,255,0.04);color:#e6fff2;box-sizing:border-box;font-family:inherit;font-size:inherit;"/>
+                    </div>
+                </div>
+
+                <div class="responder-actions">
+                    <button id="responder-cancel" class="responder-cancel-btn">Cancelar</button>
+                    <button id="responder-submit" class="responder-submit-btn">Quero realizar</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Modal de Detalhes (visualização read-only do campo `note`) -->
+        <div id="details-modal" class="modal" aria-hidden="true">
+            <div class="details-modal-card">
+                <button class="details-close" id="close-details-modal">&times;</button>
+                <div class="modal-header">
+                    <div style="flex:1">
+                        <h3 class="modal-title">Detalhes da Solicitação</h3>
+                    </div>
+                </div>
+                <div class="modal-body" id="details-modal-body" style="overflow-y:auto;">
+                    <div style="margin-bottom:8px"><strong>Serviço:</strong> <span id="details-modal-service"></span></div>
+                    <div style="margin-bottom:8px"><strong>Status:</strong> <span id="details-modal-status"></span></div>
+                    <div style="margin-bottom:8px"><strong>Solicitação aberta em:</strong> <span id="details-modal-created-at"></span></div>
+                    <div style="margin-bottom:8px"><strong>Previsão de início:</strong> <span id="details-modal-started-at"></span></div>
+                    <div style="margin-bottom:8px"><strong>Descrição:</strong> <div id="details-modal-details"></div></div>
+                    <div style="margin-bottom:8px"><strong>Local:</strong> <div id="details-modal-location"></div></div>
+                    <div style="margin-bottom:8px"><strong>Tipo de imóvel:</strong> <span id="details-modal-property-type"></span></div>
+                    <div style="margin-bottom:8px"><strong>Matrícula do imóvel:</strong> <span id="details-modal-immatriculation"></span></div>
+                    <div style="margin-bottom:8px"><strong>IPTU:</strong> <span id="details-modal-iptu"></span></div>
+                    <div style="margin-bottom:8px"><strong>Área do terreno:</strong> <span id="details-modal-area-land"></span></div>
+                    <div style="margin-bottom:8px"><strong>Área construída:</strong> <span id="details-modal-area-built"></span></div>
+                    <div style="margin-bottom:8px"><strong>Contato:</strong> <span id="details-modal-contact"></span></div>
+                    <div style="margin-bottom:8px"><strong>Histórico de observações:</strong> <div id="details-modal-observations"></div></div>
+                    <div style="margin-bottom:8px"><strong>Anexos:</strong> <div id="details-modal-attachments" class="attachments-list"></div></div>
+
+                    <!-- Seção para aprovação do cliente (conteúdo), visível apenas quando aplicável -->
+                    <div id="client-approval-section" style="display:none; margin-top:10px; padding-top:10px; border-top: 1px solid rgba(255,255,255,0.10);">
+                        <div style="margin-bottom:12px">
+                            <strong>Valor da Proposta:</strong>
+                            <div id="details-modal-value" style="font-size: 1.2em; font-weight: bold; color: #1ecb6b;"></div>
+                        </div>
+                        <div style="margin-bottom:12px; padding:10px 12px; border-radius:10px; background:rgba(30,203,107,0.10); border:1px solid rgba(30,203,107,0.30); color:#d8ffe9; font-size:13px; line-height:1.4;">
+                            Ao clicar em <strong>Aprovar Proposta</strong>, você será redirecionado para a página de pagamento com o valor desta proposta.
+                        </div>
+                        <div style="margin-bottom:12px;">
+                            <label for="client-response-note">Sua observação (opcional ao aprovar, obrigatório ao pedir mais informações):</label>
+                            <textarea id="client-response-note" rows="5" style="width:100%;"></textarea>
+                        </div>
+                        <div style="margin-bottom:4px;">
+                            <label for="client-upload-files">Anexar arquivos:</label>
+                            <input type="file" id="client-upload-files" multiple style="width:100%;padding:8px;border-radius:8px;border:1px solid rgba(255,255,255,0.06);background:rgba(255,255,255,0.02);color:#e6fff2;box-sizing:border-box;"/>
+                            <div id="client-files-list" style="margin-top:8px;display:flex;gap:8px;flex-wrap:wrap;"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Footer com ações do cliente fora da área rolável -->
+                <div class="modal-footer client-approval-footer">
+                    <div class="client-approval-actions">
+                        <button id="client-approve-btn" class="btn client-approve">Aprovar Proposta</button>
+                        <button id="client-request-info-btn" class="btn client-request">Requisitar Informações</button>
+                        <button id="client-reject-btn" class="btn client-reject">Recusar Proposta</button>
+                        <button id="client-cancel-btn" class="btn client-cancel">Cancelar Solicitação</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Lightbox para imagens anexas -->
+        <div id="image-lightbox" class="lightbox" aria-hidden="true">
+            <button id="lightbox-close" class="lightbox-close" aria-label="Fechar">×</button>
+            <button id="lightbox-prev" class="lightbox-nav lightbox-prev" aria-label="Anterior">‹</button>
+            <img id="lightbox-img" src="" alt="Preview" />
+            <button id="lightbox-next" class="lightbox-nav lightbox-next" aria-label="Próximo">›</button>
+            <div id="lightbox-caption" class="lightbox-caption" aria-live="polite"></div>
+        </div>
+
+        <script>
+        // Modal handlers
+        let _currentContractForModal = null;
+        window._clientUploadedFiles = window._clientUploadedFiles || [];
+        window._clientUploadedImages = window._clientUploadedImages || [];
+
+        function updatePageScrollLock() {
+            const hasOpenPopup = !!document.querySelector('.modal.show, .lightbox.show');
+            document.documentElement.style.overflow = hasOpenPopup ? 'hidden' : '';
+            document.body.style.overflow = hasOpenPopup ? 'hidden' : '';
+        }
+
+        // Open attachment from cached contract and show in lightbox
+        function openAttachmentFromCache(contractId, index){
+            try {
+                const contract = (window._contractCache && window._contractCache[contractId]) ? window._contractCache[contractId] : null;
+                const photos = getPhotosFromContract(contract);
+                const imgs = (photos || []).filter(a=>a && a.url).map(a=>a.url);
+                window._lightboxImages = imgs.slice();
+                if (typeof openLightboxAt === 'function') {
+                    // clamp index to images array
+                    const idx = Math.max(0, Math.min(index || 0, imgs.length-1));
+                    openLightboxAt(idx >= 0 ? idx : 0);
+                } else {
+                    window.__pendingOpenLightbox = { index: index };
+                }
+            } catch(e) { console.warn('openAttachmentFromCache error', e); }
+        }
+        // Open the singular `photo` field in the lightbox (primary image)
+        function openPhotoFromCache(contractId){
+            try {
+                const contract = (window._contractCache && window._contractCache[contractId]) ? window._contractCache[contractId] : null;
+                const primary = getPrimaryPhoto(contract);
+                if (primary && primary.url) {
+                    window._lightboxImages = [primary.url];
+                    if (typeof openLightboxAt === 'function') openLightboxAt(0);
+                    else window.__pendingOpenLightbox = { index: 0 };
+                }
+            } catch(e) { console.warn('openPhotoFromCache error', e); }
+        }
+        async function openProfessionalModal(contractId){
+            _currentContractForModal = contractId;
+            // try to get contract object from cache
+            let contractObj = (window._contractCache && window._contractCache[contractId]) || null;
+            if (!contractObj) {
+                try {
+                    const resp = await fetch(`/debug/contracts?id=${encodeURIComponent(contractId)}`);
+                    const j = await resp.json();
+                    if (resp.ok && j && j.contracts && j.contracts.length) contractObj = j.contracts[0];
+                } catch(e) { /* ignore */ }
+            }
+            const details = (contractObj && (contractObj.details || contractObj.description || contractObj.service_name)) ? (contractObj.details || contractObj.description || contractObj.service_name) : '';
+            const serviceLabel = (contractObj && (contractObj.service_name || contractObj.service)) ? (contractObj.service_name || contractObj.service) : '—';
+            const addrObj = (contractObj && contractObj.request_address && typeof contractObj.request_address === 'object') ? contractObj.request_address : ((contractObj && contractObj.address && typeof contractObj.address === 'object') ? contractObj.address : {});
+            const street = addrObj.street || addrObj.rua || addrObj.logradouro || '';
+            const number = addrObj.number || addrObj.numero || '';
+            const neighborhood = addrObj.neighborhood || addrObj.bairro || '';
+            const city = addrObj.city || addrObj.cidade || addrObj.localidade || '';
+            const state = addrObj.state || addrObj.uf || '';
+            const zip = addrObj.cep || addrObj.zip || addrObj.postal_code || '';
+
+            const addressParts = [];
+            const streetLine = [street, number ? `nº ${number}` : ''].filter(Boolean).join(', ');
+            if (streetLine) addressParts.push(streetLine);
+            if (neighborhood) addressParts.push(neighborhood);
+            const cityState = [city, state].filter(Boolean).join(' - ');
+            if (cityState) addressParts.push(cityState);
+            if (zip) addressParts.push(`CEP ${zip}`);
+
+            // histórico de observações para o profissional
+            let notes = [];
+            try {
+                notes = getNotesFromContract(contractObj || {});
+                if ((!notes || !notes.length)) {
+                    notes = getObservationsFromContract(contractObj || {});
+                }
+            } catch(e) { notes = []; }
+            if (!notes || !notes.length) {
+                try { notes = await fetchNotesForContract(contractId); } catch(e) { console.warn('fetchNotesForContract failed (professional modal)', e); }
+            }
+
+            document.getElementById('responder-details').textContent = details;
+            const responderServiceEl = document.getElementById('responder-service');
+            if (responderServiceEl) responderServiceEl.textContent = serviceLabel;
+            document.getElementById('responder-location').textContent = addressParts.length ? addressParts.join(' • ') : '(endereço não informado)';
+            const responderObsEl = document.getElementById('responder-observations');
+            if (responderObsEl) {
+                if (!notes || !notes.length) {
+                    responderObsEl.innerHTML = '<span class="muted">(sem observações)</span>';
+                } else {
+                    responderObsEl.innerHTML = notes.map(n => `<div style="margin-bottom:6px">${n}</div>`).join('');
+                }
+            }
+            // render attachments (read-only): show `photo` for visualização and other attachments for download
+            try {
+                const attachmentsEl = document.getElementById('responder-attachments');
+                if (attachmentsEl) {
+                    attachmentsEl.innerHTML = '';
+                    const primary = getPrimaryPhoto(contractObj);
+                    const norm = getFilesFromContract(contractObj) || []; // files for download (attachments column)
+                    const photoList = getPhotosFromContract(contractObj) || []; // images from photos column
+                    // nothing at all
+                    if ((!primary || !primary.url) && (!norm || norm.length === 0)) {
+                        attachmentsEl.innerHTML = '<div class="muted">Sem anexos</div>';
+                    } else {
+                        // prepare lightbox list and render primary + other images and downloads
+                        try { window._lightboxImages = (photoList || []).filter(a=>a && a.url).map(a=>a.url); } catch(e){ window._lightboxImages = window._lightboxImages || []; }
+
+                        // render primary photo (if present)
+                        if (primary && primary.url) {
+                            const wrapper = document.createElement('div');
+                            wrapper.style.display = 'flex';
+                            wrapper.style.flexDirection = 'column';
+                            wrapper.style.alignItems = 'flex-start';
+                            wrapper.style.gap = '6px';
+                            const name = primary.name || (primary.url && primary.url.split('/').pop()) || 'foto';
+                            const view = document.createElement('a');
+                            view.href = '#';
+                            view.className = 'attachment-link';
+                            view.textContent = name + ' (visualizar)';
+                            view.addEventListener('click', (e)=>{ e.preventDefault(); openPhotoFromCache(contractObj.id || contractObj._id || _currentContractForModal); });
+                            wrapper.appendChild(view);
+                            // removed explicit download link per request
+                            attachmentsEl.appendChild(wrapper);
+                        }
+
+                        // render additional images from photos column (excluding primary duplicate)
+                        const imageItems = (photoList || []).filter(a => a && a.url).filter(a => !(primary && primary.url && a.url === primary.url));
+                        if (imageItems.length) {
+                            imageItems.forEach((att, idx) => {
+                                const wrapper = document.createElement('div');
+                                wrapper.style.display = 'flex';
+                                wrapper.style.flexDirection = 'column';
+                                wrapper.style.alignItems = 'flex-start';
+                                wrapper.style.gap = '6px';
+                                const name = att.name || (att.url && att.url.split('/').pop()) || 'foto';
+                                const view = document.createElement('a');
+                                view.href = '#';
+                                view.className = 'attachment-link';
+                                view.textContent = name + ' (visualizar)';
+                                view.addEventListener('click', (e)=>{ e.preventDefault(); const imgs = window._lightboxImages || []; const i = imgs.indexOf(att.url); if (i>=0) openLightboxAt(i); });
+                                wrapper.appendChild(view);
+                                // removed explicit download link per request
+                                attachmentsEl.appendChild(wrapper);
+                            });
+                        }
+
+                        // render other non-image attachments (from attachments/files column) as download links
+                        const others = (norm || []).filter(a => a && a.url);
+                        if (others && others.length) {
+                            others.forEach(att => {
+                                const wrapper = document.createElement('div');
+                                wrapper.style.display = 'flex';
+                                wrapper.style.flexDirection = 'column';
+                                wrapper.style.alignItems = 'flex-start';
+                                wrapper.style.gap = '6px';
+                                const name = att.name || (att.url && att.url.split('/').pop()) || 'anexo';
+                                const link = document.createElement('a');
+                                link.className = 'attachment-link';
+                                link.textContent = name;
+                                link.href = att.url;
+                                link.target = '_blank';
+                                wrapper.appendChild(link);
+                                attachmentsEl.appendChild(wrapper);
+                            });
+                        }
+                    }
+                }
+            } catch (e) { console.warn('Erro ao renderizar anexos', e); }
+            document.getElementById('responder-note').value = '';
+            // open modal
+            const pm = document.getElementById('professional-modal');
+            if (pm) { pm.classList.add('show'); pm.setAttribute('aria-hidden','false'); }
+            updatePageScrollLock();
+            // prepare lightbox image list from photos column
+            try {
+                const p = getPhotosFromContract(contractObj);
+                window._lightboxImages = (p || []).filter(a=>a && a.url).map(a=>a.url);
+            } catch(e) { window._lightboxImages = window._lightboxImages || []; }
+        }
+        // lightbox handlers with navigation
+        (function(){
+            try {
+                const lb = document.getElementById('image-lightbox');
+                const close = document.getElementById('lightbox-close');
+                const prev = document.getElementById('lightbox-prev');
+                const next = document.getElementById('lightbox-next');
+                const imgEl = document.getElementById('lightbox-img');
+                const caption = document.getElementById('lightbox-caption');
+                window.__lightboxIndex = 0;
+                function showLightboxAt(i){
+                    const imgs = window._lightboxImages || [];
+                    if (!imgs || imgs.length === 0) return;
+                    const idx = (i + imgs.length) % imgs.length;
+                    window.__lightboxIndex = idx;
+                    if (imgEl) imgEl.src = imgs[idx];
+                    if (caption) caption.textContent = imgs[idx].split('/').pop() || '';
+                    if (lb) { lb.classList.add('show'); lb.setAttribute('aria-hidden','false'); }
+                    updatePageScrollLock();
+                }
+                window.openLightboxAt = function(i){ showLightboxAt(i); };
+                if (close) close.addEventListener('click', ()=>{ if (lb) { lb.classList.remove('show'); lb.setAttribute('aria-hidden','true'); if (imgEl) imgEl.src=''; } updatePageScrollLock(); });
+                if (prev) prev.addEventListener('click', ()=>{ const imgs = window._lightboxImages || []; if (!imgs.length) return; showLightboxAt(window.__lightboxIndex - 1); });
+                if (next) next.addEventListener('click', ()=>{ const imgs = window._lightboxImages || []; if (!imgs.length) return; showLightboxAt(window.__lightboxIndex + 1); });
+                if (lb) lb.addEventListener('click', (e)=>{ if (e.target === lb) { lb.classList.remove('show'); lb.setAttribute('aria-hidden','true'); if (imgEl) imgEl.src=''; } updatePageScrollLock(); });
+                document.addEventListener('keydown', (e)=>{ if (e.key==='Escape') { if (lb && lb.classList.contains('show')) { lb.classList.remove('show'); lb.setAttribute('aria-hidden','true'); if (imgEl) imgEl.src=''; updatePageScrollLock(); } } else if (e.key==='ArrowLeft') { const imgs = window._lightboxImages || []; if (lb && lb.classList.contains('show') && imgs.length) showLightboxAt(window.__lightboxIndex - 1); } else if (e.key==='ArrowRight') { const imgs = window._lightboxImages || []; if (lb && lb.classList.contains('show') && imgs.length) showLightboxAt(window.__lightboxIndex + 1); } });
+            } catch(e) { /* ignore */ }
+        })();
+        function closeProfessionalModal(){
+            const pm = document.getElementById('professional-modal');
+            const lbImg = document.getElementById('lightbox-img');
+            if (pm) { pm.classList.remove('show'); pm.setAttribute('aria-hidden','true'); }
+            if (lbImg) lbImg.src = '';
+            updatePageScrollLock();
+        }
+        const closeBtn = document.getElementById('close-professional-modal');
+        if (closeBtn) closeBtn.addEventListener('click', closeProfessionalModal);
+        const modalCancel = document.getElementById('responder-cancel');
+        if (modalCancel) modalCancel.addEventListener('click', closeProfessionalModal);
+        const responderSubmit = document.getElementById('responder-submit');
+        if (responderSubmit) responderSubmit.addEventListener('click', async ()=>{
+            const note = document.getElementById('responder-note').value;
+            const valueInput = document.getElementById('responder-value');
+            const value = valueInput && valueInput.value ? parseFloat(valueInput.value) : null;
+            
+            if (!_currentContractForModal) return alert('Solicitação não selecionada');
+            const user = (()=>{ try { return JSON.parse(localStorage.getItem('user')||'null'); } catch(e){return null;} })();
+            if (!user || !user.id) return alert('É necessário estar logado como profissional para aceitar');
+            const headers = { 'Content-Type':'application/json' };
+            headers['X-User-Id'] = String(user.id);
+            
+            const payload = { note };
+            if (value !== null && value > 0) {
+                payload.service_value = value;
+                payload.service_value_cents = Math.round(value * 100);
+            }
+            
+            try {
+                const resp = await fetch(`/service-requests/${encodeURIComponent(_currentContractForModal)}/claim`, { method: 'POST', headers, body: JSON.stringify(payload) });
+                const j = await resp.json();
+                if (!resp.ok) return alert(j && j.error ? j.error : 'Erro ao aceitar solicitação');
+                alert('Você marcou que quer realizar este serviço. O cliente será notificado.');
+                closeProfessionalModal();
+                window.location.reload();
+            } catch (e) { console.error('Erro ao aceitar solicitação:', e); alert('Erro ao aceitar solicitação'); }
+        });
+        // Bind handlers for client action buttons (called when details modal is opened)
+        function bindClientFooterButtons(){
+            if (window._clientFooterBound) return; window._clientFooterBound = true;
+            const approveBtn = document.getElementById('client-approve-btn');
+            const requestInfoBtn = document.getElementById('client-request-info-btn');
+            const rejectBtn = document.getElementById('client-reject-btn');
+            const cancelBtn = document.getElementById('client-cancel-btn');
+
+            async function handleClientResponse(action) {
+                const contractId = _currentContractForModal;
+                if (!contractId) return alert('Erro: ID do contrato não encontrado.');
+
+                const noteEl = document.getElementById('client-response-note');
+                const note = noteEl ? (noteEl.value || '') : '';
+
+                if (action === 'request_info' && !note.trim()) {
+                    return alert('Por favor, adicione uma observação para requisitar mais informações.');
+                }
+
+                const user = (()=>{ try { return JSON.parse(localStorage.getItem('user')||'null'); } catch(e){return null;} })();
+                
+                // Criar FormData para enviar arquivos
+                const formData = new FormData();
+                formData.append('action', action);
+                formData.append('note', note);
+
+                const uploadedImages = Array.isArray(window._clientUploadedImages) ? window._clientUploadedImages : [];
+                const uploadedFiles = Array.isArray(window._clientUploadedFiles) ? window._clientUploadedFiles : [];
+                
+                // Adicionar imagens para a coluna 'photo'
+                uploadedImages.forEach(image => {
+                    formData.append('photos', image);
+                });
+                
+                // Adicionar arquivos para a coluna 'attachments'
+                uploadedFiles.forEach(file => {
+                    formData.append('attachments', file);
+                });
+
+                const headers = {};
+                if (user && user.id) headers['X-User-Id'] = user.id;
+
+                try {
+                    const resp = await fetch(`/contracts/${encodeURIComponent(contractId)}/client-respond`, {
+                        method: 'POST',
+                        headers,
+                        body: formData
+                    });
+
+                    const j = await resp.json();
+                    if (!resp.ok) return alert(j && j.error ? j.error : 'Erro ao enviar resposta.');
+
+                    alert('Sua resposta foi enviada com sucesso!');
+                    closeDetailsModal();
+                    window.location.reload();
+
+                } catch (e) {
+                    console.error('Erro ao enviar resposta do cliente:', e);
+                    alert('Ocorreu um erro ao enviar sua resposta.');
+                }
+            }
+
+            async function handleClientPayment() {
+                const contractId = _currentContractForModal;
+                if (!contractId) return alert('Erro: ID do contrato não encontrado.');
+
+                const user = (()=>{ try { return JSON.parse(localStorage.getItem('user')||'null'); } catch(e){return null;} })();
+                const headers = { 'Content-Type':'application/json' };
+                if (user && user.id) headers['X-User-Id'] = user.id;
+
+                try {
+                    const payload = {
+                        contract_id: contractId,
+                        success_url: `${window.location.origin}/solicitacoes.html?checkout=success`,
+                        cancel_url: `${window.location.origin}/solicitacoes.html?checkout=cancel`
+                    };
+                    const resp = await fetch('/payments/create-checkout-session', {
+                        method: 'POST',
+                        headers,
+                        body: JSON.stringify(payload)
+                    });
+                    const j = await resp.json();
+                    if (!resp.ok) {
+                        const msg = (j && j.error) ? String(j.error) : 'Erro ao iniciar pagamento.';
+                        if (msg.toLowerCase().includes('profissional não possui conta de pagamentos configurada')) {
+                            return alert('O profissional ainda não configurou a conta de pagamentos. Peça para ele acessar Conta > Configurar conta de pagamentos e concluir o onboarding.');
+                        }
+                        return alert(msg);
+                    }
+                    if (!j || !j.url) return alert('Não foi possível obter a URL de pagamento.');
+                    window.location.href = j.url;
+                } catch (e) {
+                    console.error('Erro ao iniciar checkout:', e);
+                    alert('Ocorreu um erro ao iniciar o pagamento.');
+                }
+            }
+
+            if (approveBtn) approveBtn.addEventListener('click', handleClientPayment);
+            if (requestInfoBtn) requestInfoBtn.addEventListener('click', () => handleClientResponse('request_info'));
+            if (rejectBtn) rejectBtn.addEventListener('click', () => { if (!confirm('Tem certeza que deseja recusar a proposta?')) return; handleClientResponse('reject'); });
+            if (cancelBtn) cancelBtn.addEventListener('click', () => { if (!confirm('Tem certeza que deseja cancelar a proposta?')) return; handleClientResponse('cancel'); });
+        }
+        </script>
+        <script>
+        // Details modal handlers (simples): busca coluna `note` via fetchNotesForContract
+        async function openDetailsModal(contractId){
+            if (!contractId) return;
+            try {
+                window._clientUploadedFiles = [];
+                window._clientUploadedImages = [];
+                const clientFilesList = document.getElementById('client-files-list');
+                if (clientFilesList) clientFilesList.innerHTML = '';
+                const clientUploadFiles = document.getElementById('client-upload-files');
+                if (clientUploadFiles) clientUploadFiles.value = '';
+            } catch (e) { /* ignore */ }
+
+            let contract = (window._contractCache && window._contractCache[contractId]) ? window._contractCache[contractId] : null;
+            if (!contract){
+                try {
+                    const resp = await fetch(`/debug/contracts?id=${encodeURIComponent(contractId)}`);
+                    const j = await resp.json();
+                    if (resp.ok && j && j.contracts && j.contracts.length) contract = j.contracts[0];
+                } catch(e){ console.warn('openDetailsModal fetch contract error', e); }
+            }
+
+            // preencher descrição e local
+            const serviceName = (contract && contract.service_name) ? contract.service_name : (contract && (contract.details || contract.description) ? (contract.details || contract.description) : '<span class="muted">(serviço não informado)</span>');
+            const details = (contract && (contract.details || contract.description)) ? (contract.details || contract.description) : '<span class="muted">(sem descrição)</span>';
+            const statusInfo = getStatusInfo(contract && contract.status ? contract.status : '');
+            const createdAt = contract && contract.created_at ? formatDateDDMMYYYY(contract.created_at) : '';
+            const startedAt = contract && contract.started_at ? formatDateDDMMYYYY(contract.started_at) : '';
+            const addrObj = (contract && contract.request_address && typeof contract.request_address === 'object') ? contract.request_address : ((contract && contract.address && typeof contract.address === 'object') ? contract.address : {});
+            const street = addrObj.street || addrObj.rua || addrObj.logradouro || '';
+            const number = addrObj.number || addrObj.numero || '';
+            const neighborhood = addrObj.neighborhood || addrObj.bairro || '';
+            const city = addrObj.city || addrObj.cidade || addrObj.localidade || '';
+            const state = addrObj.state || addrObj.uf || '';
+            const zip = addrObj.cep || addrObj.zip || addrObj.postal_code || '';
+            const addressParts = [];
+            const streetLine = [street, number ? `nº ${number}` : ''].filter(Boolean).join(', ');
+            if (streetLine) addressParts.push(streetLine);
+            if (neighborhood) addressParts.push(neighborhood);
+            const cityState = [city, state].filter(Boolean).join(' - ');
+            if (cityState) addressParts.push(cityState);
+            if (zip) addressParts.push(`CEP ${zip}`);
+            const fullAddress = addressParts.join(' • ');
+
+            // Extrair notas do contrato em cache primeiro (mais rápido e evita 404s desnecessários)
+            let notes = [];
+            try {
+                notes = getNotesFromContract(contract || {});
+                if ((!notes || !notes.length)) {
+                    notes = getObservationsFromContract(contract || {});
+                }
+            } catch(e){ notes = []; }
+            // Se não encontrou nada localmente, tentar o endpoint remoto
+            if (!notes || !notes.length) {
+                try { notes = await fetchNotesForContract(contractId); } catch(e){ console.warn('fetchNotesForContract failed', e); }
+            }
+
+            const obsEl = document.getElementById('details-modal-observations');
+            if (obsEl) {
+                if (!notes || !notes.length) {
+                    obsEl.innerHTML = '<span class="muted">(sem observações)</span>';
+                } else {
+                    // A função fetchNotesForContract já retorna HTML, então não precisamos escapar.
+                    obsEl.innerHTML = notes.map(n => `<div style="margin-bottom:6px">${n}</div>`).join('');
+                }
+            }
+
+            // Lógica para a seção de aprovação do cliente
+            const approvalSection = document.getElementById('client-approval-section');
+            const valueEl = document.getElementById('details-modal-value');
+            const clientNoteEl = document.getElementById('client-response-note');
+
+            // garantir que o modal saiba qual contrato está aberto (usado pelos handlers)
+            _currentContractForModal = contractId;
+
+            // aceitar variações de status (português e inglês) e normalizar
+            const status = contract && contract.status ? String(contract.status).toLowerCase() : '';
+            const pendingStatuses = ['pending_approval', 'pendente_aprovacao_cliente', 'pending_approval_client', 'aguardando_aprovacao_cliente'];
+
+            const footer = document.querySelector('.client-approval-footer');
+            const approveBtn = document.getElementById('client-approve-btn');
+            const rejectBtn = document.getElementById('client-reject-btn');
+            const requestInfoBtn = document.getElementById('client-request-info-btn');
+            const cancelBtn = document.getElementById('client-cancel-btn');
+
+            // Vincular handlers sempre, para que "Cancelar Solicitação" funcione em qualquer status
+            try { if (typeof bindClientFooterButtons === 'function') bindClientFooterButtons(); } catch(e) { /* ignore */ }
+
+            // Mostrar sempre o footer e o botão de cancelar (exceto se já foi cancelado)
+            if (footer) footer.style.display = 'block';
+            const isCancelled = (status === 'cancelado');
+            if (cancelBtn) cancelBtn.style.display = isCancelled ? 'none' : 'flex';
+
+            if (contract && pendingStatuses.includes(status) && approvalSection && valueEl) {
+                // determinar valor (aceitar várias chaves possíveis)
+                let cents = null;
+                if (contract.value_cents !== undefined && contract.value_cents !== null) cents = contract.value_cents;
+                else if (contract.proposed_value_cents !== undefined && contract.proposed_value_cents !== null) cents = contract.proposed_value_cents;
+                else if (contract.value !== undefined && contract.value !== null && typeof contract.value === 'number') cents = Math.round(contract.value * 100);
+
+                // mostrar o valor formatado e definir a cor da fonte para branco
+                const value_brl = cents ? (cents / 100).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' }) : (contract.value ? String(contract.value) : '');
+                valueEl.textContent = value_brl;
+                try { valueEl.style.color = '#ffffff'; } catch(e) {}
+                if (clientNoteEl) clientNoteEl.value = '';
+                approvalSection.style.display = 'block';
+                
+                // Mostrar botões de aprovação/rejeição
+                if(approveBtn) approveBtn.style.display = 'flex';
+                if(rejectBtn) rejectBtn.style.display = 'flex';
+                if(requestInfoBtn) requestInfoBtn.style.display = 'flex';
+                if(approveBtn) {
+                    const canPay = Number.isFinite(cents) ? cents > 0 : false;
+                    approveBtn.disabled = !canPay;
+                    approveBtn.title = canPay ? 'Aprovar e seguir para pagamento' : 'Proposta sem valor para pagamento';
+                }
+
+            } else if (approvalSection) {
+                approvalSection.style.display = 'none';
+                
+                // Esconder botões de aprovação/rejeição se o status não for pendente
+                if(approveBtn) approveBtn.style.display = 'none';
+                if(rejectBtn) rejectBtn.style.display = 'none';
+                if(requestInfoBtn) requestInfoBtn.style.display = 'none';
+            }
+
+            // anexos
+            const attachEl = document.getElementById('details-modal-attachments');
+            if (attachEl){
+                attachEl.innerHTML = '';
+                try {
+                    const photos = getPhotosFromContract(contract) || [];
+                    const files = getFilesFromContract(contract) || [];
+                    const photoList = photos.filter(a=>a && a.url);
+                    if (photoList.length) photoList.forEach((p, idx) => {
+                        const a = document.createElement('a'); a.href='#'; a.className='attachment-link'; a.textContent = (p.name || (p.url&&p.url.split('/').pop()) || 'foto') + ' (visualizar)'; a.addEventListener('click', e=>{ e.preventDefault(); window._lightboxImages = photoList.map(x=>x.url); openLightboxAt(idx); }); attachEl.appendChild(a);
+                    });
+                    if (files.length) files.forEach(f=>{ const a = document.createElement('a'); a.className='attachment-link'; a.href = f.url; a.target='_blank'; a.textContent = f.name || (f.url && f.url.split('/').pop()) || 'anexo'; attachEl.appendChild(a); });
+                    if (!photoList.length && !files.length) attachEl.innerHTML = '<div class="muted">Sem anexos</div>';
+                } catch(e){ attachEl.innerHTML = '<div class="muted">Sem anexos</div>'; }
+            }
+
+            document.getElementById('details-modal-details').innerHTML = details;
+            document.getElementById('details-modal-location').textContent = fullAddress || '(endereço não informado)';
+
+            const statusEl = document.getElementById('details-modal-status');
+            const serviceEl = document.getElementById('details-modal-service');
+            const createdEl = document.getElementById('details-modal-created-at');
+            const startedEl = document.getElementById('details-modal-started-at');
+            const propertyTypeEl = document.getElementById('details-modal-property-type');
+            const immatriculationEl = document.getElementById('details-modal-immatriculation');
+            const iptuEl = document.getElementById('details-modal-iptu');
+            const areaLandEl = document.getElementById('details-modal-area-land');
+            const areaBuiltEl = document.getElementById('details-modal-area-built');
+            const contactEl = document.getElementById('details-modal-contact');
+
+            if (serviceEl) serviceEl.textContent = serviceName;
+            if (statusEl) {
+                statusEl.textContent = statusInfo.label;
+                statusEl.style.color = statusInfo.color || '#fff';
+            }
+            if (createdEl) createdEl.textContent = createdAt || '—';
+            if (startedEl) startedEl.textContent = startedAt || '—';
+            if (propertyTypeEl) propertyTypeEl.textContent = contract && contract.tipo_imovel ? contract.tipo_imovel : '—';
+            if (immatriculationEl) immatriculationEl.textContent = contract && contract.matricula_imovel ? contract.matricula_imovel : '—';
+            if (iptuEl) iptuEl.textContent = contract && contract.iptu_numero ? contract.iptu_numero : '—';
+            if (areaLandEl) areaLandEl.textContent = contract && contract.area_terreno ? contract.area_terreno : '—';
+            if (areaBuiltEl) areaBuiltEl.textContent = contract && contract.area_construida ? contract.area_construida : '—';
+            if (contactEl) contactEl.textContent = contract && contract.contact_phone ? contract.contact_phone : ((contract && contract.phone) ? contract.phone : '—');
+
+            // Exibir modal
+            const dm = document.getElementById('details-modal');
+            if (dm) { dm.classList.add('show'); dm.setAttribute('aria-hidden','false'); }
+            updatePageScrollLock();
+        }
+
+        function closeDetailsModal(){ const dm = document.getElementById('details-modal'); if (dm){ dm.classList.remove('show'); dm.setAttribute('aria-hidden','true'); } updatePageScrollLock(); }
+        (function(){
+            const closeBtn = document.getElementById('close-details-modal'); if (closeBtn) closeBtn.addEventListener('click', closeDetailsModal);
+            const dm = document.getElementById('details-modal'); if (dm) dm.addEventListener('click', (e)=>{ if (e.target === dm) closeDetailsModal(); });
+            document.addEventListener('keydown', (e)=>{ if (e.key === 'Escape') { const dm2 = document.getElementById('details-modal'); if (dm2 && dm2.classList.contains('show')) closeDetailsModal(); } });
+            
+            // Validar campos de observação para aceitar apenas texto (sem números)
+            function removeNumbers(text) {
+                return text.replace(/[0-9]/g, '');
+            }
+            
+            const clientResponseNote = document.getElementById('client-response-note');
+            if (clientResponseNote) {
+                clientResponseNote.addEventListener('input', (e) => {
+                    const cleanText = removeNumbers(e.target.value);
+                    if (cleanText !== e.target.value) {
+                        e.target.value = cleanText;
+                    }
+                });
+            }
+
+            // Gerenciar upload de arquivos
+            const uploadedFiles = window._clientUploadedFiles;
+            const uploadedImages = window._clientUploadedImages;
+            const clientUploadFiles = document.getElementById('client-upload-files');
+            const clientFilesList = document.getElementById('client-files-list');
+
+            function updateFilesList() {
+                clientFilesList.innerHTML = '';
+                const allFiles = [...uploadedImages, ...uploadedFiles];
+                allFiles.forEach((file, index) => {
+                    const isImage = file.type && file.type.startsWith('image/');
+                    const fileTag = document.createElement('div');
+                    fileTag.style.cssText = 'display:inline-flex;align-items:center;gap:6px;background:' + (isImage ? 'rgba(30,203,107,0.2)' : 'rgba(100,150,200,0.2)') + ';padding:6px 10px;border-radius:6px;font-size:0.9em;color:#cfeee0;';
+                    fileTag.innerHTML = `
+                        <span>${file.name}</span>
+                        <button type="button" style="background:none;border:none;color:#ff4444;cursor:pointer;font-weight:bold;" onclick="window.removeUploadedFile(${index}, ${isImage ? 1 : 0})">×</button>
+                    `;
+                    clientFilesList.appendChild(fileTag);
+                });
+            }
+
+            window.removeUploadedFile = function(index, isImage) {
+                if (isImage) {
+                    uploadedImages.splice(index, 1);
+                } else {
+                    uploadedFiles.splice(index, 1);
+                }
+                updateFilesList();
+            };
+
+            if (clientUploadFiles) {
+                clientUploadFiles.addEventListener('change', (e) => {
+                    Array.from(e.target.files).forEach(file => {
+                        if (file.type && file.type.startsWith('image/')) {
+                            uploadedImages.push(file);
+                        } else {
+                            uploadedFiles.push(file);
+                        }
+                    });
+                    clientUploadFiles.value = '';
+                    updateFilesList();
+                });
+            }
+        })();
+        </script>
+</body>
+</html>

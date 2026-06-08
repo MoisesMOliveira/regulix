@@ -1,0 +1,681 @@
+<!-- Página de serviços (conteúdo transferido de Solicitações) -->
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="utf-8">
+    <link rel="icon" type="image/jpeg" href="assets/logonova.jpeg">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Serviços - REGULIX</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        body, html {
+            height: 100%;
+            margin: 0;
+            padding: 0;
+            font-family: 'Poppins', Arial, sans-serif;
+        }
+        .solicitacoes-bg {
+            position: fixed;
+            inset: 0;
+            z-index: 0;
+        }
+        .solicitacoes-bg .hero-background {
+            position: absolute;
+            inset: 0;
+            background: url("assets/background.png") center / cover no-repeat;
+            z-index: 1;
+            filter: brightness(0.9) blur(1px);
+        }
+        .solicitacoes-bg .hero-overlay {
+            position: absolute;
+            inset: 0;
+            background: rgba(30, 60, 80, 0.38);
+            z-index: 2;
+        }
+        .main-container {
+            position: relative;
+            z-index: 3;
+            max-width: 430px;
+            margin: 0 auto;
+            padding: 32px 0 80px 0;
+        }
+        .saudacao {
+            font-size: 1.25em;
+            font-weight: 700;
+            color: #fff;
+            margin-bottom: 2px;
+            letter-spacing: 0.01em;
+        }
+        .pergunta {
+            font-size: 1.08em;
+            margin-bottom: 18px;
+            color: #a1f5eca9;
+            font-weight: 400;
+        }
+        .card {
+            border-radius: 18px;
+            box-shadow: 0 2px 16px #0002;
+            margin-bottom: 18px;
+            backdrop-filter: blur(8px);
+            background: rgba(255,255,255,0.18);
+            border: 1.5px solid rgba(30, 203, 107, 0.13);
+            transition: background 0.2s, box-shadow 0.2s;
+            padding: 16px 18px 10px 18px;
+        }
+        .card.card-green {
+            background: rgba(30, 203, 107, 0.28);
+            border: .5px solid rgba(30, 203, 107, 0.28);
+            box-shadow: 0 2px 16px #1ecb6b33;
+            margin-bottom: 18px;
+            width: 100%;
+            min-width: 0;
+            padding: 18px 18px 18px 18px;
+            box-sizing: border-box;
+            display: flex;
+            flex-direction: column;
+            align-items: stretch;
+        }
+        .card.card-blue {
+            background: rgba(58, 95, 168, 0.28);
+            border: 2.5px solid rgba(64, 101, 174, 0.28);
+            box-shadow: 0 2px 16px #3a5fa833;
+            margin-bottom: 18px;
+            width: 100%;
+            min-width: 0;
+            padding: 18px 18px 18px 18px;
+            box-sizing: border-box;
+            display: flex;
+            flex-direction: column;
+            align-items: stretch;
+        }
+        .card.card-blue .card-title {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            font-size: 1.13em;
+            font-weight: 700;
+            color: #fff;
+            letter-spacing: 0.01em;
+            padding: 0;
+            margin-bottom: 0;
+        }
+        .card.card-blue .card-title span {
+            font-size: 1.13em;
+            font-weight: 700;
+            color: #fff;
+        }
+        .card.card-blue .card-title .blue-line {
+            width: 100%;
+            height: 2px;
+            background: linear-gradient(90deg, #3a5fa8cc 60%, transparent 100%);
+            margin: 7px 0 10px 0;
+            border-radius: 2px;
+        }
+        .card .card-icons {
+            display: flex;
+            gap: 24px;
+            margin-bottom: 2px;
+            justify-content: center;
+        }
+        .card .card-icons {
+            justify-content: space-between;
+            gap: 0;
+            padding-left: 0;
+            width: 100%;
+            box-sizing: border-box;
+        }
+        .card.card-green .card-icons {
+            justify-content: space-between;
+            gap: 0;
+            padding-left: 0;
+            width: 100%;
+            box-sizing: border-box;
+        }
+        .card.card-green .icon-label {
+            flex: 1;
+            min-width: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        .card .card-icons .icon-label {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            font-size: 0.97em;
+            color: #fff;
+            font-weight: 400;
+            letter-spacing: 0.01em;
+        }
+        .card .card-icons .icon-label span:last-child {
+            margin-top: 2px;
+        }
+        .card .card-icons svg {
+            width: 32px;
+            height: 32px;
+            margin-bottom: 2px;
+            display: block;
+        }
+        .destaques {
+            margin-top: 18px;
+        }
+        .destaque-card {
+            background: linear-gradient(90deg, #2c4262 70%, #1a2536 100%);
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            margin-bottom: 16px;
+            padding: 16px 20px;
+            box-shadow: 0 8px 32px #1ecb6b22, 0 2px 12px #0003;
+            border: none;
+            backdrop-filter: blur(12px);
+            transition: background 0.2s, box-shadow 0.2s;
+        }
+        .destaque-card:hover {
+            background: linear-gradient(90deg, #375a8c 70%, #1a2536 100%);
+            box-shadow: 0 12px 40px #1ecb6b33;
+        }
+        .destaque-card span,
+        .destaque-card svg,
+        .destaque-card div span {
+            font-weight: 700 !important;
+        }
+        .destaque-title {
+            font-size: 1.07em;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: #fff;
+        }
+        .destaque-arrow {
+            font-size: 1.3em;
+            color: #1ecb6b;
+            font-weight: 700;
+        }
+        .bottom-nav {
+            position: fixed;
+            left: 0; right: 0; bottom: 0;
+            background: #18304a;
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            height: 56px;
+            border-top: 1px solid #1e3a5d;
+            z-index: 10;
+        }
+        .bottom-nav .nav-item {
+            color: #fff;
+            text-align: center;
+            font-size: 0.97em;
+            flex: 1;
+            padding: 6px 0;
+            transition: color 0.2s;
+            font-weight: 700;
+        }
+        .bottom-nav .nav-item.active {
+            color: #1ecb6b;
+            font-weight: 700;
+        }
+        .bottom-nav .nav-item svg {
+            filter: none;
+            transition: filter 0.2s, color 0.2s;
+        }
+        .bottom-nav .nav-item.active svg {
+            filter: drop-shadow(0 0 2px #1ecb6b) brightness(1.5);
+        }
+        .bottom-nav .nav-item.active svg circle,
+        .bottom-nav .nav-item.active svg rect,
+        .bottom-nav .nav-item.active svg path {
+            stroke: #1ecb6b !important;
+            fill: #1ecb6b !important;
+        }
+        .bottom-nav .nav-item:not(.active) svg circle,
+        .bottom-nav .nav-item:not(.active) svg rect,
+        .bottom-nav .nav-item:not(.active) svg path {
+            stroke: #fff !important;
+            fill: none !important;
+        }
+        .icon-label.clickable-service {
+            cursor: pointer;
+            transition: transform 0.15s ease, background 0.15s ease;
+        }
+        .icon-label.clickable-service:hover {
+            transform: translateY(-2px);
+            background: rgba(255,255,255,0.08);
+            border-radius: 16px;
+        }
+        .destaque-card.clickable-service {
+            cursor: pointer;
+        }
+        .service-request-modal {
+            display: none;
+            position: fixed;
+            inset: 0;
+            z-index: 60;
+            background: rgba(0,0,0,0.55);
+            align-items: center;
+            justify-content: center;
+            padding: 18px;
+        }
+        .service-request-modal.active {
+            display: flex;
+        }
+        .service-request-panel {
+            width: min(100%, 540px);
+            max-height: 90vh;
+            overflow-y: auto;
+            background: #071623;
+            border-radius: 18px;
+            padding: 20px;
+            box-shadow: 0 18px 60px rgba(0,0,0,0.45);
+            border: 1px solid rgba(30,203,107,0.18);
+        }
+        .service-request-panel h3 {
+            margin: 0 0 12px 0;
+            font-size: 1.3em;
+            color: #fff;
+        }
+        .service-request-panel label {
+            display: block;
+            margin-bottom: 6px;
+            color: #c6f6d4;
+            font-size: 0.94em;
+            font-weight: 700;
+        }
+        .service-request-panel input,
+        .service-request-panel textarea {
+            width: 100%;
+            border-radius: 10px;
+            border: 1px solid rgba(255,255,255,0.12);
+            background: rgba(255,255,255,0.04);
+            color: #fff;
+            padding: 10px 12px;
+            margin-bottom: 12px;
+            font-size: 0.96em;
+        }
+        .service-request-panel textarea {
+            min-height: 100px;
+            resize: vertical;
+        }
+        .service-request-panel .address-row {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 10px;
+        }
+        .service-request-panel .buttons-row {
+            display: flex;
+            justify-content: flex-end;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+        .service-request-panel button {
+            border: none;
+            border-radius: 10px;
+            padding: 12px 16px;
+            font-weight: 700;
+            cursor: pointer;
+        }
+        .service-request-panel .cancel-btn {
+            background: transparent;
+            color: #fff;
+            border: 1px solid rgba(255,255,255,0.18);
+        }
+        .service-request-panel .submit-btn {
+            background: #1ecb6b;
+            color: #072233;
+        }
+    </style>
+</head>
+<body>
+    <div class="solicitacoes-bg">
+        <div class="hero-background"></div>
+        <div class="hero-overlay"></div>
+    </div>
+    <div class="main-container">
+        <div class="saudacao" id="saudacao">Olá, Usuário</div>
+        <div class="pergunta">O que você precisa?</div>
+        <div class="card card-green">
+            <div class="card-title" style="display: flex; flex-direction: column; align-items: flex-start;">
+                <span style="font-size: 1.13em; font-weight: 700; color: #fff;">Regularizar</span>
+                <span style="width: 100%; height: 2px; background: linear-gradient(90deg, #1ecb6b88 60%, transparent 100%); margin: 7px 0 10px 0; border-radius: 2px;"></span>
+            </div>
+            <div class="card-icons" style="justify-content: flex-start; gap: 38px; padding-left: 8px;">
+                <div class="icon-label clickable-service" onclick="openServiceRequestModal('Regularização de Loteamentos')" style="cursor:pointer;">
+                  <svg viewBox="0 0 32 32" fill="none"><rect x="5" y="7" width="22" height="18" rx="2.5" stroke="#7fffb0" stroke-width="2"/><rect x="9" y="11" width="14" height="2" rx="1" fill="#7fffb0"/><rect x="9" y="15" width="14" height="2" rx="1" fill="#7fffb0"/><rect x="9" y="19" width="8" height="2" rx="1" fill="#7fffb0"/></svg>
+                  <span>Regularizar loteamentos</span>
+                </div>
+                <div class="icon-label clickable-service" onclick="openServiceRequestModal('Regularização de Condomínios')" style="cursor:pointer;">
+                  <svg viewBox="0 0 32 32" fill="none"><rect x="6" y="10" width="6" height="12" rx="1.5" stroke="#7fffb0" stroke-width="2"/><rect x="14" y="6" width="6" height="16" rx="1.5" stroke="#7fffb0" stroke-width="2"/><rect x="22" y="14" width="4" height="8" rx="1.5" stroke="#7fffb0" stroke-width="2"/></svg>
+                  <span>Regularizar condomínios</span>
+                </div>
+                <div class="icon-label clickable-service" onclick="openServiceRequestModal('Regularização de Imóveis')" style="cursor:pointer;">
+                  <svg viewBox="0 0 32 32" fill="none"><rect x="7" y="13" width="18" height="10" rx="2" stroke="#7fffb0" stroke-width="2"/><polygon points="16,7 7,13 25,13" fill="#7fffb0"/></svg>
+                  <span>Regularizar imóveis</span>
+                </div>
+                <div class="icon-label clickable-service" onclick="openServiceRequestModal('REURB')" style="cursor:pointer;">
+                  <svg viewBox="0 0 32 32" fill="none"><rect x="6" y="10" width="20" height="12" rx="2" stroke="#7fffb0" stroke-width="2"/><rect x="10" y="14" width="12" height="2" rx="1" fill="#7fffb0"/><rect x="10" y="18" width="12" height="2" rx="1" fill="#7fffb0"/></svg>
+                  <span>REURB</span>
+                </div>
+            </div>
+        </div>
+        <div class="card card-blue">
+            <div class="card-title">
+                <span>Construir / Desenvolver</span>
+                <span class="blue-line"></span>
+            </div>
+            <div class="card-icons">
+                <div class="icon-label clickable-service" onclick="openServiceRequestModal('Engenharia')" style="cursor:pointer;">
+                  <svg viewBox="0 0 32 32" fill="none"><rect x="6" y="14" width="6" height="10" rx="1.5" stroke="#7fdfff" stroke-width="2"/><rect x="14" y="10" width="6" height="14" rx="1.5" stroke="#7fdfff" stroke-width="2"/><rect x="22" y="6" width="4" height="18" rx="1.5" stroke="#7fdfff" stroke-width="2"/></svg>
+                  <span>Engenharia</span>
+                </div>
+                <div class="icon-label clickable-service" onclick="openServiceRequestModal('Arquitetura')" style="cursor:pointer;">
+                  <svg viewBox="0 0 32 32" fill="none"><rect x="8" y="14" width="16" height="10" rx="2" stroke="#7fdfff" stroke-width="2"/><rect x="12" y="10" width="8" height="4" rx="1" stroke="#7fdfff" stroke-width="2"/></svg>
+                  <span>Arquitetura</span>
+                </div>
+                <div class="icon-label clickable-service" onclick="openServiceRequestModal('Advocacia')" style="cursor:pointer;">
+                  <svg viewBox="0 0 32 32" fill="none"><circle cx="16" cy="16" r="8" stroke="#7fdfff" stroke-width="2"/><circle cx="16" cy="16" r="3" fill="#7fdfff"/></svg>
+                  <span>Advogados</span>
+                </div>
+                <div class="icon-label clickable-service" onclick="openServiceRequestModal('Construtoras')" style="cursor:pointer;">
+                  <svg viewBox="0 0 32 32" fill="none"><rect x="8" y="10" width="6" height="12" rx="1.5" stroke="#7fdfff" stroke-width="2"/><rect x="18" y="6" width="6" height="16" rx="1.5" stroke="#7fdfff" stroke-width="2"/></svg>
+                  <span>Construtoras</span>
+                </div>
+            </div>
+        </div>
+        <div class="destaques">
+            <div class="destaques-titulo" style="color:#fff; font-weight:700; font-size:1.08em; margin-bottom:10px;">Destaques</div>
+            <div class="destaque-card clickable-service" onclick="openServiceRequestModal('Financiamento de Imóveis')" style="background:#3451845a; border-radius:10px; display:flex; align-items:center; margin-bottom:12px; padding:12px 16px; box-shadow:0 2px 8px #0002; border: 1.5px solid transparent;">
+                <div style="display:flex; align-items:center; gap:10px;">
+                    <svg viewBox="0 0 32 32" width="32" height="32" fill="none"><rect x="5" y="7" width="22" height="18" rx="2.5" stroke="#1ecb6b" stroke-width="2" fill="#1ecb6b22"/><rect x="9" y="11" width="14" height="2" rx="1" fill="#1ecb6b"/><rect x="9" y="15" width="14" height="2" rx="1" fill="#1ecb6b"/><rect x="9" y="19" width="8" height="2" rx="1" fill="#1ecb6b"/></svg>
+                    <div style="display:flex; flex-direction:column;">
+                        <span style="color:#fff; font-size:1.08em; font-weight:400;">Financiamento de Imóveis</span>
+                    </div>
+                </div>
+                <svg width="28" height="28" viewBox="0 0 28 28" fill="none" style="margin-left:auto;"><path d="M10 7l7 7-7 7" stroke="#1ecb6b" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </div>
+            <div class="destaque-card clickable-service" onclick="openServiceRequestModal('Financiamento de Construção')" style="background:#3451845a; border-radius:10px; display:flex; align-items:center; margin-bottom:12px; padding:12px 16px; box-shadow:0 2px 8px #0002; border: 1.5px solid transparent;">
+                <div style="display:flex; align-items:center; gap:10px;">
+                    <svg viewBox="0 0 32 32" width="32" height="32" fill="none"><rect x="6" y="10" width="20" height="12" rx="2" stroke="#1ecb6b" stroke-width="2" fill="#1ecb6b22"/><rect x="10" y="14" width="12" height="2" rx="1" fill="#1ecb6b"/><rect x="10" y="18" width="12" height="2" rx="1" fill="#1ecb6b"/></svg>
+                    <div style="display:flex; flex-direction:column;">
+                        <span style="color:#fff; font-size:1.08em; font-weight:400;">Financiamento de Construção</span>
+                    </div>
+                </div>
+                <svg width="28" height="28" viewBox="0 0 28 28" fill="none" style="margin-left:auto;"><path d="M10 7l7 7-7 7" stroke="#1ecb6b" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </div>
+        </div>
+    </div>
+    <nav class="bottom-nav">
+        <div class="nav-item" onclick="window.location.href='solicitacoes.html'" style="cursor:pointer;">
+            <svg viewBox="0 0 28 28" width="28" height="28" fill="none">
+                <rect x="4" y="6" width="20" height="16" rx="2" stroke="#fff" stroke-width="2"/>
+                <rect x="8" y="10" width="12" height="2" rx="1" fill="#fff"/>
+            </svg>
+            <div>Solicitações</div>
+        </div>
+        <div class="nav-item active">
+            <svg viewBox="0 0 28 28" width="28" height="28" fill="none">
+                <circle cx="14" cy="14" r="12" fill="none" stroke="#1ecb6b" stroke-width="2"/>
+                <path d="M10 14h8M14 10v8" stroke="#1ecb6b" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+            <div>Serviços</div>
+        </div>
+        <div id="nav-imoveis" class="nav-item" onclick="window.location.href='imoveis.html'" style="cursor:pointer;">
+            <svg viewBox="0 0 28 28" width="28" height="28" fill="none">
+                <path d="M5 20V10l9-6 9 6v10" stroke="#fff" stroke-width="2" stroke-linejoin="round"/>
+                <path d="M9 20V14h10v6" stroke="#fff" stroke-width="2" stroke-linejoin="round"/>
+                <path d="M12 24h4" stroke="#fff" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+            <div>Imóveis</div>
+        </div>
+        <div class="nav-item" onclick="window.location.href='conta.html'" style="cursor:pointer;">
+            <svg viewBox="0 0 28 28" width="28" height="28" fill="none">
+                <circle cx="14" cy="11" r="5" stroke="#fff" stroke-width="2"/>
+                <rect x="7" y="18" width="14" height="4" rx="2" stroke="#fff" stroke-width="2"/>
+            </svg>
+            <div>Conta</div>
+        </div>
+    </nav>
+
+    <div id="service-request-modal" class="service-request-modal" role="dialog" aria-modal="true" aria-labelledby="service-request-title">
+        <div class="service-request-panel">
+            <button onclick="closeServiceRequestModal()" style="float:right;background:none;border:none;color:#fff;font-size:22px;padding:0;margin:0;">&times;</button>
+            <h3 id="service-request-title">Nova solicitação de serviço</h3>
+            <div style="margin-bottom:14px;color:#b7f3d7;">Serviço selecionado: <strong id="request-service-name">-</strong></div>
+            <label for="request-description">Detalhe o que você precisa</label>
+            <textarea id="request-description" placeholder="Detalhe o serviço aqui..."></textarea>
+            <div class="address-row">
+                <input id="request-size-m2" type="number" min="0" step="0.01" placeholder="Tamanho do imóvel (m²)">
+                <input id="request-property-type" type="text" placeholder="Tipo do imóvel (casa, ap, terreno, comercial)">
+            </div>
+            <div class="address-row">
+                <input id="request-registry-number" type="text" placeholder="Matrícula do imóvel">
+                <input id="request-iptu-number" type="text" placeholder="IPTU / cadastro municipal">
+            </div>
+            <div class="address-row">
+                <input id="request-land-area" type="number" min="0" step="0.01" placeholder="Área do terreno (m²)">
+                <input id="request-built-area" type="number" min="0" step="0.01" placeholder="Área construída (m²)">
+            </div>
+            <label for="request-date">Data prevista</label>
+            <input id="request-date" type="date">
+            <label>Endereço do serviço</label>
+            <div class="address-row">
+                <input id="request-cep" placeholder="CEP" inputmode="numeric">
+                <input id="request-street" placeholder="Rua">
+            </div>
+            <div class="address-row">
+                <input id="request-number" placeholder="Número">
+                <input id="request-neighborhood" placeholder="Bairro">
+            </div>
+            <label for="request-city">Cidade</label>
+            <input id="request-city" placeholder="Cidade">
+            <div class="buttons-row">
+                <button type="button" class="cancel-btn" onclick="closeServiceRequestModal()">Cancelar</button>
+                <button type="button" class="submit-btn" id="request-submit">Enviar solicitação</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+    // Saudação dinâmica
+    const user = JSON.parse(localStorage.getItem('user'));
+    if (user && String(user.role || '').toLowerCase().includes('prof')) {
+        window.location.replace('dashboard.html');
+    }
+    if (user && user.name) {
+        document.getElementById('saudacao').textContent = `Olá, ${user.name}`;
+    }
+
+    async function fetchCepAndFill(cep, targetPrefix) {
+        if (!cep) return;
+        try {
+            const res = await fetch(`https://viacep.com.br/ws/${cep}/json/`);
+            if (!res.ok) throw new Error('Erro na busca de CEP');
+            const data = await res.json();
+            if (data && data.erro) {
+                console.warn('CEP não encontrado', cep);
+                return;
+            }
+            const streetEl = document.getElementById(targetPrefix + 'street');
+            const neighborhoodEl = document.getElementById(targetPrefix + 'neighborhood');
+            const cityEl = document.getElementById(targetPrefix + 'city');
+            if (streetEl) streetEl.value = data.logradouro || '';
+            if (neighborhoodEl) neighborhoodEl.value = data.bairro || '';
+            if (cityEl) cityEl.value = data.localidade ? `${data.localidade}${data.uf ? ' - ' + data.uf : ''}` : '';
+            const numberEl = document.getElementById(targetPrefix + 'number');
+            if (numberEl) numberEl.focus();
+        } catch (err) {
+            console.warn('Falha ao buscar CEP', cep, err && err.message);
+        }
+    }
+
+    const requestCepEl = document.getElementById('request-cep');
+    if (requestCepEl) {
+        requestCepEl.addEventListener('input', function() {
+            const digits = (this.value || '').replace(/\D/g, '');
+            this.value = digits;
+            if (digits.length === 8) fetchCepAndFill(digits, 'request-');
+        });
+        requestCepEl.addEventListener('blur', function() {
+            const digits = (this.value || '').replace(/\D/g, '');
+            if (digits.length === 8) fetchCepAndFill(digits, 'request-');
+        });
+    }
+
+    const requestDescriptionEl = document.getElementById('request-description');
+    if (requestDescriptionEl) {
+        requestDescriptionEl.addEventListener('input', function() {
+            const cleaned = (this.value || '').replace(/\d+/g, '');
+            if (this.value !== cleaned) {
+                this.value = cleaned;
+            }
+        });
+    }
+
+    ['request-size-m2','request-land-area','request-built-area'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) {
+            el.addEventListener('input', function() {
+                const cleaned = (this.value || '').replace(/[^0-9.,-]/g, '').replace(',', '.');
+                if (this.value !== cleaned) {
+                    this.value = cleaned;
+                }
+            });
+        }
+    });
+
+    let selectedServiceName = null;
+
+    function openServiceRequestModal(serviceName) {
+        selectedServiceName = serviceName;
+        const serviceNameEl = document.getElementById('request-service-name');
+        const detailsEl = document.getElementById('request-description');
+        const modal = document.getElementById('service-request-modal');
+        if (serviceNameEl) serviceNameEl.textContent = serviceName || 'Serviço';
+        if (detailsEl) detailsEl.value = '';
+        if (modal) modal.classList.add('active');
+    }
+
+    function closeServiceRequestModal() {
+        const modal = document.getElementById('service-request-modal');
+        if (modal) modal.classList.remove('active');
+    }
+
+    document.getElementById('request-submit')?.addEventListener('click', async function() {
+        const client = JSON.parse(localStorage.getItem('user') || 'null');
+        if (!client || !client.id) {
+            alert('É necessário estar logado para enviar uma solicitação.');
+            return;
+        }
+        if (!selectedServiceName) {
+            alert('Selecione um serviço antes de enviar.');
+            return;
+        }
+
+        const description = document.getElementById('request-description')?.value.trim();
+        if (!description) {
+            alert('Por favor, detalhe o que você precisa.');
+            return;
+        }
+        if (/\d/.test(description)) {
+            alert('O detalhe não pode conter números. Por favor, descreva apenas com texto.');
+            return;
+        }
+
+        const started_at = document.getElementById('request-date')?.value || null;
+        const address = {
+            cep: document.getElementById('request-cep')?.value || null,
+            street: document.getElementById('request-street')?.value || null,
+            number: document.getElementById('request-number')?.value || null,
+            neighborhood: document.getElementById('request-neighborhood')?.value || null,
+            city: document.getElementById('request-city')?.value || null
+        };
+        const tamanho_imovel_m2_raw = document.getElementById('request-size-m2')?.value.trim() || null;
+        const area_terreno_raw = document.getElementById('request-land-area')?.value.trim() || null;
+        const area_construida_raw = document.getElementById('request-built-area')?.value.trim() || null;
+        const tamanho_imovel_m2 = tamanho_imovel_m2_raw ? parseFloat(tamanho_imovel_m2_raw.replace(',', '.')) : null;
+        const area_terreno = area_terreno_raw ? parseFloat(area_terreno_raw.replace(',', '.')) : null;
+        const area_construida = area_construida_raw ? parseFloat(area_construida_raw.replace(',', '.')) : null;
+        if (tamanho_imovel_m2_raw && isNaN(tamanho_imovel_m2)) {
+            alert('Tamanho do imóvel deve ser um número válido.');
+            return;
+        }
+        if (area_terreno_raw && isNaN(area_terreno)) {
+            alert('Área do terreno deve ser um número válido.');
+            return;
+        }
+        if (area_construida_raw && isNaN(area_construida)) {
+            alert('Área construída deve ser um número válido.');
+            return;
+        }
+        const property_info = {
+            tamanho_imovel_m2,
+            tipo_imovel: document.getElementById('request-property-type')?.value.trim() || null,
+            matricula_imovel: document.getElementById('request-registry-number')?.value.trim() || null,
+            iptu_numero: document.getElementById('request-iptu-number')?.value.trim() || null,
+            area_terreno,
+            area_construida
+        };
+        if (Object.values(property_info).some(value => value !== null && value !== '')) {
+            address.property_info = property_info;
+        }
+
+        const payload = {
+            client_id: client.id,
+            service_name: selectedServiceName,
+            description: description || selectedServiceName,
+            started_at,
+            address,
+            tamanho_imovel_m2,
+            tipo_imovel: property_info.tipo_imovel,
+            matricula_imovel: property_info.matricula_imovel,
+            iptu_numero: property_info.iptu_numero,
+            area_terreno,
+            area_construida
+        };
+
+        const button = document.getElementById('request-submit');
+        if (button) {
+            button.disabled = true;
+            button.textContent = 'Enviando...';
+        }
+
+        try {
+            const resp = await fetch('/service-requests', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(payload)
+            });
+            const data = await resp.json();
+            if (resp.ok && data && data.success) {
+                alert('Solicitação de serviço enviada com sucesso.');
+                closeServiceRequestModal();
+                document.getElementById('request-description').value = '';
+                document.getElementById('request-size-m2').value = '';
+                document.getElementById('request-property-type').value = '';
+                document.getElementById('request-registry-number').value = '';
+                document.getElementById('request-iptu-number').value = '';
+                document.getElementById('request-land-area').value = '';
+                document.getElementById('request-built-area').value = '';
+                document.getElementById('request-date').value = '';
+                document.getElementById('request-cep').value = '';
+                document.getElementById('request-street').value = '';
+                document.getElementById('request-number').value = '';
+                document.getElementById('request-neighborhood').value = '';
+                document.getElementById('request-city').value = '';
+            } else {
+                alert((data && data.error) || 'Erro ao enviar solicitação de serviço.');
+            }
+        } catch (err) {
+            console.error('Erro ao enviar solicitação de serviço', err);
+            alert('Erro ao enviar solicitação de serviço.');
+        } finally {
+            if (button) {
+                button.disabled = false;
+                button.textContent = 'Enviar solicitação';
+            }
+        }
+    });
+    </script>
+</body>
+</html>

@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="utf-8" />
+    <link rel="icon" type="image/jpeg" href="assets/logonova.jpeg">
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Dashboard - REGULIX</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        body, html { margin:0; padding:0; min-height:100%; font-family:'Poppins', Arial, sans-serif; }
+        .bg { position:fixed; inset:0; z-index:0; background:url("assets/background.png") center/cover no-repeat; filter:brightness(0.85) blur(1px); }
+        .overlay { position:fixed; inset:0; z-index:1; background:rgba(10,30,45,0.45); }
+        .main { position:relative; z-index:2; max-width:430px; margin:0 auto; padding:20px 12px 84px; }
+        .title { color:#fff; font-size:1.25em; font-weight:700; margin-bottom:4px; }
+        .subtitle { color:#a1f5eca9; margin-bottom:14px; }
+        .grid { display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-bottom:10px; }
+        .kpi { background:rgba(255,255,255,0.14); border:1px solid rgba(30,203,107,0.18); color:#fff; border-radius:10px; padding:10px; }
+        .kpi .n { font-size:1.2em; font-weight:800; }
+        .kpi .l { font-size:0.86em; opacity:0.95; }
+        .panel { background:rgba(255,255,255,0.12); border:1px solid rgba(255,255,255,0.08); border-radius:12px; padding:12px; margin-bottom:10px; }
+        .panel h3 { margin:0 0 10px 0; color:#fff; font-size:1em; }
+        .chart-wrap { display:flex; justify-content:center; align-items:center; }
+        canvas { max-width:100%; }
+        .legend { display:flex; flex-wrap:wrap; gap:8px; margin-top:8px; }
+        .legend span { color:#d8fff0; font-size:0.83em; display:inline-flex; align-items:center; gap:6px; }
+        .dot { width:10px; height:10px; border-radius:999px; display:inline-block; }
+        .bottom-nav {
+            position: fixed;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: #18304a;
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            height: 56px;
+            border-top: 1px solid #1e3a5d;
+            z-index: 10;
+        }
+        .nav-item {
+            color: #fff;
+            text-align: center;
+            font-size: 0.97em;
+            flex: 1;
+            padding: 6px 0;
+            transition: color 0.2s;
+            font-weight: 700;
+        }
+        .nav-item.active {
+            color: #1ecb6b;
+            font-weight: 700;
+        }
+        .nav-item svg {
+            filter: none;
+            transition: filter 0.2s, color 0.2s;
+            display: block;
+            margin: 0 auto 2px;
+            width: 26px;
+            height: 26px;
+        }
+        .nav-item.active svg {
+            filter: drop-shadow(0 0 2px #1ecb6b) brightness(1.5);
+        }
+        .nav-item.active svg circle,
+        .nav-item.active svg rect,
+        .nav-item.active svg path {
+            stroke: #1ecb6b !important;
+            fill: #1ecb6b !important;
+        }
+        .nav-item:not(.active) svg circle,
+        .nav-item:not(.active) svg rect,
+        .nav-item:not(.active) svg path {
+            stroke: #fff !important;
+            fill: none !important;
+        }
+        #nav-solicitacoes { order: 1; }
+        #nav-secondary { order: 2; }
+        #nav-imoveis { order: 3; }
+        #nav-account { order: 4; }
+
+        /* Scrollbar styling: mesmo padrão de solicitações */
+        :root {
+            --scrollbar-bg: rgba(0,0,0,0.12);
+            --scrollbar-thumb: rgba(30,203,107,0.28);
+            --scrollbar-thumb-2: rgba(16,160,95,0.18);
+            --scrollbar-thumb-hover: rgba(30,203,107,0.46);
+            --scrollbar-size: 10px;
+        }
+        * { scrollbar-width: thin; scrollbar-color: var(--scrollbar-thumb) var(--scrollbar-bg); }
+        body::-webkit-scrollbar { width: var(--scrollbar-size); height: var(--scrollbar-size); }
+        body::-webkit-scrollbar-track { background: transparent; border-radius: 999px; margin: 2px 0; }
+        body::-webkit-scrollbar-thumb {
+            background: linear-gradient(180deg, var(--scrollbar-thumb), var(--scrollbar-thumb-2));
+            border-radius: 999px;
+            box-shadow: inset 0 0 0 1px rgba(255,255,255,0.02), 0 6px 18px rgba(2,16,24,0.18);
+            border: 2px solid rgba(0,0,0,0.06);
+            background-clip: padding-box;
+            transition: transform .12s ease, box-shadow .14s ease, background .16s ease, opacity .12s ease;
+            opacity: 0.96;
+        }
+        body::-webkit-scrollbar-thumb:hover {
+            background: linear-gradient(180deg, var(--scrollbar-thumb-hover), var(--scrollbar-thumb));
+            box-shadow: inset 0 0 0 1px rgba(255,255,255,0.04), 0 10px 30px rgba(2,16,24,0.28);
+            transform: scale(1.02);
+            opacity: 1;
+        }
+        body::-webkit-scrollbar-corner { background: transparent; }
+        @media (max-width:420px){ :root{ --scrollbar-size:8px } body::-webkit-scrollbar { width: var(--scrollbar-size); height: var(--scrollbar-size); } }
+    </style>
+</head>
+<body>
+    <div class="bg"></div><div class="overlay"></div>
+    <div class="main">
+        <div class="title" id="hello">Dashboard</div>
+        <div class="subtitle">Resumo rápido dos contratos</div>
+
+        <div class="grid">
+            <div class="kpi"><div class="n" id="k-total">0</div><div class="l">Total</div></div>
+            <div class="kpi"><div class="n" id="k-open">0</div><div class="l">Em aberto</div></div>
+            <div class="kpi"><div class="n" id="k-approved">0</div><div class="l">Aprovados</div></div>
+            <div class="kpi"><div class="n" id="k-cancel">0</div><div class="l">Cancelados/Recusados</div></div>
+        </div>
+
+        <div class="panel">
+            <h3>Status dos contratos</h3>
+            <div class="chart-wrap"><canvas id="statusChart" width="280" height="220"></canvas></div>
+            <div class="legend" id="statusLegend"></div>
+        </div>
+
+        <div class="panel">
+            <h3>Últimos 6 meses</h3>
+            <div class="chart-wrap"><canvas id="monthChart" width="360" height="180"></canvas></div>
+        </div>
+    </div>
+
+    <nav class="bottom-nav">
+        <div id="nav-solicitacoes" class="nav-item" onclick="window.location.href='solicitacoes.html'" style="cursor:pointer;">
+            <svg viewBox="0 0 28 28" width="28" height="28" fill="none">
+                <rect x="4" y="6" width="20" height="16" rx="2" stroke="#fff" stroke-width="2"/>
+                <rect x="8" y="10" width="12" height="2" rx="1" fill="#fff"/>
+            </svg>
+            <div>Solicitações</div>
+        </div>
+        <div id="nav-secondary" class="nav-item active" onclick="window.location.href='dashboard.html'" style="cursor:pointer;">
+            <svg viewBox="0 0 28 28" width="28" height="28" fill="none">
+                <rect x="5" y="6" width="4" height="16" rx="1" stroke="#fff" stroke-width="2"/>
+                <rect x="12" y="11" width="4" height="11" rx="1" stroke="#fff" stroke-width="2"/>
+                <rect x="19" y="9" width="4" height="13" rx="1" stroke="#fff" stroke-width="2"/>
+            </svg>
+            <div>Dashboard</div>
+        </div>
+        <div id="nav-imoveis" class="nav-item" onclick="window.location.href='imoveis.html'" style="cursor:pointer;">
+            <svg viewBox="0 0 28 28" width="28" height="28" fill="none">
+                <path d="M5 20V10l9-6 9 6v10" stroke="#fff" stroke-width="2" stroke-linejoin="round"/>
+                <path d="M9 20V14h10v6" stroke="#fff" stroke-width="2" stroke-linejoin="round"/>
+                <path d="M12 24h4" stroke="#fff" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+            <div>Imóveis</div>
+        </div>
+        <div id="nav-account" class="nav-item" onclick="window.location.href='conta.html'" style="cursor:pointer;">
+            <svg viewBox="0 0 28 28" width="28" height="28" fill="none">
+                <circle cx="14" cy="11" r="5" stroke="#fff" stroke-width="2"/>
+                <rect x="7" y="18" width="14" height="4" rx="2" stroke="#fff" stroke-width="2"/>
+            </svg>
+            <div>Conta</div>
+        </div>
+    </nav>
+
+    <script>
+        const user = (()=>{ try { return JSON.parse(localStorage.getItem('user')||'null'); } catch(e){ return null; } })();
+        if (!user || !user.id) window.location.replace('index.html');
+        const isProfessional = String((user && user.role) || '').toLowerCase().includes('prof');
+        if (!isProfessional) window.location.replace('servicos.html');
+        if (user && user.name) document.getElementById('hello').textContent = `Dashboard de ${user.name}`;
+
+        function statusGroup(status){
+            const s = String(status || '').toLowerCase();
+            if (s.includes('cancel') || s.includes('recus') || s.includes('reject')) return 'Cancelados/Recusados';
+            if (s.includes('aprov') || s.includes('approved')) return 'Aprovados';
+            if (s.includes('concl') || s.includes('completed')) return 'Concluídos';
+            if (s.includes('exec') || s.includes('progress')) return 'Em execução';
+            if (s.includes('pend') || s.includes('request') || s.includes('solicit')) return 'Pendentes';
+            return 'Outros';
+        }
+
+        function drawDonut(canvas, labels, values, colors){
+            const ctx = canvas.getContext('2d');
+            const total = values.reduce((a,b)=>a+b,0) || 1;
+            const cx = canvas.width/2, cy = canvas.height/2, r = 78, ir = 44;
+            let start = -Math.PI/2;
+            values.forEach((v, i)=>{
+                const ang = (v/total) * Math.PI*2;
+                ctx.beginPath();
+                ctx.moveTo(cx,cy);
+                ctx.arc(cx,cy,r,start,start+ang);
+                ctx.closePath();
+                ctx.fillStyle = colors[i];
+                ctx.fill();
+                start += ang;
+            });
+            ctx.globalCompositeOperation = 'destination-out';
+            ctx.beginPath(); ctx.arc(cx,cy,ir,0,Math.PI*2); ctx.fill();
+            ctx.globalCompositeOperation = 'source-over';
+            ctx.fillStyle = '#dffff0'; ctx.font = 'bold 14px Poppins'; ctx.textAlign='center';
+            ctx.fillText(String(total), cx, cy + 5);
+        }
+
+        function drawBars(canvas, labels, values){
+            const ctx = canvas.getContext('2d');
+            const w = canvas.width, h = canvas.height;
+            const max = Math.max(1, ...values);
+            const left = 24, right = 12, bottom = 28, top = 12;
+            const chartW = w - left - right, chartH = h - top - bottom;
+            const barW = chartW / values.length * 0.62;
+            values.forEach((v,i)=>{
+                const x = left + (i + 0.19) * (chartW / values.length);
+                const bh = (v/max) * chartH;
+                const y = top + (chartH - bh);
+                ctx.fillStyle = '#1ecb6b';
+                ctx.fillRect(x, y, barW, bh);
+                ctx.fillStyle = '#d7ffee';
+                ctx.font = '11px Poppins';
+                ctx.textAlign = 'center';
+                ctx.fillText(String(v), x + barW/2, y - 4);
+                ctx.fillText(labels[i], x + barW/2, h - 8);
+            });
+        }
+
+        (async function loadDashboard(){
+            try {
+                const headers = { 'X-User-Id': String(user.id) };
+                const resp = await fetch(`/contracts/professional?professional_id=${encodeURIComponent(user.id)}`, { headers });
+                const j = await resp.json();
+                const items = (resp.ok && j && Array.isArray(j.contracts)) ? j.contracts : [];
+
+                const grouped = { 'Pendentes':0, 'Aprovados':0, 'Em execução':0, 'Concluídos':0, 'Cancelados/Recusados':0, 'Outros':0 };
+                items.forEach(c => { grouped[statusGroup(c.status)] = (grouped[statusGroup(c.status)] || 0) + 1; });
+
+                const total = items.length;
+                const open = (grouped['Pendentes'] || 0) + (grouped['Em execução'] || 0);
+                const approved = grouped['Aprovados'] || 0;
+                const cancel = grouped['Cancelados/Recusados'] || 0;
+
+                document.getElementById('k-total').textContent = String(total);
+                document.getElementById('k-open').textContent = String(open);
+                document.getElementById('k-approved').textContent = String(approved);
+                document.getElementById('k-cancel').textContent = String(cancel);
+
+                const labels = Object.keys(grouped);
+                const values = labels.map(k => grouped[k]);
+                const colors = ['#f0ad4e','#5bc0de','#1ecb6b','#7be29f','#e25555','#9aa5b1'];
+                drawDonut(document.getElementById('statusChart'), labels, values, colors);
+
+                const legend = document.getElementById('statusLegend');
+                legend.innerHTML = labels.map((l, i) => `<span><i class="dot" style="background:${colors[i]}"></i>${l}: ${values[i]}</span>`).join('');
+
+                const now = new Date();
+                const months = [];
+                const counts = [];
+                for (let i = 5; i >= 0; i--) {
+                    const d = new Date(now.getFullYear(), now.getMonth() - i, 1);
+                    const key = `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}`;
+                    months.push(String(d.toLocaleString('pt-BR', { month:'short' })).replace('.', ''));
+                    counts.push(items.filter(c => {
+                        const cd = new Date(c.created_at || c.createdAt || c.date || Date.now());
+                        const cKey = `${cd.getFullYear()}-${String(cd.getMonth()+1).padStart(2,'0')}`;
+                        return cKey === key;
+                    }).length);
+                }
+                drawBars(document.getElementById('monthChart'), months, counts);
+            } catch (e) {
+                console.error('Erro no dashboard:', e);
+            }
+        })();
+    </script>
+</body>
+</html>

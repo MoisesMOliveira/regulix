@@ -1,0 +1,376 @@
+<!-- Página de Profissionais baseada em Solicitações -->
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="utf-8">
+    <link rel="icon" type="image/jpeg" href="assets/logonova.jpeg">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Profissionais - REGULIX</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        body, html {
+            height: 100%;
+            margin: 0;
+            padding: 0;
+            font-family: 'Poppins', Arial, sans-serif;
+            background: #1a2536a0;
+            position: relative;
+            min-height: 100vh;
+        }
+        .solicitacoes-bg {
+            position: fixed;
+            inset: 0;
+            z-index: 0;
+            width: 100vw;
+            height: 100vh;
+        }
+        .solicitacoes-bg .hero-background {
+            position: absolute;
+            inset: 0;
+            background: url("assets/background.png") center / cover no-repeat;
+            z-index: 1;
+            filter: brightness(0.9) blur(1px);
+            width: 100vw;
+            height: 100vh;
+        }
+        .solicitacoes-bg .hero-overlay {
+            position: absolute;
+            inset: 0;
+            background: rgba(30, 60, 80, 0.38);
+            z-index: 2;
+            width: 100vw;
+            height: 100vh;
+        }
+        .main-container {
+            position: relative;
+            z-index: 3;
+            max-width: 430px;
+            margin: 0 auto;
+            padding: 16px 0 16px 0;
+            display: flex;
+            flex-direction: column;
+            height: calc(100vh - 56px); /* leave space for bottom-nav */
+        }
+        .saudacao {
+            font-size: 1.25em;
+            font-weight: 700;
+            color: #fff;
+            margin-bottom: 2px;
+            letter-spacing: 0.01em;
+        }
+        .pergunta {
+            font-size: 1.08em;
+            margin-bottom: 18px;
+            color: #a1f5eca9;
+            font-weight: 400;
+        }
+        /* Cards e destaques podem ser personalizados aqui */
+        .profissionais-box {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            flex: 1 1 auto;
+            overflow: hidden;
+        }
+        .profissionais-header {
+            position: sticky;
+            top: 0;
+            z-index: 5;
+            padding-top: 8px;
+            backdrop-filter: blur(4px);
+        }
+        /* Remover contorno/box-shadow padrão ao focar selects/inputs dos filtros */
+        #filtro-area:focus, #filtro-local:focus, #filtro-avaliacao:focus,
+        #busca-profissional:focus {
+            outline: none !important;
+            box-shadow: none !important;
+            -webkit-appearance: none;
+            appearance: none;
+            border: none;
+        }
+        #lista-profissionais {
+            flex: 1 1 auto;
+            overflow-y: auto;
+            display: block;
+            padding-right: 6px;
+            padding-bottom: 20px; /* espaço para o bottom-nav */
+            /* Firefox */
+            scrollbar-width: thin;
+            scrollbar-color: rgba(30,60,80,0.6) rgba(0,0,0,0.06);
+        }
+
+        /* WebKit-based browsers (Chrome, Edge, Safari) */
+        #lista-profissionais::-webkit-scrollbar {
+            width: 10px;
+        }
+        #lista-profissionais::-webkit-scrollbar-track {
+            background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(0,0,0,0.06));
+            border-radius: 10px;
+            margin: 6px 0;
+        }
+        #lista-profissionais::-webkit-scrollbar-thumb {
+            background: linear-gradient(180deg, #2ec97b, #1aa876);
+            border-radius: 10px;
+            box-shadow: inset 0 0 0 1px rgba(255,255,255,0.06);
+        }
+        #lista-profissionais::-webkit-scrollbar-thumb:hover {
+            filter: brightness(0.95);
+        }
+        /* Estilos para card e botão Avaliar */
+        .prof-card {
+            display:flex;
+            gap:12px;
+            align-items:center;
+            background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(0,0,0,0.02));
+            padding:12px;
+            border-radius:12px;
+            margin-bottom:10px;
+            box-shadow: 0 6px 18px rgba(0,0,0,0.06);
+        }
+        .prof-card .meta { flex:1; }
+        .prof-card .stars { display:flex; align-items:center; gap:8px; margin-top:6px; }
+        .stars-text { color:#ffd54a; font-size:18px; }
+        .evaluate-btn.small {
+            padding:6px 10px;
+            border-radius:8px;
+            background: linear-gradient(180deg,#ffd27a,#ffb34a);
+            color:#072233;
+            border:none;
+            font-weight:700;
+            font-size:0.9em;
+            box-shadow: 0 6px 12px rgba(0,0,0,0.12);
+            cursor:pointer;
+        }
+        .evaluate-btn.small:hover { transform: translateY(-1px); filter:brightness(0.98); }
+        .prof-actions { display:flex; gap:8px; align-items:center; }
+        /* Star rendering with partial fill */
+        .star { font-size:18px; line-height:18px; display:inline-block; width:18px; height:18px; text-align:center; }
+        .star {
+            --fill: 0%;
+            background: linear-gradient(90deg, #ffd54a var(--fill), rgba(255,255,255,0.12) var(--fill));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            color: transparent;
+        }
+        /* fallback: if no gradient support, colored full stars will still show as text color */
+        .bottom-nav {
+            position: fixed;
+            left: 0; right: 0; bottom: 0;
+            background: #18304a73;
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            height: 56px;
+            border-top: 1px solid #1e3a5dad;
+            z-index: 10;
+        }
+        .bottom-nav .nav-item {
+            color: #fff;
+            text-align: center;
+            font-size: 0.97em;
+            flex: 1;
+            padding: 6px 0;
+            transition: color 0.2s;
+            font-weight: 700;
+        }
+        .bottom-nav .nav-item svg {
+            width: 28px !important;
+            height: 28px !important;
+            min-width: 28px !important;
+            min-height: 28px !important;
+            max-width: 28px !important;
+            max-height: 28px !important;
+            display: block;
+            margin: 0 auto 2px auto;
+        }
+
+        /* Responsividade do formulário de contratação */
+        #modal-contratar .contratar-address-row {
+            display: flex;
+            gap: 8px;
+        }
+        #modal-contratar .contratar-address-row input {
+            min-width: 0;
+            width: 100%;
+            box-sizing: border-box;
+        }
+
+        @media (max-width: 560px) {
+            #modal-contratar .contratar-modal-card {
+                width: 94% !important;
+                padding: 14px !important;
+            }
+
+            #modal-contratar .contratar-address-row {
+                flex-wrap: wrap;
+            }
+
+            #modal-contratar #contratar-cep {
+                flex: 1 1 48% !important;
+            }
+
+            #modal-contratar #contratar-street {
+                flex: 1 1 100% !important;
+            }
+
+            #modal-contratar #contratar-number {
+                flex: 1 1 48% !important;
+                max-width: none !important;
+            }
+
+            #modal-contratar #contratar-neighborhood,
+            #modal-contratar #contratar-city {
+                flex: 1 1 100% !important;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="solicitacoes-bg">
+        <div class="hero-background"></div>
+        <div class="hero-overlay"></div>
+    </div>
+    <div class="main-container">
+        <div class="saudacao" id="saudacao">Olá, Usuário</div>
+        <div class="pergunta">Encontre profissionais para o seu projeto</div>
+        <div class="profissionais-box">
+            <div class="profissionais-header" style="display:flex; flex-direction:column; gap:12px; margin-bottom:18px;">
+                <div style="font-size:1.35em; font-weight:700; color:#fff;">Profissionais</div>
+                <div style="position:relative;">
+                    <input id="busca-profissional" type="text" placeholder="Buscar profissionais" style="width:100%;padding:12px 44px 12px 16px;border-radius:12px;border:none;background:#35c465c1;color:#ffffff;font-size:1em;outline:none;box-shadow:0 2px 8px rgba(210, 199, 199, 0.549);">
+                    <svg viewBox="0 0 24 24" width="22" height="22" fill="none" style="position:absolute;right:14px;top:50%;transform:translateY(-50%);opacity:.7;pointer-events:none;">
+                        <circle cx="11" cy="11" r="8" stroke="#a1f5ec" stroke-width="2"/>
+                        <path d="M20 20l-3.5-3.5" stroke="#a1f5ec" stroke-width="2" stroke-linecap="round"/>
+                    </svg>
+                </div>
+                <div style="display:flex;gap:8px;">
+                    <select id="filtro-area" style="flex:1;padding:10px 12px;border-radius:8px;border:none;background:#35c465c1;color:#fff;font-size:1em;">
+                        <option value="">Todos</option>
+                    </select>
+                    <select id="filtro-local" style="flex:1;padding:10px 12px;border-radius:8px;border:none;background:#35c465c1;color:#fff;font-size:1em;">
+                        <option value="">Todos</option>
+                    </select>
+                    <select id="filtro-avaliacao" style="flex:1;padding:10px 12px;border-radius:8px;border:none;background:#35c465c1;color:#fff;font-size:1em;">
+                        <option value="">Todos</option>
+                    </select>
+                </div>
+            </div>
+            <div id="lista-profissionais"></div>
+        </div>
+    </div>
+    <!-- Modal de Avaliação -->
+    <div id="modal-avaliar" class="modal" style="display:none;position:fixed;inset:0;z-index:50;align-items:center;justify-content:center;background:rgba(0,0,0,0.45);">
+        <div style="background:#072233;padding:18px;border-radius:12px;width:92%;max-width:420px;color:#fff;">
+            <button onclick="closeAvaliarModal()" style="float:right;background:none;border:none;color:#fff;font-size:20px;">&times;</button>
+            <h3 style="margin-top:4px;margin-bottom:8px;">Avaliar profissional</h3>
+            <div id="avaliar-nome" style="margin-bottom:8px;color:#cfefe0;"></div>
+            <div style="display:flex;gap:8px;align-items:center;margin-bottom:12px;">
+                <div id="avaliar-stars" style="font-size:22px;color:#ffd54a;cursor:pointer;">☆☆☆☆☆</div>
+                <div id="avaliar-score" style="color:#aee7c9;">0</div>
+            </div>
+            <textarea id="avaliar-comentario" placeholder="Escreva um comentário (opcional)" style="width:100%;height:90px;padding:10px;border-radius:8px;border:1px solid rgba(255,255,255,0.06);background:rgba(255,255,255,0.02);color:#fff;margin-bottom:12px;"></textarea>
+            <div style="display:flex;gap:8px;justify-content:flex-end;">
+                <button onclick="closeAvaliarModal()" style="background:transparent;border:1px solid #6fbf9f;color:#fff;padding:8px 12px;border-radius:8px;">Cancelar</button>
+                <button id="avaliar-submit" style="background:#1ecb6b;border:none;color:#072233;padding:8px 12px;border-radius:8px;">Enviar Avaliação</button>
+            </div>
+        </div>
+    </div>
+    <!-- Modal de Contratação -->
+    <div id="modal-contratar" class="modal" style="display:none;position:fixed;inset:0;z-index:55;align-items:center;justify-content:center;background:rgba(0,0,0,0.45);">
+        <div class="contratar-modal-card" style="background:#072233;padding:18px;border-radius:12px;width:92%;max-width:520px;color:#fff;">
+            <button onclick="closeContratarModal()" style="float:right;background:none;border:none;color:#fff;font-size:20px;">&times;</button>
+            <h3 style="margin-top:4px;margin-bottom:8px;">Contratar profissional</h3>
+            <div id="contratar-nome" style="margin-bottom:8px;color:#cfefe0;font-weight:700;"></div>
+            <div style="display:flex;flex-direction:column;gap:8px;">
+                <label style="font-size:0.95em;color:#cfeee0;">Descreva o mais detalhadamente possível a atividade a ser executada</label>
+                <textarea id="contratar-detalhes" placeholder="Descreva o serviço desejado" style="width:100%;height:90px;padding:10px;border-radius:8px;border:1px solid rgba(255,255,255,0.06);background:rgba(255,255,255,0.02);color:#fff;margin-bottom:6px;"></textarea>
+                <div style="display:flex;gap:8px;">
+                    <div style="flex:1;">
+                        <label style="font-size:0.95em;color:#cfeee0;">Data prevista</label>
+                        <input id="contratar-data" type="date" style="width:100%;padding:8px;border-radius:8px;border:none;background:#18304a;color:#fff;">
+                    </div>
+                </div>
+
+                <div style="display:flex;gap:8px;flex-direction:column;">
+                    <label style="font-size:0.95em;color:#cfeee0;">Endereço do empreendimento</label>
+                    <div class="contratar-address-row" style="display:flex;gap:8px;">
+                        <input id="contratar-cep" placeholder="CEP" inputmode="numeric" style="flex:0.9;padding:8px;border-radius:8px;border:none;background:#18304a;color:#fff;">
+                        <input id="contratar-street" placeholder="Rua" style="flex:2.2;padding:8px;border-radius:8px;border:none;background:#18304a;color:#fff;">
+                        <input id="contratar-number" placeholder="Número" style="flex:0.9;padding:8px;border-radius:8px;border:none;background:#18304a;color:#fff;max-width:100px;">
+                    </div>
+                    <div class="contratar-address-row" style="display:flex;gap:8px;">
+                        <input id="contratar-neighborhood" placeholder="Bairro" style="flex:1;padding:8px;border-radius:8px;border:none;background:#18304a;color:#fff;">
+                        <input id="contratar-city" placeholder="Cidade" style="flex:1;padding:8px;border-radius:8px;border:none;background:#18304a;color:#fff;">
+                    </div>
+                </div>
+
+                <div style="display:flex;gap:8px;flex-direction:column;">
+                    <label style="font-size:0.95em;color:#cfeee0;">Anexar documentos (PDF, DOC) — opcional</label>
+                    <input id="contratar-docs" type="file" accept="application/pdf,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document" multiple>
+                    <label style="font-size:0.95em;color:#cfeee0;">Anexar fotos (imagens) — opcional</label>
+                    <input id="contratar-photos" type="file" accept="image/*" multiple>
+                </div>
+            </div>
+            <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:12px;">
+                <button onclick="closeContratarModal()" style="background:transparent;border:1px solid #6fbf9f;color:#fff;padding:8px 12px;border-radius:8px;">Cancelar</button>
+                <button id="contratar-submit" style="background:#1ecb6b;border:none;color:#072233;padding:8px 12px;border-radius:8px;">Enviar Solicitação</button>
+            </div>
+        </div>
+    </div>
+    <nav class="bottom-nav">
+        <div id="nav-solicitacoes" class="nav-item" onclick="window.location.href='solicitacoes.html'" style="cursor:pointer;">
+            <svg viewBox="0 0 28 28" width="28" height="28" fill="none">
+                <rect x="4" y="6" width="20" height="16" rx="2" stroke="#fff" stroke-width="2"/>
+                <rect x="8" y="10" width="12" height="2" rx="1" fill="#fff"/>
+            </svg>
+            <div>Solicitações</div>
+        </div>
+        <div id="nav-secondary" class="nav-item" onclick="window.location.href='dashboard.html'" style="cursor:pointer;">
+            <svg viewBox="0 0 28 28" width="28" height="28" fill="none">
+                <rect x="5" y="6" width="4" height="16" rx="1" stroke="#fff" stroke-width="2"/>
+                <rect x="12" y="11" width="4" height="11" rx="1" stroke="#fff" stroke-width="2"/>
+                <rect x="19" y="9" width="4" height="13" rx="1" stroke="#fff" stroke-width="2"/>
+            </svg>
+            <div>Dashboard</div>
+        </div>
+        <div id="nav-imoveis" class="nav-item" onclick="window.location.href='imoveis.html'" style="cursor:pointer;">
+            <svg viewBox="0 0 28 28" width="28" height="28" fill="none">
+                <path d="M5 20V10l9-6 9 6v10" stroke="#fff" stroke-width="2" stroke-linejoin="round"/>
+                <path d="M9 20V14h10v6" stroke="#fff" stroke-width="2" stroke-linejoin="round"/>
+                <path d="M12 24h4" stroke="#fff" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+            <div>Imóveis</div>
+        </div>
+        <div id="nav-account" class="nav-item" onclick="window.location.href='conta.html'" style="cursor:pointer;">
+            <svg viewBox="0 0 28 28" width="28" height="28" fill="none">
+                <circle cx="14" cy="11" r="5" stroke="#fff" stroke-width="2"/>
+                <rect x="7" y="18" width="14" height="4" rx="2" stroke="#fff" stroke-width="2"/>
+            </svg>
+            <div>Conta</div>
+        </div>
+    </nav>
+    <script>
+    // Saudação dinâmica
+    const user = JSON.parse(localStorage.getItem('user'));
+    if (user && String(user.role || '').toLowerCase().includes('prof')) {
+        window.location.replace('painel-profissional.html');
+    }
+    if (user && user.name) {
+        document.getElementById('saudacao').textContent = `Olá, ${user.name}`;
+    }
+
+    // Bloquear números no campo de descrição de serviço
+    const contratarDetalhes = document.getElementById('contratar-detalhes');
+    if (contratarDetalhes) {
+        contratarDetalhes.addEventListener('input', (e) => {
+            const cleanText = e.target.value.replace(/[0-9]/g, '');
+            if (cleanText !== e.target.value) {
+                e.target.value = cleanText;
+            }
+        });
+    }
+    </script>
+    <script src="script.js"></script>
+</body>
+</html>

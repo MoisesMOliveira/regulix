@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="utf-8" />
+    <link rel="icon" type="image/jpeg" href="assets/logonova.jpeg">
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Painel Profissional - REGULIX</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        body, html { margin:0; padding:0; min-height:100%; font-family:'Poppins', Arial, sans-serif; }
+        .bg { position:fixed; inset:0; z-index:0; background:url("assets/background.png") center/cover no-repeat; filter:brightness(0.85) blur(1px); }
+        .overlay { position:fixed; inset:0; z-index:1; background:rgba(10,30,45,0.48); }
+        .main { position:relative; z-index:2; max-width:430px; margin:0 auto; padding:20px 12px 84px; }
+        .title { color:#fff; font-size:1.25em; font-weight:700; margin-bottom:4px; }
+        .subtitle { color:#a1f5eca9; margin-bottom:12px; }
+        .filters { background:rgba(255,255,255,0.12); border:1px solid rgba(255,255,255,0.08); border-radius:12px; padding:10px; margin-bottom:10px; display:grid; gap:8px; }
+        .filters input, .filters select { width:100%; border-radius:8px; border:1px solid rgba(255,255,255,0.12); background:rgba(255,255,255,0.06); color:#fff; padding:9px; box-sizing:border-box; }
+        .filters option { background:#073249; color:#e5fff6; }
+        .summary { display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-bottom:10px; }
+        .s-card { background:rgba(255,255,255,0.14); border:1px solid rgba(30,203,107,0.2); color:#fff; border-radius:10px; padding:10px; }
+        .s-card b { font-size:1.05em; }
+        .panel { background:rgba(255,255,255,0.12); border:1px solid rgba(255,255,255,0.08); border-radius:12px; padding:10px; margin-bottom:10px; }
+        .panel h3 { margin:0 0 8px 0; color:#fff; font-size:1em; }
+        .table-wrap { overflow:auto; }
+        table { width:100%; border-collapse:collapse; min-width:560px; }
+        th, td { padding:8px; border-bottom:1px solid rgba(255,255,255,0.1); color:#dffef1; font-size:0.85em; text-align:left; vertical-align:top; }
+        th { color:#fff; font-size:0.82em; text-transform:uppercase; letter-spacing:0.02em; }
+        .badge { display:inline-block; padding:4px 8px; border-radius:999px; color:#fff; font-size:0.8em; font-weight:700; }
+        .cards-list { display:grid; gap:8px; }
+        .item { background:rgba(255,255,255,0.08); border:1px solid rgba(255,255,255,0.08); border-radius:10px; padding:10px; }
+        .item .top { display:flex; justify-content:space-between; align-items:center; gap:8px; }
+        .muted { color:#b7e7d7; font-size:0.86em; }
+        .bottom-nav { position:fixed; left:0; right:0; bottom:0; height:56px; background:#18304a73; border-top:1px solid #1e3a5d; display:flex; z-index:20; }
+        .nav-item { flex:1; color:#fff; text-align:center; font-size:0.92em; font-weight:700; padding:6px 0; cursor:pointer; }
+        .nav-item.active, .nav-item.active div { color:#1ecb6b; }
+        .nav-item svg { display:block; margin:0 auto 2px; width:26px; height:26px; }
+        #nav-solicitacoes { order: 1; }
+        #nav-secondary { order: 2; }
+        #nav-imoveis { order: 3; }
+        #nav-account { order: 4; }
+
+        /* Scrollbar styling: mesmo padrão de solicitações */
+        :root {
+            --scrollbar-bg: rgba(0,0,0,0.12);
+            --scrollbar-thumb: rgba(30,203,107,0.28);
+            --scrollbar-thumb-2: rgba(16,160,95,0.18);
+            --scrollbar-thumb-hover: rgba(30,203,107,0.46);
+            --scrollbar-size: 10px;
+        }
+        * { scrollbar-width: thin; scrollbar-color: var(--scrollbar-thumb) var(--scrollbar-bg); }
+        body::-webkit-scrollbar, .table-wrap::-webkit-scrollbar { width: var(--scrollbar-size); height: var(--scrollbar-size); }
+        body::-webkit-scrollbar-track, .table-wrap::-webkit-scrollbar-track { background: transparent; border-radius: 999px; margin: 2px 0; }
+        body::-webkit-scrollbar-thumb, .table-wrap::-webkit-scrollbar-thumb {
+            background: linear-gradient(180deg, var(--scrollbar-thumb), var(--scrollbar-thumb-2));
+            border-radius: 999px;
+            box-shadow: inset 0 0 0 1px rgba(255,255,255,0.02), 0 6px 18px rgba(2,16,24,0.18);
+            border: 2px solid rgba(0,0,0,0.06);
+            background-clip: padding-box;
+            transition: transform .12s ease, box-shadow .14s ease, background .16s ease, opacity .12s ease;
+            opacity: 0.96;
+        }
+        body::-webkit-scrollbar-thumb:hover, .table-wrap::-webkit-scrollbar-thumb:hover {
+            background: linear-gradient(180deg, var(--scrollbar-thumb-hover), var(--scrollbar-thumb));
+            box-shadow: inset 0 0 0 1px rgba(255,255,255,0.04), 0 10px 30px rgba(2,16,24,0.28);
+            transform: scale(1.02);
+            opacity: 1;
+        }
+        body::-webkit-scrollbar-corner, .table-wrap::-webkit-scrollbar-corner { background: transparent; }
+        @media (max-width:420px){ :root{ --scrollbar-size:8px } body::-webkit-scrollbar, .table-wrap::-webkit-scrollbar { width: var(--scrollbar-size); height: var(--scrollbar-size); } }
+    </style>
+</head>
+<body>
+    <div class="bg"></div><div class="overlay"></div>
+    <div class="main">
+        <div class="title" id="hello">Painel Profissional</div>
+        <div class="subtitle">Visão detalhada dos contratos</div>
+
+        <div class="summary">
+            <div class="s-card"><div>Total</div><b id="sum-total">0</b></div>
+            <div class="s-card"><div>Valor contratado (R$)</div><b id="sum-value">0,00</b></div>
+            <div class="s-card"><div>Pendentes</div><b id="sum-pending">0</b></div>
+            <div class="s-card"><div>Concluídos</div><b id="sum-done">0</b></div>
+        </div>
+
+        <div class="filters">
+            <input id="f-search" type="text" placeholder="Buscar por descrição/endereço" />
+            <select id="f-status">
+                <option value="">Todos os status</option>
+            </select>
+            <select id="f-period">
+                <option value="">Todo período</option>
+                <option value="30">Últimos 30 dias</option>
+                <option value="90">Últimos 90 dias</option>
+                <option value="180">Últimos 180 dias</option>
+            </select>
+        </div>
+
+        <div class="panel">
+            <h3>Lista detalhada</h3>
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Data</th>
+                            <th>Status</th>
+                            <th>Descrição</th>
+                            <th>Endereço</th>
+                            <th>Valor (R$)</th>
+                        </tr>
+                    </thead>
+                    <tbody id="table-body"></tbody>
+                </table>
+            </div>
+        </div>
+
+        <div class="panel">
+            <h3>Cards rápidos</h3>
+            <div class="cards-list" id="cards-list"></div>
+        </div>
+    </div>
+
+    <nav class="bottom-nav">
+        <div id="nav-solicitacoes" class="nav-item" onclick="window.location.href='solicitacoes.html'" style="cursor:pointer;">
+            <svg viewBox="0 0 28 28" width="28" height="28" fill="none">
+                <rect x="4" y="6" width="20" height="16" rx="2" stroke="#fff" stroke-width="2"/>
+                <rect x="8" y="10" width="12" height="2" rx="1" fill="#fff"/>
+            </svg>
+            <div>Solicitações</div>
+        </div>
+        <div id="nav-secondary" class="nav-item" onclick="window.location.href='dashboard.html'" style="cursor:pointer;">
+            <svg viewBox="0 0 28 28" width="28" height="28" fill="none">
+                <rect x="5" y="6" width="4" height="16" rx="1" stroke="#fff" stroke-width="2"/>
+                <rect x="12" y="11" width="4" height="11" rx="1" stroke="#fff" stroke-width="2"/>
+                <rect x="19" y="9" width="4" height="13" rx="1" stroke="#fff" stroke-width="2"/>
+            </svg>
+            <div>Dashboard</div>
+        </div>
+        <div id="nav-imoveis" class="nav-item" onclick="window.location.href='imoveis.html'" style="cursor:pointer;">
+            <svg viewBox="0 0 28 28" width="28" height="28" fill="none">
+                <path d="M5 20V10l9-6 9 6v10" stroke="#fff" stroke-width="2" stroke-linejoin="round"/>
+                <path d="M9 20V14h10v6" stroke="#fff" stroke-width="2" stroke-linejoin="round"/>
+                <path d="M12 24h4" stroke="#fff" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+            <div>Imóveis</div>
+        </div>
+        <div id="nav-account" class="nav-item" onclick="window.location.href='conta.html'" style="cursor:pointer;">
+            <svg viewBox="0 0 28 28" width="28" height="28" fill="none">
+                <circle cx="14" cy="11" r="5" stroke="#fff" stroke-width="2"/>
+                <rect x="7" y="18" width="14" height="4" rx="2" stroke="#fff" stroke-width="2"/>
+            </svg>
+            <div>Conta</div>
+        </div>
+    </nav>
+
+    <script>
+        const user = (()=>{ try { return JSON.parse(localStorage.getItem('user')||'null'); } catch(e){ return null; } })();
+        if (!user || !user.id) window.location.replace('index.html');
+        const isProfessional = String((user && user.role) || '').toLowerCase().includes('prof');
+        if (!isProfessional) window.location.replace('solicitacoes.html');
+        if (user && user.name) document.getElementById('hello').textContent = `Painel de ${user.name}`;
+
+        function money(v){ return Number(v || 0).toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 }); }
+        function statusInfo(raw){
+            const s = String(raw || '').toLowerCase();
+            if (s.includes('cancel') || s.includes('recus') || s.includes('reject')) return { label:'Cancelado/Recusado', color:'#e25555' };
+            if (s.includes('aprov')) return { label:'Aprovado', color:'#5bc0de' };
+            if (s.includes('concl')) return { label:'Concluído', color:'#1ecb6b' };
+            if (s.includes('exec') || s.includes('progress')) return { label:'Em execução', color:'#2d7cff' };
+            if (s.includes('pend') || s.includes('request') || s.includes('solicit')) return { label:'Pendente', color:'#f0ad4e' };
+            return { label: raw || '—', color:'#8898aa' };
+        }
+        function fmtDate(iso){
+            if (!iso) return '-';
+            const d = new Date(iso);
+            if (isNaN(d)) return '-';
+            return `${String(d.getDate()).padStart(2,'0')}/${String(d.getMonth()+1).padStart(2,'0')}/${d.getFullYear()}`;
+        }
+        function getAddress(c){
+            const a = c && c.request_address && typeof c.request_address === 'object' ? c.request_address : {};
+            const street = a.street || a.rua || a.logradouro || '';
+            const number = a.number || a.numero || '';
+            const city = a.city || a.cidade || a.localidade || '';
+            const uf = a.uf || a.state || '';
+            return [street, number ? `nº ${number}` : '', city && uf ? `${city}-${uf}` : (city || '')].filter(Boolean).join(', ') || '-';
+        }
+        function getValue(c){
+            if (c.value_cents != null) return Number(c.value_cents) / 100;
+            if (c.proposed_value_cents != null) return Number(c.proposed_value_cents) / 100;
+            if (typeof c.value === 'number') return c.value;
+            return 0;
+        }
+
+        let allContracts = [];
+
+        function render(rows){
+            const tbody = document.getElementById('table-body');
+            const cards = document.getElementById('cards-list');
+            if (!rows.length) {
+                tbody.innerHTML = '<tr><td colspan="5">Nenhum contrato encontrado.</td></tr>';
+                cards.innerHTML = '<div class="muted">Nenhum contrato encontrado.</div>';
+                return;
+            }
+            tbody.innerHTML = rows.map(c => {
+                const st = statusInfo(c.status);
+                return `<tr>
+                    <td>${fmtDate(c.created_at)}</td>
+                    <td><span class="badge" style="background:${st.color}">${st.label}</span></td>
+                    <td>${(c.details || '-').slice(0, 120)}</td>
+                    <td>${getAddress(c)}</td>
+                    <td>${money(getValue(c))}</td>
+                </tr>`;
+            }).join('');
+
+            cards.innerHTML = rows.slice(0, 10).map(c => {
+                const st = statusInfo(c.status);
+                return `<div class="item">
+                    <div class="top"><strong>${fmtDate(c.created_at)}</strong><span class="badge" style="background:${st.color}">${st.label}</span></div>
+                    <div class="muted" style="margin-top:6px;">${(c.details || '-').slice(0, 140)}</div>
+                    <div class="muted" style="margin-top:6px;">${getAddress(c)}</div>
+                </div>`;
+            }).join('');
+        }
+
+        function updateSummary(rows){
+            const total = rows.length;
+            const value = rows.reduce((acc, c) => acc + getValue(c), 0);
+            const pending = rows.filter(c => String(c.status || '').toLowerCase().includes('pend') || String(c.status || '').toLowerCase().includes('request') || String(c.status || '').toLowerCase().includes('solicit')).length;
+            const done = rows.filter(c => String(c.status || '').toLowerCase().includes('concl')).length;
+            document.getElementById('sum-total').textContent = String(total);
+            document.getElementById('sum-value').textContent = money(value);
+            document.getElementById('sum-pending').textContent = String(pending);
+            document.getElementById('sum-done').textContent = String(done);
+        }
+
+        function applyFilters(){
+            const q = (document.getElementById('f-search').value || '').toLowerCase().trim();
+            const st = document.getElementById('f-status').value;
+            const period = parseInt(document.getElementById('f-period').value || '0', 10);
+            const now = Date.now();
+            const filtered = allContracts.filter(c => {
+                const text = `${c.details || ''} ${getAddress(c)}`.toLowerCase();
+                const okQ = !q || text.includes(q);
+                const okS = !st || String(c.status || '') === st;
+                let okP = true;
+                if (period > 0) {
+                    const dt = new Date(c.created_at || c.createdAt || Date.now()).getTime();
+                    okP = isFinite(dt) ? ((now - dt) <= (period * 24 * 60 * 60 * 1000)) : true;
+                }
+                return okQ && okS && okP;
+            });
+            updateSummary(filtered);
+            render(filtered);
+        }
+
+        (async function init(){
+            try {
+                const headers = { 'X-User-Id': String(user.id) };
+                const resp = await fetch(`/contracts/professional?professional_id=${encodeURIComponent(user.id)}`, { headers });
+                const j = await resp.json();
+                allContracts = (resp.ok && j && Array.isArray(j.contracts)) ? j.contracts : [];
+
+                const statuses = Array.from(new Set(allContracts.map(c => String(c.status || '')).filter(Boolean)));
+                document.getElementById('f-status').innerHTML = '<option value="">Todos os status</option>' + statuses.map(s => `<option value="${s}">${statusInfo(s).label}</option>`).join('');
+
+                document.getElementById('f-search').addEventListener('input', applyFilters);
+                document.getElementById('f-status').addEventListener('change', applyFilters);
+                document.getElementById('f-period').addEventListener('change', applyFilters);
+
+                applyFilters();
+            } catch (e) {
+                console.error('Erro ao carregar painel profissional:', e);
+                document.getElementById('table-body').innerHTML = '<tr><td colspan="5">Erro ao carregar dados.</td></tr>';
+            }
+        })();
+    </script>
+</body>
+</html>

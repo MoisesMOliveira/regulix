@@ -1,265 +1,672 @@
-body {
-    font-family: "Segoe UI", Roboto, Arial, sans-serif;
-    background: #f2f2f2;
+/* RESET */
+* {
     margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* BODY */
+body {
+    font-family: 'Poppins', sans-serif;
+    background-color: #06182c;
+    height: 100vh;
 }
 
 /* HERO */
-.hero {
-    height: 360px;
-    background-image: url("assets/hero-obracerta.png");
-    background-size: cover;
-    background-position: center;
+.hero-container {
     position: relative;
+    width: 100%;
+    height: 100vh;
+    overflow: hidden;
 }
 
+/* FUNDO */
+.hero-background {
+    position: absolute;
+    inset: 0;
+    background: url("assets/background.png") center / cover no-repeat;
+    z-index: 1;
+}
+
+/* OVERLAY */
 .hero-overlay {
     position: absolute;
     inset: 0;
-    background: linear-gradient(
-        to right,
-        rgba(0,30,60,0),
-        rgba(0,30,60,0.15),
-        rgba(0,30,60,0)
-    );
-    color: white;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    padding-left: 48px;
+    background: rgba(95, 113, 129, 0.55);
+    z-index: 2;
 }
 
-.hero-overlay h1 {
-    font-size: 40px;
-    margin: 0;
-}
 
-.hero-overlay p {
-    margin: 12px 0 20px;
-    font-size: 18px;
-    max-width: 520px;
-}
-
-.hero-btn {
-    width: 230px;
-    padding: 12px;
-    font-size: 16px;
-    background: #27ae60;
-    color: #fff;
-    border: none;
-    border-radius: 6px;
-    cursor: pointer;
+.hero-background {
+    filter: brightness(1.5);
 }
 
 /* CONTEÚDO */
-.container {
-    max-width: 1100px;
-    margin: auto;
-    padding: 32px 24px;
+.hero-content {
+    position: relative;
+    z-index: 3;
+    height: 100%;
+    padding-bottom: 120px; /* espaço para o menu inferior */
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 36px;
 }
 
-.search-box input {
-    width: 100%;
-    padding: 14px;
-    font-size: 16px;
-    margin-bottom: 32px;
-    border-radius: 6px;
-    border: 1px solid #ccc;
-}
-
-.ai-section {
+/* LOGO — 2x MAIOR */
+.logo-section {
+    margin-top: -40px; /* sobe um pouco a logo */
+    display: flex;
+    justify-content: center;
+    align-items: center;
     text-align: center;
-    margin-bottom: 32px;
 }
 
-.ai-btn {
-    padding: 12px 24px;
+.logo {
+    width: 756px;      /* ✅ 2x maior */
+    max-width: 95%;
+    height: auto;
+    display: block;
+    margin: 0 auto;
+}
+
+/* BOTÕES */
+.cta-section {
+    display: flex;
+    gap: 16px;
+    flex-wrap: wrap;
+}
+
+.btn {
+    min-width: 200px;
+    height: 54px;
+    border-radius: 10px;
     font-size: 16px;
-    background: #3498db;
-    color: white;
-    border: none;
-    border-radius: 6px;
+    font-weight: 600;
     cursor: pointer;
-    transition: background 0.3s;
+    border: none;
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    transition: 0.3s ease;
+    text-decoration: none;
+
 }
 
-.ai-btn:hover {
-    background: #2980b9;
+/* BOTÃO PRIMÁRIO */
+.btn-primary {
+    background: linear-gradient(135deg, #4be198, #0fac58);
+    color: #ffffff;
 }
 
-.chat-modal {
+.btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 18px rgba(43, 182, 115, 0.4);
+}
+
+/* BOTÃO SECUNDÁRIO */
+.btn-secondary {
+    background: linear-gradient(135deg, #4be198, #0fac58);
+    color: #ffffff;
+    text-decoration: none;
+}
+
+.btn-secondary:hover {
+    background: #605e64;
+    color: #dde3e9;
+    text-decoration: none;
+}
+
+/* NAV INFERIOR */
+.nav-icons {
+    position: fixed;
+    bottom: 0;
+    width: 100%;
+    height: 90px;
+    background: rgba(6, 24, 44, 0.95);
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    z-index: 4;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+/* ITEM DO MENU */
+.nav-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    color: #ffffff;
+    text-decoration: none;
+    font-size: 11px;
+    font-weight: 500;
+    opacity: 0.85;
+    transition: 0.3s ease;
+}
+
+/* ÍCONE PADRÃO UNIFICADO */
+.nav-item svg {
+    width: 28px !important;
+    height: 28px !important;
+    min-width: 28px !important;
+    min-height: 28px !important;
+    max-width: 28px !important;
+    max-height: 28px !important;
+    display: block;
+    margin: 0 auto 2px auto;
+}
+
+/* HOVER */
+.nav-item:hover {
+    opacity: 1;
+    transform: translateY(-2px);
+}
+
+/* RESPONSIVO */
+@media (min-width: 680px) {
+    .logo {
+        width: 740px; /* ainda maior no desktop */
+    }
+}
+
+/* ================================
+   MODAL POPUP
+   ================================ */
+
+.modal {
     display: none;
     position: fixed;
     top: 0;
     left: 0;
     width: 100%;
     height: 100%;
-    background: rgba(0,0,0,0.5);
+    background: rgba(0, 0, 0, 0.6);
     z-index: 1000;
-}
-
-.chat-container {
-    position: absolute;
-    top: 50%;
-    left: 50%;
-    transform: translate(-50%, -50%);
-    width: 90%;
-    max-width: 500px;
-    background: white;
-    border-radius: 10px;
-    box-shadow: 0 4px 20px rgba(0,0,0,0.2);
-    overflow: hidden;
-}
-
-.chat-header {
-    background: #27ae60;
-    color: white;
-    padding: 16px;
-    display: flex;
-    justify-content: space-between;
+    justify-content: center;
     align-items: center;
+    animation: fadeIn 0.3s ease;
+    overflow-y: auto;
 }
 
-.chat-header h3 {
-    margin: 0;
-    font-size: 18px;
+.modal.show {
+    display: flex;
 }
 
-#close-chat {
+.modal-content {
+    background: #FFFFFF;
+    border-radius: 12px;
+    max-width: 800px;
+    width: 90%;
+    max-height: 80vh;
+    overflow-y: auto;
+    padding: 40px 30px;
+    padding-bottom: 110px; /* espaço para footer fixo */
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+    position: relative;
+    animation: slideUp 0.3s ease;
+    margin: auto;
+}
+
+.modal-close {
+    position: absolute;
+    top: 15px;
+    right: 15px;
     background: none;
     border: none;
-    color: white;
-    font-size: 24px;
+    font-size: 28px;
     cursor: pointer;
-}
-
-.chat-messages {
-    height: 300px;
-    overflow-y: auto;
-    padding: 16px;
-    background: #f9f9f9;
-}
-
-.message {
-    margin-bottom: 12px;
-    padding: 10px;
-    border-radius: 8px;
-    max-width: 80%;
-}
-
-.message.ai {
-    background: #e8f5e8;
-    align-self: flex-start;
-}
-
-.message.user {
-    background: #d1ecf1;
-    align-self: flex-end;
-    margin-left: auto;
-}
-
-.chat-input {
-    display: flex;
-    padding: 16px;
-    border-top: 1px solid #ccc;
-}
-
-.chat-input input {
-    flex: 1;
-    padding: 10px;
-    border: 1px solid #ccc;
-    border-radius: 4px;
-}
-
-.chat-input button {
-    padding: 10px 16px;
-    background: #27ae60;
-    color: white;
-    border: none;
-    border-radius: 4px;
-    margin-left: 8px;
-    cursor: pointer;
-}
-
-.catalog {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-    gap: 24px;
-}
-
-.card {
-    background: white;
-    border-radius: 10px;
-    padding: 24px;
-    text-align: center;
-    box-shadow: 0 4px 10px rgba(0,0,0,0.08);
-    transition: 0.3s;
-}
-
-.card:hover {
-    transform: translateY(-5px);
-    box-shadow: 0 8px 20px rgba(0,0,0,0.15);
-}
-
-.logo {
-    width: 80px;
-    height: 80px;
-    margin: auto;
-    margin-bottom: 12px;
-    border-radius: 8px;
-    background: #ecf0f1;
+    color: var(--cinza-grafite);
+    width: 30px;
+    height: 30px;
     display: flex;
     align-items: center;
     justify-content: center;
-    font-weight: bold;
-    color: #555;
+    transition: color 0.2s;
 }
 
-.rating {
-    color: #f1c40f;
-    font-size: 14px;
-    margin: 8px 0;
+.modal-close:hover {
+    color: var(--verde-esmeralda);
 }
 
-.verified {
-    font-size: 13px;
-    color: #27ae60;
-    margin-bottom: 12px;
+.modal-content h2 {
+    font-family: var(--font-titulo);
+    font-size: 1.8rem;
+    color: #0A2540;
+    margin: 0 0 24px 0;
+    padding-top: 10px;
 }
 
-.card button {
+.modal-text {
+    font-family: var(--font-texto);
+    color: #0A2540;
+    line-height: 1.8;
+}
+
+.modal-text p {
+    margin: 0 0 18px 0;
+    font-size: 1rem;
+    text-align: justify;
+}
+
+.modal-text p:last-child {
+    margin-bottom: 0;
+}
+
+/* Estilos para os botões de aprovação do cliente (modal) */
+.client-approval-actions { display:flex; gap:10px; flex-wrap:wrap; justify-content:flex-end; align-items:center; }
+.client-approval-actions .btn { min-width:120px; padding:10px 14px; border-radius:8px; font-weight:700; }
+.client-approve { background: linear-gradient(90deg,#4be198,#0fac58); color:#fff; border: none; }
+.client-request { background: #ffffff; color:#06202b; border: 1px solid rgba(6,32,52,0.08); }
+.client-reject { background: #e53935; color:#fff; border: none; }
+.client-cancel { background: #9aa0a6; color:#fff; border: none; }
+
+@media (max-width: 520px) {
+    .client-approval-actions { justify-content:flex-start; }
+    .client-approval-actions .btn { flex:1 1 100%; min-width:0; }
+}
+
+/* Footer fixo dentro do modal */
+.modal-footer.client-approval-footer {
+    position: sticky;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 16px;
+    background: linear-gradient(180deg, rgba(255,255,255,0.98), rgba(250,250,250,0.95));
+    border-top: 1px solid rgba(10,37,64,0.06);
+    box-shadow: 0 -8px 18px rgba(0,0,0,0.06);
+    z-index: 10;
+}
+.modal-footer.client-approval-footer .client-approval-actions { gap:10px; margin-left:8px; }
+
+@media (max-width: 520px) {
+    .modal-footer.client-approval-footer { padding: 10px; }
+    .modal-footer.client-approval-footer .client-approval-actions { width:100%; display:flex; gap:8px; flex-direction:column; }
+    .modal-footer.client-approval-footer .client-approval-actions .btn { width:100%; }
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes slideUp {
+    from {
+        transform: translateY(30px);
+        opacity: 0;
+    }
+    to {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+@media (max-width: 480px) {
+    .modal-content {
+        padding: 30px 20px;
+        max-height: 85vh;
+    }
+    
+    .modal-content h2 {
+        font-size: 1.4rem;
+        margin-bottom: 18px;
+    }
+    
+    .modal-text p {
+        font-size: 0.95rem;
+        margin-bottom: 14px;
+    }
+}
+
+/* ================================
+   LOGIN FORM STYLES
+   ================================ */
+.login-content label {
+    display: block;
+    margin: 12px 0 6px 0;
+    color: var(--azul-profundo);
+    font-weight: 600;
+}
+
+.login-content input[type="text"],
+.login-content input[type="password"] {
     width: 100%;
-    padding: 11px;
-    font-size: 15px;
-    background: #27ae60;
-    color: white;
+    padding: 12px 14px;
+    border: 1px solid rgba(6,24,44,0.12);
+    border-radius: 8px;
+    font-size: 1rem;
+    margin-bottom: 8px;
+}
+
+.login-actions {
+    display: flex;
+    gap: 12px;
+    margin-top: 18px;
+    justify-content: flex-end;
+}
+
+.login-actions .btn-primary {
+    padding: 10px 22px;
+}
+
+.login-actions .btn-secondary {
+    padding: 10px 18px;
+    border: 2px solid #0A2540;
+    color: #0A2540;
+    background: transparent;
+}
+
+.login-actions .btn-secondary:hover {
+    background: #0A2540;
+    color: #FFFFFF;
+}
+
+/* Register type toggle */
+.register-type {
+    display: flex;
+    gap: 16px;
+    justify-content: center;
+    margin-bottom: 12px;
+    font-weight: 600;
+    color: var(--azul-profundo);
+}
+
+.register-type input[type="radio"] {
+    margin-right: 8px;
+}
+
+.reg-section.hidden { display: none; }
+
+.reg-section label { margin-top: 10px; }
+
+/* Tipo de seleção (modal) */
+.type-buttons {
+    display: flex;
+    gap: 16px;
+    justify-content: center;
+    margin-top: 18px;
+}
+
+.type-choice {
+    min-width: 160px;
+    padding: 12px 20px;
+    border-radius: 8px;
     border: none;
-    border-radius: 5px;
+    background: linear-gradient(135deg, #2bb673, #1e874f);
+    color: #ffffff;
+    font-weight: 700;
+    cursor: pointer;
+    transition: transform 0.18s ease, box-shadow 0.18s ease;
 }
 
-/* FOOTER */
-.footer {
-    background: #162433;
-    color: white;
-    padding: 26px 12px;
-    margin-top: 60px;
+.type-choice:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(0,0,0,0.12);
 }
 
-.footer-content {
-    max-width: 1100px;
-    margin: auto;
-    text-align: center;
+@media (max-width: 480px) {
+    .login-actions {
+        flex-direction: column-reverse;
+        gap: 8px;
+    }
+}
+
+/* ================================
+   REGISTER PAGE STYLES
+   ================================ */
+.register-page {
+    background: linear-gradient(180deg, #06182c 0%, #062937 100%);
+    min-height: 100vh;
     display: flex;
     flex-direction: column;
-    gap: 6px;
+    align-items: center;
+    justify-content: flex-start;
+    padding: 40px 0 40px 0;
+}
+.register-container { width: 100%; max-width: 1100px; margin-top: 32px; }
+.register-header {
+    text-align: center;
+    color: #fff;
+    margin-bottom: 18px;
+    z-index: 2;
+    position: relative;
+}
+.small-logo {
+    width: 140px;
+    height: auto;
+    margin-bottom: 8px;
 }
 
-.footer-content span {
-    font-size: 13px;
-    opacity: 0.85;
+body.index-page .small-logo {
+    margin-top: 15vh;
+}
+.register-card { display:flex; gap:28px; background: #ffffff; border-radius:12px; padding:28px; box-shadow: 0 12px 40px rgba(0,0,0,0.35); }
+.register-card .col { flex:1; display:flex; flex-direction:column; gap:10px; }
+.register-card label { font-weight:600; color:#0A2540; margin-top:6px; }
+.register-card input[type="text"], .register-card input[type="email"], .register-card input[type="password"], .register-card input[type="number"], .register-card input[type="file"] { padding:10px 12px; border:1px solid rgba(6,24,44,0.12); border-radius:8px; }
+.logo-preview-wrap { margin-top:10px; display:flex; align-items:center; justify-content:flex-start; gap:12px; }
+.logo-preview { width:140px; height:140px; object-fit:cover; border-radius:10px; border:1px solid rgba(6,24,44,0.08); box-shadow:0 6px 18px rgba(0,0,0,0.08); }
+.radius-control { display:flex; gap:10px; align-items:center; }
+.radius-control input[type="range"] { flex:1; }
+.radius-control input[type="number"] { width:90px; padding:8px; }
+
+/* Profissionais list styles (gallery-like cards) */
+.prof-card {
+    background: linear-gradient(180deg, rgba(32,52,74,0.45), rgba(18,36,54,0.28));
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 14px;
+    padding: 14px 16px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.22);
+    border: 1px solid rgba(255,255,255,0.04);
+    backdrop-filter: blur(6px);
+}
+.prof-card .avatar {
+    width:64px;
+    height:64px;
+    border-radius:50%;
+    object-fit:cover;
+    border:3px solid rgba(30,203,107,0.12);
+    box-shadow: 0 6px 14px rgba(0,0,0,0.35);
+}
+.prof-card .meta {
+    flex:1; min-width:0;
+}
+.prof-card .name { font-weight:700; color:#fff; font-size:1.05rem; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.prof-card .area { color:#cfeee3; font-size:0.95rem; margin-top:2px; }
+.prof-card .stars { margin-top:6px; color:#ffd24d; font-size:0.95rem; }
+.prof-card .request-btn { background:#35c465c1; color:#fff; border:none; border-radius:8px; padding:8px 14px; font-weight:700; cursor:pointer; }
+.prof-card .badge-online {
+    position:relative; display:inline-block;
+}
+.prof-card .badge-online::after {
+    content: '';
+    position: absolute;
+    right: -4px; bottom: -4px;
+    width:18px; height:18px; border-radius:50%;
+    background: linear-gradient(180deg, rgba(75,225,152,0.95), rgba(15,172,88,0.95));
+    border: 2px solid rgba(18,36,54,0.7);
+}
+.actions { display:flex; gap:12px; justify-content:flex-end; margin-top:12px; }
+
+/* Ações do modal de termos (cadastro) */
+#terms-modal .actions {
+    justify-content: center;
+    flex-wrap: nowrap;
 }
 
-.footer-content .cnpj {
+#terms-modal .actions .btn {
+    min-width: 140px;
+    height: 46px;
+    padding: 0 14px;
+    font-size: 15px;
+}
+
+@media (max-width: 420px) {
+    #terms-modal .actions {
+        gap: 8px;
+    }
+    #terms-modal .actions .btn {
+        min-width: 0;
+        flex: 1 1 0;
+        height: 44px;
+        font-size: 14px;
+        padding: 0 10px;
+    }
+}
+
+@media (max-width: 900px) {
+    .register-card { flex-direction:column; }
+}
+
+/* ================================
+   ADDRESS - VERSÃO PROFISSIONAL
+   ================================ */
+
+.address-fieldset {
+    background: #ffffff;
+    border: 1px solid rgba(6,24,44,0.08);
+    border-radius: 14px;
+    padding: 20px;
+    margin-top: 12px;
+    box-shadow: 0 10px 28px rgba(0,0,0,0.06);
+}
+
+/* TÍTULO */
+.address-fieldset legend {
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: #0A2540;
+    padding: 0 10px;
+}
+
+/* GRID BASE */
+.address-fieldset .form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.address-fieldset .form-group.full {
+    width: 100%;
+}
+
+/* LINHAS */
+.address-fieldset .row {
+    display: flex;
+    gap: 14px;
+    margin-top: 6px;
+}
+
+/* LABEL */
+.address-fieldset label {
     font-size: 12px;
-    opacity: 0.65;
+    font-weight: 600;
+    color: #334155;
 }
+
+/* INPUT */
+.address-fieldset input {
+    background: #f8fafc;
+    border: 1px solid rgba(6,24,44,0.12);
+    border-radius: 10px;
+    padding: 12px;
+    font-size: 14px;
+    transition: all 0.2s ease;
+}
+
+/* FOCO */
+.address-fieldset input:focus {
+    outline: none;
+    border-color: #2bb673;
+    background: #ffffff;
+    box-shadow: 0 0 0 2px rgba(43,182,115,0.15);
+}
+
+/* CEP = INPUT PRINCIPAL */
+#reg-cep {
+    border: 2px solid #2bb673;
+    background: #ecfdf5;
+    font-weight: 600;
+}
+
+/* HINT */
+.hint {
+    font-size: 11px;
+    color: #2bb673;
+    margin-top: 2px;
+}
+
+/* RESPONSIVO */
+@media (max-width: 600px) {
+    .address-fieldset .row {
+        flex-direction: column;
+    }
+}
+
+
+/* ================================
+   MODAL TERMOS – FORMATAÇÃO JURÍDICA
+   ================================ */
+
+.terms-text {
+    white-space: pre-wrap;
+    font-family: "Poppins", sans-serif;
+    font-size: 0.95rem;
+    line-height: 1.7;
+    color: #0A2540;
+}
+
+.modal-text {
+    max-height: 55vh;
+    overflow-y: auto;
+    padding-right: 10px;
+}
+
+/* Títulos dentro do termo */
+.terms-text strong {
+    display: block;
+    margin-top: 18px;
+    margin-bottom: 6px;
+    font-size: 1.05rem;
+    color: #0A2540;
+}
+
+/* Numeração / seções */
+.terms-text .section {
+    margin-top: 16px;
+    font-weight: 600;
+    color: #0A2540;
+}
+
+/* Listas */
+.terms-text ul {
+    margin: 8px 0 12px 20px;
+}
+
+.terms-text li {
+    margin-bottom: 6px;
+}
+
+/* Scroll elegante */
+.modal-text::-webkit-scrollbar {
+    width: 8px;
+}
+
+.modal-text::-webkit-scrollbar-thumb {
+    background: rgba(6, 24, 44, 0.25);
+    border-radius: 4px;
+}
+

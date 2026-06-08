@@ -1,58 +1,180 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-    <meta charset="UTF-8">
-    <title>ObraCerta</title>
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" type="image/jpeg" href="assets/logonova.jpeg">
+  <title>REGULIX</title>
+
+  <!-- Fonte -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+
+  <!-- CSS -->
+  <link rel="stylesheet" href="style.css">
 </head>
-<body>
 
-<header class="hero">
-    <div class="hero-overlay">
+<body class="index-page">
 
-        </button>
-    </div>
-</header>
+<div class="hero-container">
+  <div class="hero-background"></div>
+  <div class="hero-overlay"></div>
 
-<div class="container">
-
-    <div class="search-box">
-        <input id="search" type="text" placeholder="Pesquisar por especialização (ex: arquiteto, engenheiro, advogado, terraplanagem, construtora...)">
+  <div class="hero-content">
+    <div class="logo-section">
+      <img src="assets/logo.png" alt="Logo REGULIX" class="logo">
     </div>
 
-    <div class="ai-section">
-        <button id="ai-btn" class="ai-btn">Perguntar à IA - Dicas para começar sua obra</button>
+    <div class="cta-section">
+      <button class="btn btn-primary" onclick="abrirLogin()">Começar Agora</button>
+      <button class="btn btn-secondary" onclick="abrirSaibaMais()">Saiba Mais</button>
     </div>
-
-    <div id="chat-modal" class="chat-modal">
-        <div class="chat-container">
-            <div class="chat-header">
-                <h3>Assistente IA - ObraCerta</h3>
-                <button id="close-chat">&times;</button>
-            </div>
-            <div id="chat-messages" class="chat-messages">
-                <div class="message ai">Olá! Sou a IA do ProHub Brasil, diga qual tipo de obra ou atividade você planeja fazer, e eu te dou dicas de qual profissional contratar primeiro. Por exemplo: "Quero construir uma casa" ou "Preciso de reforma elétrica".</div>
-            </div>
-            <div class="chat-input">
-                <input id="chat-input" type="text" placeholder="Digite sua pergunta...">
-                <button id="send-btn">Enviar</button>
-            </div>
-        </div>
-    </div>
-
-    <div id="catalog" class="catalog"></div>
-
+  </div>
 </div>
 
-<footer class="footer">
-    <div class="footer-content">
-        <strong>Futura Soluções Empresariais</strong>
-        <span>© 2026 · Todos os direitos reservados</span>
-        <span class="cnpj">CNPJ: 12.345.678/0001-90 (fictício)</span>
+<!-- ================= MODAL LOGIN (ESTILO ORIGINAL) ================= -->
+<div id="modal-login" class="modal">
+  <div class="modal-content login-modern" style="position:relative;max-width:370px;width:95%;padding:38px 28px 32px 28px;border-radius:18px;box-shadow:0 8px 40px #0004, 0 1.5px 8px #1ecb6b22;background:#fff;">
+    <button class="login-close" aria-label="Fechar" style="position:absolute;top:18px;right:18px;background:none;border:none;padding:0;cursor:pointer;z-index:2;">
+      <svg width="28" height="28" viewBox="0 0 28 28">
+        <circle cx="14" cy="14" r="13" fill="#f3f3f3" stroke="#bbb" stroke-width="1.5"/>
+        <path d="M10 10l8 8m0-8l-8 8" stroke="#1a2536" stroke-width="2.2" stroke-linecap="round"/>
+      </svg>
+    </button>
+    <h2 style="margin-top:0;margin-bottom:18px;font-size:1.5em;color:#1a2536;text-align:center;font-weight:700;letter-spacing:0.01em;">Entrar</h2>
+    <form id="login-form" autocomplete="off" style="display:flex;flex-direction:column;gap:16px;">
+      <div style="position:relative;">
+        <input id="login-email" type="email" placeholder="E-mail" required style="width:100%;padding:12px 44px 12px 16px;border-radius:10px;border:1.5px solid #dbe6ef;font-size:1em;outline:none;transition:border .2s;box-shadow:0 1.5px 8px #1ecb6b11;">
+        <svg style="position:absolute;right:14px;top:50%;transform:translateY(-50%);opacity:.7;pointer-events:none;" width="22" height="22" fill="none" viewBox="0 0 24 24"><path d="M2 6.5A2.5 2.5 0 0 1 4.5 4h15A2.5 2.5 0 0 1 22 6.5v11a2.5 2.5 0 0 1-2.5 2.5h-15A2.5 2.5 0 0 1 2 17.5v-11Z" stroke="#1ecb6b" stroke-width="2"/><path d="M2 7l10 6 10-6" stroke="#1ecb6b" stroke-width="2"/></svg>
+      </div>
+      <div style="position:relative;">
+        <input id="login-password" type="password" placeholder="Senha" required style="width:100%;padding:12px 44px 12px 16px;border-radius:10px;border:1.5px solid #dbe6ef;font-size:1em;outline:none;transition:border .2s;box-shadow:0 1.5px 8px #1ecb6b11;">
+        <svg style="position:absolute;right:14px;top:50%;transform:translateY(-50%);opacity:.7;pointer-events:none;" width="22" height="22" fill="none" viewBox="0 0 24 24"><circle cx="12" cy="12" r="5" stroke="#1ecb6b" stroke-width="2"/><rect x="8" y="18" width="8" height="2" rx="1" fill="#1ecb6b"/></svg>
+      </div>
+      <button type="submit" class="btn btn-primary" style="width:100%;font-size:1.1em;padding:12px 0;margin-top:6px;border-radius:10px;">Entrar</button>
+    </form>
+    <div style="text-align:center;margin-top:18px;">
+      <span style="color:#888;">Não tem conta?</span>
+      <a href="#" class="register-open" onclick="abrirEscolhaCadastro();return false;" style="color:#1ecb6b;font-weight:600;text-decoration:none;margin-left:4px;">Cadastre-se</a>
     </div>
-</footer>
+  
+  </div>
+</div>
 
-<script src="script.js"></script>
+<!-- ================= MODAL REGISTER ================= -->
+  <!-- ================= MODAL ESCOLHA CADASTRO (separado) ================= -->
+  <div id="modal-escolha-cadastro" class="modal">
+    <div class="modal-content" style="max-width:340px;width:95%;padding:32px 24px 28px 24px;border-radius:16px;box-shadow:0 8px 40px #0004, 0 1.5px 8px #1ecb6b22;background:#fff;position:relative;">
+      <button class="modal-close" onclick="fecharModal('modal-escolha-cadastro')" style="position:absolute;top:16px;right:16px;background:none;border:none;font-size:2em;line-height:1;color:#1a2536;opacity:0.7;cursor:pointer;">&times;</button>
+      <h2 style="margin-top:0;text-align:center;font-size:1.3em;color:#1a2536;">Como deseja se cadastrar?</h2>
+      <div style="display:flex;flex-direction:column;gap:18px;margin-top:24px;">
+        <button class="btn btn-primary" style="font-size:1.08em;padding:12px 0;border-radius:10px;" onclick="window.location.href='register-client.html'">Busco Profissional</button>
+        <button class="btn btn-secondary" style="font-size:1.08em;padding:12px 0;border-radius:10px;background:#fff;color:#1a2536;border:1.5px solid #1ecb6b;" onclick="window.location.href='register.html'">Sou Profissional</button>
+      </div>
+    </div>
+  </div>
+
+<div id="modal-register" class="modal">
+  <div class="modal-content login-content">
+    <button class="modal-close" onclick="fecharModal('modal-register')">&times;</button>
+
+    <h2>Cadastre-se</h2>
+
+    <form id="register-form">
+      <input name="name" type="text" placeholder="Nome" required>
+      <input name="email" type="email" placeholder="Email" required>
+      <input name="password" type="password" placeholder="Senha" required>
+
+      <select name="role" required>
+        <option value="">Tipo de cadastro</option>
+        <option value="client">Busco profissional</option>
+        <option value="professional">Sou profissional</option>
+      </select>
+
+      <div class="login-actions">
+        <button type="submit" class="btn btn-primary">Cadastrar</button>
+        <button type="button" class="btn btn-secondary"
+                onclick="fecharModal('modal-register')">
+          Cancelar
+        </button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- ================= MODAL SAIBA MAIS ================= -->
+<div id="modal-saiba-mais" class="modal">
+  <div class="modal-content">
+    <button class="modal-close" onclick="fecharModal('modal-saiba-mais')">&times;</button>
+    <h2>Sobre a REGULIX</h2>
+                <p>A REGULIX é uma plataforma digital dedicada à regularização imobiliária, estruturada para conectar usuários a profissionais qualificados de forma simples, rápida e segura. Seu propósito é atuar como intermediadora, garantindo que cada demanda seja direcionada ao especialista adequado.</p>
+                
+                <p>Por meio da REGULIX, o cliente acessa uma rede integrada de engenheiros, arquitetos, topógrafos, construtoras e advogados, centralizando em um único ambiente todas as etapas necessárias para a regularização de imóveis.</p>
+                
+                <p>A plataforma contempla desde processos de REURB e regularização de loteamentos até a adequação de imóveis individuais, incluindo a execução técnica e o acompanhamento contínuo do processo. Dessa forma, reduz-se a complexidade operacional, aumenta-se a rastreabilidade e assegura-se maior eficiência na condução das demandas.</p>
+                
+                <p>A REGULIX não executa serviços técnicos diretamente, mas garante a conexão estruturada entre cliente e profissional, promovendo transparência, organização e confiabilidade em todas as fases do processo.</p>
+  </div>
+</div>
+
+<!-- ================= JS ================= -->
+<script>
+function abrirModal(id) {
+  document.getElementById(id).classList.add('show');
+}
+function fecharModal(id) {
+  document.getElementById(id).classList.remove('show');
+}
+function abrirLogin() {
+  abrirModal('modal-login');
+  setTimeout(() => document.getElementById('login-email').focus(), 120);
+}
+function abrirRegister() {
+  abrirModal('modal-escolha-cadastro');
+}
+function abrirEscolhaCadastro() {
+  abrirModal('modal-escolha-cadastro');
+  fecharModal('modal-login');
+}
+function abrirSaibaMais() {
+  abrirModal('modal-saiba-mais');
+}
+
+// Fechar login ao clicar fora ou no X
+document.addEventListener('DOMContentLoaded', () => {
+  const modal = document.getElementById('modal-login');
+  const closeBtn = modal.querySelector('.login-close');
+
+  closeBtn.onclick = () => fecharModal('modal-login');
+  modal.onclick = e => {
+    if (e.target === modal) fecharModal('modal-login');
+  };
+});
+
+// Login real
+document.getElementById('login-form').onsubmit = async e => {
+  e.preventDefault();
+
+  const email = document.getElementById('login-email').value;
+  const password = document.getElementById('login-password').value;
+
+  const res = await fetch('/login', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ email, password })
+  });
+
+  const data = await res.json();
+
+  if (data && data.success) {
+    localStorage.setItem('loggedIn', 'true');
+    localStorage.setItem('user', JSON.stringify(data.user || {}));
+    // Redireciona para solicitações
+    window.location.href = 'solicitacoes.html';
+  } else {
+    alert(data && data.error ? data.error : 'Usuário ou senha inválidos');
+  }
+};
+</script>
+
 </body>
 </html>

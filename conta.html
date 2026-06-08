@@ -1,0 +1,364 @@
+<!-- Página de Conta baseada em Profissionais -->
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="utf-8">
+    <link rel="icon" type="image/jpeg" href="assets/logonova.jpeg">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Minha Conta - REGULIX</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        body, html {
+            height: 100%;
+            margin: 0;
+            padding: 0;
+            font-family: 'Poppins', Arial, sans-serif;
+            background: #1a2536;
+            position: relative;
+            min-height: 100vh;
+        }
+        .solicitacoes-bg {
+            position: fixed;
+            inset: 0;
+            z-index: 0;
+            width: 100vw;
+            height: 100vh;
+        }
+        .solicitacoes-bg .hero-background {
+            position: absolute;
+            inset: 0;
+            background: url("assets/background.png") center / cover no-repeat;
+            z-index: 1;
+            filter: brightness(0.9) blur(1px);
+            width: 100vw;
+            height: 100vh;
+        }
+        .solicitacoes-bg .hero-overlay {
+            position: absolute;
+            inset: 0;
+            background: rgba(30, 60, 80, 0.38);
+            z-index: 2;
+            width: 100vw;
+            height: 100vh;
+        }
+        .main-container {
+            position: relative;
+            z-index: 3;
+            max-width: 430px;
+            margin: 0 auto;
+            padding: 32px 0 80px 0;
+        }
+        .saudacao {
+            font-size: 1.25em;
+            font-weight: 700;
+            color: #fff;
+            margin-bottom: 2px;
+            letter-spacing: 0.01em;
+        }
+        .pergunta {
+            font-size: 1.08em;
+            margin-bottom: 18px;
+            color: #a1f5eca9;
+            font-weight: 400;
+        }
+        .bottom-nav {
+            position: fixed;
+            left: 0; right: 0; bottom: 0;
+            background: #18304a73;
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            height: 56px;
+            border-top: 1px solid #1e3a5d;
+            z-index: 10;
+        }
+        .bottom-nav .nav-item {
+            color: #fff;
+            text-align: center;
+            font-size: 0.97em;
+            flex: 1;
+            padding: 6px 0;
+            transition: color 0.2s;
+            font-weight: 700;
+        }
+        #nav-solicitacoes { order: 1; }
+        #nav-secondary { order: 2; }
+        #nav-imoveis { order: 3; }
+        #nav-account { order: 4; }
+        .bottom-nav .nav-item svg {
+            width: 28px !important;
+            height: 28px !important;
+            min-width: 28px !important;
+            min-height: 28px !important;
+            max-width: 28px !important;
+            max-height: 28px !important;
+            display: block;
+            margin: 0 auto 2px auto;
+        }
+        /* Botões de ação na página de conta */
+        .action-btn {
+            flex: 1;
+            padding: 8px;
+            border-radius: 6px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: transform 0.12s ease, box-shadow 0.12s ease, opacity 0.12s ease;
+            -webkit-tap-highlight-color: transparent;
+        }
+        .edit-btn { background: #1ecb6b; border: none; color: #ffffff; }
+        .logout-btn { background: rgba(0,0,0,0.14); border: 1px solid #14a55a; color: #fff; }
+        .logout-btn:hover { background: rgba(0,0,0,0.22); border-color: #0f8b47; }
+        .action-btn:hover { transform: translateY(-4px); box-shadow: 0 8px 20px rgba(0,0,0,0.28); }
+        .action-btn:active { transform: translateY(0); opacity: 0.95; box-shadow: none; }
+    </style>
+</head>
+<body>
+    <div class="solicitacoes-bg">
+        <div class="hero-background"></div>
+        <div class="hero-overlay"></div>
+    </div>
+    <div class="main-container">
+        <div class="saudacao" id="saudacao">Olá, Usuário</div>
+        <div class="pergunta">Gerencie seus dados e preferências</div>
+        <!-- Conteúdo específico da conta -->
+        <div id="conta-content" style="background: rgba(86, 223, 196, 0.495); padding:16px; border-radius:8px; color:#e6f7f0;">
+            <div style="display:flex; gap:12px; align-items:center; margin-bottom:12px;">
+                <img id="photo" src="assets/default-user.png" alt="foto" style="width:64px; height:64px; border-radius:8px; object-fit:cover;">
+                <div>
+                    <div id="name" style="font-weight:700; font-size:1.05em;">Nome</div>
+                    <div id="email" style="font-size:0.95em; color:#bfeee0;">email@example.com</div>
+                </div>
+            </div>
+
+            <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
+                <div><strong>Tipo de cadastro</strong><div id="role">-</div></div>
+                <div><strong>Telefone</strong><div id="phone">-</div></div>
+                <div><strong>Profissão / Área de Atuação</strong><div id="profession">-</div></div>
+                    <div><strong>Registro profissional</strong><div id="registro">-</div></div>
+                    <div style="grid-column:1 / -1;"><strong>CPF/CNPJ</strong><div id="cpf">-</div></div>
+                <div style="grid-column:1 / -1;"><strong>Endereço</strong><div id="address">-</div></div>
+            </div>
+            <div style="margin-top:12px; display:flex; gap:8px;">
+                <button id="editar-btn" class="action-btn edit-btn">Editar</button>
+                <button id="logout-btn" class="action-btn logout-btn">Sair</button>
+            </div>
+
+            <div id="payments-card" style="display:none; margin-top:12px; padding:10px; border-radius:8px; background:rgba(0,0,0,0.16); border:1px solid rgba(30,203,107,0.35);">
+                <div style="font-weight:700; margin-bottom:6px;">Pagamentos</div>
+                <div id="payments-status" style="font-size:0.92em; color:#d6fff0; margin-bottom:8px;">Status: não configurado</div>
+                <button id="payments-onboard-btn" class="action-btn edit-btn" style="width:100%;">Configurar conta de pagamentos</button>
+            </div>
+        </div>
+    </div>
+    <nav class="bottom-nav">
+        <div id="nav-solicitacoes" class="nav-item" onclick="window.location.href='solicitacoes.html'" style="cursor:pointer;">
+            <svg viewBox="0 0 28 28" width="28" height="28" fill="none">
+                <rect x="4" y="6" width="20" height="16" rx="2" stroke="#fff" stroke-width="2"/>
+                <rect x="8" y="10" width="12" height="2" rx="1" fill="#fff"/>
+            </svg>
+            <div>Solicitações</div>
+        </div>
+        <div id="nav-secondary" class="nav-item" onclick="window.location.href='servicos.html'" style="cursor:pointer;">
+            <svg viewBox="0 0 28 28" width="28" height="28" fill="none">
+                <circle cx="14" cy="14" r="12" fill="none" stroke="#fff" stroke-width="2"/>
+                <path d="M10 14h8M14 10v8" stroke="#fff" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+            <div>Serviços</div>
+        </div>
+        <div id="nav-imoveis" class="nav-item" onclick="window.location.href='imoveis.html'" style="cursor:pointer;">
+            <svg viewBox="0 0 28 28" width="28" height="28" fill="none">
+                <path d="M5 20V10l9-6 9 6v10" stroke="#fff" stroke-width="2" stroke-linejoin="round"/>
+                <path d="M9 20V14h10v6" stroke="#fff" stroke-width="2" stroke-linejoin="round"/>
+                <path d="M12 24h4" stroke="#fff" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+            <div>Imóveis</div>
+        </div>
+        <div id="nav-account" class="nav-item active">
+            <svg viewBox="0 0 28 28" width="28" height="28" fill="#1ecb6b">
+                <circle cx="14" cy="12" r="5" stroke="#1ecb6b" stroke-width="2" fill="#1ecb6b"/>
+                <rect x="8" y="18" width="12" height="4" rx="2" stroke="#1ecb6b" stroke-width="2" fill="#1ecb6b"/>
+            </svg>
+            <div style="color:#1ecb6b;">Conta</div>
+        </div>
+    </nav>
+    <!-- Modal de confirmação de logout -->
+    <div id="confirm-logout-modal" style="display:none; position:fixed; inset:0; z-index:50;">
+        <div style="position:absolute;inset:0;background:rgba(0,0,0,0.5);"></div>
+        <div style="position:relative; width:320px; max-width:90%; margin:120px auto; background:#0f2533; padding:18px; border-radius:10px; box-shadow:0 8px 30px rgba(0,0,0,0.6); color:#fff; z-index:51;">
+            <h3 style="margin:0 0 8px 0;">Confirmar saída</h3>
+            <p style="margin:0 0 14px 0; color:#cfeee3;">Deseja realmente sair da sua conta?</p>
+            <div style="display:flex; gap:8px; justify-content:flex-end;">
+                <button id="confirm-logout-cancel" style="background:transparent;border:1px solid #6fbf9f;color:#fff;padding:8px 12px;border-radius:8px;">Cancelar</button>
+                <button id="confirm-logout-yes" style="background:#d9534f;border:none;color:#fff;padding:8px 12px;border-radius:8px;">Sair</button>
+            </div>
+        </div>
+    </div>
+    <script>
+    function applyRoleNavigation(user){
+        try {
+            const isProfessional = String((user && user.role) || '').toLowerCase().includes('prof');
+            if (!isProfessional) return;
+            const navSecondary = document.getElementById('nav-secondary');
+            if (!navSecondary) return;
+            navSecondary.setAttribute('onclick', "window.location.href='dashboard.html'");
+            navSecondary.innerHTML = `
+                <svg viewBox="0 0 28 28" width="28" height="28" fill="none">
+                    <rect x="5" y="6" width="4" height="16" rx="1" stroke="#fff" stroke-width="2"/>
+                    <rect x="12" y="11" width="4" height="11" rx="1" stroke="#fff" stroke-width="2"/>
+                    <rect x="19" y="9" width="4" height="13" rx="1" stroke="#fff" stroke-width="2"/>
+                </svg>
+                <div>Dashboard</div>
+            `;
+        } catch(e){ /* ignore */ }
+    }
+
+    // Saudação dinâmica e carregamento de dados do usuário
+    (async function(){
+        const stored = localStorage.getItem('user');
+        if (!stored) return;
+        const localUser = JSON.parse(stored);
+        applyRoleNavigation(localUser);
+        if (localUser && localUser.name) {
+            document.getElementById('saudacao').textContent = `Olá, ${localUser.name}`;
+        }
+
+        // Busca dados completos do servidor usando o id salvo no localStorage
+        if (!localUser || !localUser.id) return;
+        try {
+            const res = await fetch(`/me?id=${encodeURIComponent(localUser.id)}`);
+            if (!res.ok) {
+                console.warn('Falha ao buscar /me', await res.text());
+                return;
+            }
+            const json = await res.json();
+            if (!json.success || !json.user) return;
+            const u = json.user;
+
+            document.getElementById('name').textContent = u.name || localUser.name || '-';
+            document.getElementById('email').textContent = u.email || '-';
+            // Capitaliza a primeira letra do tipo de cadastro (ex: Cliente, Profissional)
+            function capitalizeFirst(s) {
+                if (!s) return '-';
+                return String(s).charAt(0).toUpperCase() + String(s).slice(1);
+            }
+            const rawRole = u.role || (u.profile && u.profile.role) || '';
+            document.getElementById('role').textContent = rawRole ? capitalizeFirst(rawRole) : '-';
+            // Formata telefone para (xx) xxxxx-xxxx ou (xx) xxxx-xxxx
+            function formatPhoneBR(v) {
+                if (!v) return '';
+                const d = String(v).replace(/\D/g, '');
+                if (d.length === 11) return `(${d.slice(0,2)}) ${d.slice(2,7)}-${d.slice(7)}`;
+                if (d.length === 10) return `(${d.slice(0,2)}) ${d.slice(2,6)}-${d.slice(6)}`;
+                return v;
+            }
+            const rawPhone = u.phone || (u.profile && (u.profile.telefone || u.profile.phone)) || '';
+            document.getElementById('phone').textContent = rawPhone ? formatPhoneBR(rawPhone) : '-';
+            document.getElementById('profession').textContent = (u.profession || '-') ;
+            document.getElementById('registro').textContent = (u.profile && (u.profile.registro || u.profile.reg)) || '-';
+            // Formata CPF (11) ou CNPJ (14)
+            function formatCpfCnpj(v) {
+                if (!v) return '';
+                const d = String(v).replace(/\D/g, '');
+                if (d.length === 11) return `${d.slice(0,3)}.${d.slice(3,6)}.${d.slice(6,9)}-${d.slice(9)}`;
+                if (d.length === 14) return `${d.slice(0,2)}.${d.slice(2,5)}.${d.slice(5,8)}/${d.slice(8,12)}-${d.slice(12)}`;
+                return v;
+            }
+            const rawCpf = u.cpf_cnpj || (u.profile && (u.profile.cpf || u.profile.cpf_cnpj)) || '';
+            document.getElementById('cpf').textContent = rawCpf ? formatCpfCnpj(rawCpf) : '-';
+            // Endereço: pode estar dentro de profile.endereco
+            let addressText = '-';
+            const endereco = (u.profile && (u.profile.endereco || u.profile.address)) || null;
+            if (endereco) {
+                const parts = [];
+                if (endereco.rua) parts.push(endereco.rua);
+                if (endereco.numero) parts.push(endereco.numero);
+                if (endereco.bairro) parts.push(endereco.bairro);
+                if (endereco.cidade) parts.push(endereco.cidade);
+                if (endereco.cep) parts.push(endereco.cep);
+                addressText = parts.join(', ');
+            }
+            document.getElementById('address').textContent = addressText;
+            if (u.photo) document.getElementById('photo').src = u.photo;
+
+            // Pagamentos: exibir para profissional
+            try {
+                const roleNorm = String(rawRole || '').toLowerCase();
+                const isProfessional = roleNorm.includes('prof');
+                const paymentsCard = document.getElementById('payments-card');
+                const paymentsStatus = document.getElementById('payments-status');
+                const onboardBtn = document.getElementById('payments-onboard-btn');
+
+                if (isProfessional && paymentsCard && paymentsStatus && onboardBtn) {
+                    paymentsCard.style.display = 'block';
+                    const onboarded = !!u.payment_onboarded;
+                    const hasAccount = !!u.payment_account_id;
+                    paymentsStatus.textContent = onboarded
+                        ? 'Status: conta de pagamentos ativa.'
+                        : (hasAccount ? 'Status: onboarding pendente. Finalize a configuração.' : 'Status: conta não configurada.');
+
+                    onboardBtn.textContent = onboarded ? 'Revisar conta de pagamentos' : 'Configurar conta de pagamentos';
+                    onboardBtn.addEventListener('click', async () => {
+                        // Abrir a página de configuração (utiliza o modal de pagamento em imoveis.html)
+                        try {
+                            window.location.href = 'imoveis.html?open=payment';
+                        } catch (e) {
+                            alert('Erro ao abrir a página de configuração de pagamentos.');
+                        }
+                    });
+                }
+            } catch (e) { /* ignore */ }
+
+            // logout com confirmação
+            const logoutBtn = document.getElementById('logout-btn');
+            const confirmModal = document.getElementById('confirm-logout-modal');
+            const confirmYes = document.getElementById('confirm-logout-yes');
+            const confirmCancel = document.getElementById('confirm-logout-cancel');
+
+            logoutBtn.addEventListener('click', () => {
+                if (confirmModal) confirmModal.style.display = 'block';
+            });
+
+            if (confirmCancel) confirmCancel.addEventListener('click', () => {
+                confirmModal.style.display = 'none';
+            });
+
+            if (confirmYes) confirmYes.addEventListener('click', () => {
+                localStorage.removeItem('user');
+                confirmModal.style.display = 'none';
+                window.location.href = '/';
+            });
+
+            // editar: atualizar dados e redirecionar direto ao formulário de edição (sem página intermediária)
+            document.getElementById('editar-btn').addEventListener('click', () => {
+                const userLocal = JSON.parse(localStorage.getItem('user'));
+                if (!userLocal || !userLocal.id) return window.location.href = '/';
+                fetch(`/me?id=${encodeURIComponent(userLocal.id)}`)
+                    .then(r => r.json())
+                    .then(json => {
+                        const user = (json && json.user) ? json.user : userLocal;
+                        localStorage.setItem('user', JSON.stringify(user));
+                        const role = (user.role || (user.profile && user.profile.role) || '').toLowerCase();
+                        if (role === 'cliente' || role === 'client') {
+                            window.location.href = 'register-client.html?edit=1';
+                        } else {
+                            window.location.href = 'register.html?edit=1';
+                        }
+                    })
+                    .catch(() => {
+                        const user = userLocal;
+                        const role = (user.role || (user.profile && user.profile.role) || '').toLowerCase();
+                        if (role === 'cliente' || role === 'client') {
+                            window.location.href = 'register-client.html?edit=1';
+                        } else {
+                            window.location.href = 'register.html?edit=1';
+                        }
+                    });
+            });
+
+        } catch (err) {
+            console.error('Erro ao carregar dados do usuário:', err);
+        }
+    })();
+    </script>
+</body>
+</html>
